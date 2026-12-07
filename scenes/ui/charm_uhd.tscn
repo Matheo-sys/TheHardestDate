@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cxy3h4ehehugr"]
+
+[ext_resource type="Script" uid="uid://d1hwix584nd61" path="res://script/ui/charm_uhd.gd" id="1_o1yqv"]
+[ext_resource type="Texture2D" uid="uid://d18q72ck4e3dr" path="res://assets/ui/hearts/health_bar_decoration.png" id="2_15br0"]
+[ext_resource type="Texture2D" uid="uid://dxc4k8bpoobtk" path="res://assets/ui/hearts/health_bar.png" id="3_564hj"]
+[ext_resource type="Texture2D" uid="uid://cd1bfytbjrjcg" path="res://assets/ui/hearts/heart_animated_2.png" id="4_15br0"]
+
+[node name="CharmUHD" type="Control" unique_id=1890879235]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_o1yqv")
+heart_sheet = ExtResource("4_15br0")
+metadata/_edit_use_anchors_ = true
+
+[node name="TopMargin" type="MarginContainer" parent="." unique_id=1021182577]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+metadata/_edit_use_anchors_ = true
+
+[node name="HUDVBox" type="VBoxContainer" parent="TopMargin" unique_id=1100964852]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CharmBarHolder" type="Control" parent="TopMargin/HUDVBox" unique_id=98670636]
+custom_minimum_size = Vector2(256, 68)
+layout_mode = 2
+
+[node name="CharmBar" type="TextureProgressBar" parent="TopMargin/HUDVBox/CharmBarHolder" unique_id=1900034118]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(4, 4)
+step = 0.1
+value = 50.0
+texture_under = ExtResource("2_15br0")
+texture_progress = ExtResource("3_564hj")
+texture_progress_offset = Vector2(14, 0)
+
+[node name="HeartsContainer" type="HBoxContainer" parent="TopMargin/HUDVBox" unique_id=1523878410]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heart1" type="TextureRect" parent="TopMargin/HUDVBox/HeartsContainer" unique_id=766044066]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="TopMargin/HUDVBox/HeartsContainer" unique_id=1803047645]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="TopMargin/HUDVBox/HeartsContainer" unique_id=16702728]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart4" type="TextureRect" parent="TopMargin/HUDVBox/HeartsContainer" unique_id=821666648]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(51, 51)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
