@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cse4ha107vlxv"]
+
+[ext_resource type="Script" uid="uid://dvxbc5wv2jt6s" path="res://head.gd" id="1_agiyq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bd8nx"]
+
+[node name="Node3D" type="Node3D" unique_id=1221561554]
+transform = Transform3D(0.7368105, 0, 0.6760993, 0, 1, 0, -0.6760993, 0, 0.7368105, 0, 0, 0)
+
+[node name="Head" type="Node3D" parent="." unique_id=1108165871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+script = ExtResource("1_agiyq")
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=863517675]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="TargetObject" type="MeshInstance3D" parent="." unique_id=1208664729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -3)
+mesh = SubResource("BoxMesh_bd8nx")
