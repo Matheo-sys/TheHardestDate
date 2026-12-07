@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="LePireDate"
-run/main_scene="res://player_camera.tscn"
+run/main_scene="res://scenes/camera/player_camera.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
