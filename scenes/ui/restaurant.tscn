@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c3gbii5y47m5f"]
+
+[ext_resource type="PackedScene" uid="uid://dcdb6tsyc6v83" path="res://restaurant_in_the_evening/Restaurant.gltf" id="1_2ypy7"]
+[ext_resource type="PackedScene" uid="uid://d2vd18ndyetxv" path="res://assets/femme/P1.glb" id="2_y86vf"]
+[ext_resource type="PackedScene" uid="uid://k6anh63c5ihy" path="res://assets/homme/P2.glb" id="3_tdlxf"]
+
+[node name="Restaurant" type="Node3D" unique_id=17112420]
+
+[node name="Sketchfab_Scene" parent="." unique_id=723185216 instance=ExtResource("1_2ypy7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.872326, 0, 4.490362)
+
+[node name="P1" parent="." unique_id=2115162434 instance=ExtResource("2_y86vf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.214874, 0, 19.042458)
+
+[node name="P2" parent="." unique_id=887292254 instance=ExtResource("3_tdlxf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3675156, 0, 18.547205)
