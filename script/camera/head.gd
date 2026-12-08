@@ -1,6 +1,8 @@
 extends Node3D
+## Contrôle la rotation assise de la tête/caméra et le focus dynamique pendant les QTE.
 
 @export var center_transition_speed: float = 5.0
+## Mettre à -1.0 si l'orientation horizontale gauche/droite vers une cible est inversée.
 @export var yaw_sign: float = 1.0
 
 @export_group("Sensibilité")
@@ -33,7 +35,9 @@ var offset_pitch: float = 0.0
 var is_qte_active: bool = false
 var _fov_tween: Tween = null
 
+## Initialise l'ordre de rotation YXZ, le FOV de base et mémorise l'orientation de départ.
 func _ready() -> void:
+	# YXZ évite le roulis parasite quand on combine yaw (Y) et pitch (X)
 	rotation_order = EULER_ORDER_YXZ
 	if camera != null:
 		camera.fov = default_fov
@@ -44,6 +48,7 @@ func _ready() -> void:
 	target_center_yaw = initial_yaw
 	target_center_pitch = initial_pitch
 
+## Ajoute le mouvement souris à l'offset joueur selon la sensibilité du mode actif.
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		var mouse_event: InputEventMouseMotion = event as InputEventMouseMotion
@@ -53,6 +58,7 @@ func _input(event: InputEvent) -> void:
 			offset_pitch -= mouse_event.relative.y * current_sens
 			_clamp_offsets()
 
+## Interpole doucement le centre de vue vers la cible et applique la rotation finale (centre + offset).
 func _process(delta: float) -> void:
 	var t: float = clampf(center_transition_speed * delta, 0.0, 1.0)
 	center_yaw = lerp_angle(center_yaw, target_center_yaw, t)
@@ -61,12 +67,14 @@ func _process(delta: float) -> void:
 
 	rotation = Vector3(center_pitch + offset_pitch, center_yaw + offset_yaw, 0.0)
 
+## Borne l'offset souris selon les limites normales ou QTE.
 func _clamp_offsets() -> void:
 	var max_y: float = deg_to_rad(qte_yaw_deg if is_qte_active else normal_yaw_deg)
 	var max_p: float = deg_to_rad(qte_pitch_deg if is_qte_active else normal_pitch_deg)
 	offset_yaw = clampf(offset_yaw, -max_y, max_y)
 	offset_pitch = clampf(offset_pitch, -max_p, max_p)
 
+## Anime le changement de FOV en coupant un éventuel tween précédent pour éviter les conflits.
 func _tween_fov(target_fov: float) -> void:
 	if camera == null:
 		return
@@ -75,13 +83,15 @@ func _tween_fov(target_fov: float) -> void:
 	_fov_tween = create_tween()
 	_fov_tween.tween_property(camera, "fov", target_fov, 0.35).set_trans(Tween.TRANS_SINE)
 
-# Appelle cette fonction au début de chaque QTE pour changer le point central
+## Active le mode QTE en visant la position globale d'un nœud cible.
 func set_qte_center(target: Node3D, zoom_in: bool = false, reset_user_offset: bool = true) -> void:
 	if target == null:
 		return
 	set_qte_center_pos(target.global_position, zoom_in, reset_user_offset)
 
+## Calcule les angles locaux vers world_pos et bascule la caméra en mode QTE.
 func set_qte_center_pos(world_pos: Vector3, zoom_in: bool = false, reset_user_offset: bool = true) -> void:
+	# Convertit world_pos dans le repère local du parent car rotation s'applique par rapport au parent
 	var parent_node: Node3D = get_parent() as Node3D
 	var local_target: Vector3 = parent_node.to_local(world_pos) if parent_node != null else world_pos
 	var local_origin: Vector3 = position if parent_node != null else global_position
@@ -101,7 +111,7 @@ func set_qte_center_pos(world_pos: Vector3, zoom_in: bool = false, reset_user_of
 
 	_tween_fov(qte_fov if zoom_in else default_fov)
 
-# Appelle cette fonction quand le QTE est terminé pour revenir à l'orientation et aux limites normales
+## Quitte le mode QTE et ramène la caméra vers son orientation et son FOV d'origine.
 func clear_qte_mode(zoom_out: bool = true) -> void:
 	is_qte_active = false
 	target_center_yaw = initial_yaw
