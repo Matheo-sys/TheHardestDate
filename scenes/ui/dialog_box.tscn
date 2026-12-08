@@ -1,6 +1,63 @@
 [gd_scene format=3 uid="uid://b5grhmov666kb"]
 
 [ext_resource type="Script" uid="uid://bwsfsc5wlsar7" path="res://script/ui/dialog_box.gd" id="1_svbij"]
+[ext_resource type="Texture2D" path="res://assets/ui/dialog_panel.png" id="2_panel"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+texture = ExtResource("2_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_normal"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+texture = ExtResource("2_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_hover"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+texture = ExtResource("2_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(1.08, 1.04, 0.96, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_pressed"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+texture = ExtResource("2_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(0.86, 0.8, 0.72, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_disabled"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+texture = ExtResource("2_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(0.84, 0.8, 0.75, 0.78)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
 [node name="DialogBox" type="Control" unique_id=1681586002]
 layout_mode = 3
@@ -30,7 +87,9 @@ layout_mode = 2
 theme_override_constants/separation = 14
 
 [node name="QuestionPanel" type="PanelContainer" parent="BottomMargin/MainVBox" unique_id=2086686018]
+texture_filter = 1
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_panel")
 
 [node name="QuestionMargin" type="MarginContainer" parent="BottomMargin/MainVBox/QuestionPanel" unique_id=1724118500]
 layout_mode = 2
@@ -42,6 +101,7 @@ theme_override_constants/margin_bottom = 16
 [node name="QuestionLabel" type="Label" parent="BottomMargin/MainVBox/QuestionPanel/QuestionMargin" unique_id=503595460]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.15, 0.09, 1)
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -52,21 +112,54 @@ theme_override_constants/separation = 16
 
 [node name="Card1" type="Button" parent="BottomMargin/MainVBox/CardsContainer" unique_id=1539318147]
 unique_name_in_owner = true
+texture_filter = 1
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_colors/font_focus_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_colors/font_pressed_color = Color(0.16, 0.09, 0.05, 1)
+theme_override_colors/font_hover_color = Color(0.16, 0.09, 0.05, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.33, 0.25, 0.85)
+theme_override_styles/normal = SubResource("StyleBoxTexture_card_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_card_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_card_hover")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_card_disabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 autowrap_mode = 3
 
 [node name="Card2" type="Button" parent="BottomMargin/MainVBox/CardsContainer" unique_id=2007995213]
 unique_name_in_owner = true
+texture_filter = 1
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_colors/font_focus_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_colors/font_pressed_color = Color(0.16, 0.09, 0.05, 1)
+theme_override_colors/font_hover_color = Color(0.16, 0.09, 0.05, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.33, 0.25, 0.85)
+theme_override_styles/normal = SubResource("StyleBoxTexture_card_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_card_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_card_hover")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_card_disabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 autowrap_mode = 3
 
 [node name="Card3" type="Button" parent="BottomMargin/MainVBox/CardsContainer" unique_id=800199844]
 unique_name_in_owner = true
+texture_filter = 1
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_colors/font_focus_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_colors/font_pressed_color = Color(0.16, 0.09, 0.05, 1)
+theme_override_colors/font_hover_color = Color(0.16, 0.09, 0.05, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.33, 0.25, 0.85)
+theme_override_styles/normal = SubResource("StyleBoxTexture_card_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_card_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_card_hover")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_card_disabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 autowrap_mode = 3
