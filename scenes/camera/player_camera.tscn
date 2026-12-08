@@ -6,6 +6,14 @@
 [sub_resource type="BoxMesh" id="BoxMesh_phone"]
 size = Vector3(0.14, 0.03, 0.26)
 
+[sub_resource type="BoxMesh" id="BoxMesh_phone_screen"]
+size = Vector3(0.12, 0.002, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_phone_screen"]
+albedo_color = Color(0.06, 0.07, 0.1, 1)
+emission = Color(0.45, 0.82, 1, 1)
+emission_energy_multiplier = 2.2
+
 [sub_resource type="BoxMesh" id="BoxMesh_bd8nx"]
 
 [node name="Node3D" type="Node3D" unique_id=1221561554]
@@ -18,6 +26,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.72, -1.1)
 [node name="PhoneMesh" type="MeshInstance3D" parent="PhoneTarget" unique_id=1498765432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.067227006, 0, 0.80228615)
 mesh = SubResource("BoxMesh_phone")
+
+[node name="PhoneScreen" type="MeshInstance3D" parent="PhoneTarget/PhoneMesh" unique_id=1512345678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+mesh = SubResource("BoxMesh_phone_screen")
+surface_material_override/0 = SubResource("StandardMaterial3D_phone_screen")
+
+[node name="PhoneScreenLight" type="OmniLight3D" parent="PhoneTarget/PhoneMesh" unique_id=1512345679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+visible = false
+light_color = Color(0.45, 0.82, 1, 1)
+light_energy = 0.45
+omni_range = 0.8
 
 [node name="Head" type="Node3D" parent="." unique_id=1108165871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
