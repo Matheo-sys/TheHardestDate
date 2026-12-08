@@ -1,0 +1,10 @@
+{
+	"victories_by_hearts_left": {
+		"4": "GREEN FLAG ULTIME (4/4 cœurs) ! Coup de foudre absolu : elle te donne son numéro et propose déjà un deuxième date demain !",
+		"3": "VICTOIRE (3/4 cœurs) ! Une petite frayeur, mais ton charme a vite rattrapé le coup — tu repars avec son numéro !",
+		"2": "VICTOIRE SUR LE FIL (2/4 cœurs) ! T'as failli tout gâcher deux fois, mais elle trouve ton côté catastrophique attachant... Tiens, son numéro !",
+		"1": "VICTOIRE MIRACULEUSE (1/4 cœur) ! « Bon... t'es clairement un peu bizarre, mais au moins je me suis pas ennuyée. Tiens mon num, mais la prochaine fois fais un effort ! »"
+	},
+	"gameover_red_flags": "GAME OVER — 4 Red Flags ! Elle a fui par les toilettes...",
+	"gameover_charm_zero": "GAME OVER — 0% de Charme ! Date catastrophique..."
+}

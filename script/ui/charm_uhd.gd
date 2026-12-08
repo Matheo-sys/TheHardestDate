@@ -108,6 +108,22 @@ func add_red_flag(amount: int = 1) -> void:
 		red_flags_maxed.emit()
 
 
+## Retire un Red Flag (ex: série de bonnes réponses) et répare visuellement le dernier cœur perdu.
+func remove_red_flag(amount: int = 1) -> void:
+	if amount <= 0 or red_flags <= 0:
+		return
+
+	var old_rf: int = red_flags
+	red_flags = clampi(red_flags - amount, 0, max_red_flags)
+	red_flags_changed.emit(red_flags, max_red_flags)
+
+	# Répare les cœurs dans l'ordre inverse de leur casse
+	for step in range(old_rf, red_flags, -1):
+		var heart_index: int = max_red_flags - step
+		if heart_index >= 0 and heart_index < heart_nodes.size():
+			_animate_heart_heal(heart_nodes[heart_index], _reset_id)
+
+
 func _build_heart_frames() -> void:
 	_heart_frames.clear()
 	if heart_sheet == null:
@@ -128,6 +144,14 @@ func _set_heart_frame(heart: TextureRect, frame_index: int) -> void:
 
 func _animate_heart_break(heart: TextureRect, generation: int) -> void:
 	for frame in range(1, HEART_FRAME_COUNT):
+		await get_tree().create_timer(heart_break_frame_time).timeout
+		if generation != _reset_id:
+			return
+		_set_heart_frame(heart, frame)
+
+
+func _animate_heart_heal(heart: TextureRect, generation: int) -> void:
+	for frame in range(HEART_FRAME_COUNT - 2, -1, -1):
 		await get_tree().create_timer(heart_break_frame_time).timeout
 		if generation != _reset_id:
 			return

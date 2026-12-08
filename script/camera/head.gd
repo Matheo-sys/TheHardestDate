@@ -37,6 +37,9 @@ var _fov_tween: Tween = null
 var _base_fov: float = 75.0
 ## Décalage FOV additif piloté par le système de stress (ex: distorsion focale au 1er Red Flag).
 var stress_fov_offset: float = 0.0
+## Intensité du tremblement caméra (radians) pilotée par le système de stress (Palier 2+).
+var stress_shake_intensity: float = 0.0
+var _shake_time: float = 0.0
 
 ## Initialise l'ordre de rotation YXZ, le FOV de base et mémorise l'orientation de départ.
 func _ready() -> void:
@@ -69,7 +72,16 @@ func _process(delta: float) -> void:
 	center_pitch = lerp_angle(center_pitch, target_center_pitch, t)
 	_clamp_offsets()
 
-	rotation = Vector3(center_pitch + offset_pitch, center_yaw + offset_yaw, 0.0)
+	var shake_pitch: float = 0.0
+	var shake_yaw: float = 0.0
+	var shake_roll: float = 0.0
+	if stress_shake_intensity > 0.0001:
+		_shake_time += delta
+		shake_pitch = (sin(_shake_time * 17.3) + 0.5 * sin(_shake_time * 29.1)) * stress_shake_intensity
+		shake_yaw = (cos(_shake_time * 14.7) + 0.5 * sin(_shake_time * 23.4)) * stress_shake_intensity
+		shake_roll = sin(_shake_time * 11.3) * stress_shake_intensity * 0.65
+
+	rotation = Vector3(center_pitch + offset_pitch + shake_pitch, center_yaw + offset_yaw + shake_yaw, shake_roll)
 	if camera != null:
 		camera.fov = clampf(_base_fov + stress_fov_offset, 40.0, 110.0)
 

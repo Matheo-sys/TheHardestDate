@@ -3,11 +3,15 @@
 [ext_resource type="Script" path="res://script/ui/stress_overlay.gd" id="1_stress_script"]
 [ext_resource type="Shader" path="res://assets/shaders/stress_screen.gdshader" id="2_stress_shader"]
 [ext_resource type="Texture2D" path="res://assets/ui/dialog_panel.png" id="3_panel_tex"]
+[ext_resource type="Script" path="res://script/ui/sweat_drops_layer.gd" id="4_sweat_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/thought_bubble.png" id="5_thought_tex"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_focal"]
 shader = ExtResource("2_stress_shader")
 shader_parameter/focal_distortion = 0.0
 shader_parameter/pulse = 0.0
+shader_parameter/tunnel_strength = 0.0
+shader_parameter/sweat_amount = 0.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_timer_panel"]
 texture = ExtResource("3_panel_tex")
@@ -39,6 +43,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_stress_script")
+thought_bubble_texture = ExtResource("5_thought_tex")
 
 [node name="ScreenFXLayer" type="CanvasLayer" parent="."]
 layer = 0
@@ -54,28 +59,56 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="SweatDropsLayer" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_sweat_script")
+
+[node name="ThoughtsLayer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="TopCenterMargin" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -165.0
-offset_right = 165.0
-offset_bottom = 86.0
+offset_left = -240.0
+offset_right = 240.0
+offset_bottom = 210.0
 grow_horizontal = 2
 mouse_filter = 2
 theme_override_constants/margin_top = 20
 
-[node name="TimerPanel" type="PanelContainer" parent="TopCenterMargin"]
+[node name="TopStack" type="VBoxContainer" parent="TopCenterMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TimerPanel" type="PanelContainer" parent="TopCenterMargin/TopStack"]
 unique_name_in_owner = true
 visible = false
 texture_filter = 1
-custom_minimum_size = Vector2(330, 0)
+custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_timer_panel")
 
-[node name="TimerMargin" type="MarginContainer" parent="TopCenterMargin/TimerPanel"]
+[node name="TimerMargin" type="MarginContainer" parent="TopCenterMargin/TopStack/TimerPanel"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 18
@@ -83,25 +116,75 @@ theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 18
 theme_override_constants/margin_bottom = 14
 
-[node name="TimerVBox" type="VBoxContainer" parent="TopCenterMargin/TimerPanel/TimerMargin"]
+[node name="TimerVBox" type="VBoxContainer" parent="TopCenterMargin/TopStack/TimerPanel/TimerMargin"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="TimerLabel" type="Label" parent="TopCenterMargin/TimerPanel/TimerMargin/TimerVBox"]
+[node name="TimerLabel" type="Label" parent="TopCenterMargin/TopStack/TimerPanel/TimerMargin/TimerVBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.15, 0.09, 1)
-text = "Elle s'impatiente...  8.5 s"
+text = "Elle s'impatiente...  9.0 s"
 horizontal_alignment = 1
 
-[node name="TimerBar" type="ProgressBar" parent="TopCenterMargin/TimerPanel/TimerMargin/TimerVBox"]
+[node name="TimerBar" type="ProgressBar" parent="TopCenterMargin/TopStack/TimerPanel/TimerMargin/TimerVBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(280, 14)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
-max_value = 8.5
-value = 8.5
+max_value = 9.0
+value = 9.0
 show_percentage = false
+
+[node name="SweatPromptPanel" type="PanelContainer" parent="TopCenterMargin/TopStack"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_timer_panel")
+
+[node name="SweatMargin" type="MarginContainer" parent="TopCenterMargin/TopStack/SweatPromptPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="SweatPromptLabel" type="Label" parent="TopCenterMargin/TopStack/SweatPromptPanel/SweatMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.34, 0.56, 1)
+text = "Sueur dans les yeux ! Appuie sur [SHIFT] (0/3)"
+horizontal_alignment = 1
+
+[node name="PanicHintPanel" type="PanelContainer" parent="TopCenterMargin/TopStack"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_timer_panel")
+
+[node name="PanicMargin" type="MarginContainer" parent="TopCenterMargin/TopStack/PanicHintPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="PanicHintLabel" type="Label" parent="TopCenterMargin/TopStack/PanicHintPanel/PanicMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.12, 0.12, 1)
+text = "PANIQUE ! Clique sur les pensées pour voir les réponses !"
+horizontal_alignment = 1

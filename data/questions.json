@@ -20,7 +20,7 @@
 				},
 				{
 					"text": "Je classe mes ex dans un Excel par niveau de toxicité.",
-					"charm_delta": -12,
+					"charm_delta": -20,
 					"red_flag_delta": 1,
 					"mood": "disgusted",
 					"reaction": "...Pardon ?!"
@@ -47,7 +47,7 @@
 				},
 				{
 					"text": "Ouais j'amène tous mes dates ici, j'ai la carte de fidélité.",
-					"charm_delta": -12,
+					"charm_delta": -20,
 					"red_flag_delta": 1,
 					"mood": "annoyed",
 					"reaction": "Sympa de me sentir unique..."
@@ -74,7 +74,7 @@
 				},
 				{
 					"text": "Expliquer aux gens pourquoi ils ont tort sur les réseaux.",
-					"charm_delta": -12,
+					"charm_delta": -20,
 					"red_flag_delta": 1,
 					"mood": "disgusted",
 					"reaction": "Ok... je sens que la soirée va être longue."
@@ -101,7 +101,7 @@
 				},
 				{
 					"text": "Chez ma mère, elle fait encore ma lessive.",
-					"charm_delta": -12,
+					"charm_delta": -20,
 					"red_flag_delta": 1,
 					"mood": "disgusted",
 					"reaction": "Euh... d'accord."
@@ -128,7 +128,7 @@
 				},
 				{
 					"text": "Aucun, je préfère mon élevage de mygales dans ma chambre.",
-					"charm_delta": -12,
+					"charm_delta": -20,
 					"red_flag_delta": 1,
 					"mood": "disgusted",
 					"reaction": "Ne m'invite jamais chez toi."
