@@ -6,16 +6,28 @@ signal phone_event_toggled(is_active: bool)
 
 const HeadScript = preload("res://script/camera/head.gd")
 
-@onready var head: HeadScript = $Head as HeadScript
-@onready var phone_target: Node3D = $PhoneTarget
-@onready var phone_screen: MeshInstance3D = get_node_or_null("PhoneTarget/PhoneMesh/PhoneScreen") as MeshInstance3D
-@onready var phone_screen_light: OmniLight3D = get_node_or_null("PhoneTarget/PhoneMesh/PhoneScreenLight") as OmniLight3D
-@onready var test_button: Button = $CanvasLayer/TestPhoneButton
+@export var head_path: NodePath = ^"Head"
+@export var phone_target_path: NodePath = ^"PhoneTarget"
+@export var phone_screen_path: NodePath = ^"PhoneTarget/PhoneMesh/PhoneScreen"
+@export var phone_screen_light_path: NodePath = ^"PhoneTarget/PhoneMesh/PhoneScreenLight"
+@export var test_button_path: NodePath = ^"CanvasLayer/TestPhoneButton"
+
+var head: HeadScript = null
+var phone_target: Node3D = null
+var phone_screen: MeshInstance3D = null
+var phone_screen_light: OmniLight3D = null
+var test_button: Button = null
 
 var is_phone_ringing: bool = false
 
-## Connecte le bouton de test au démarrage.
+## Récupère les nœuds configurés et connecte le bouton de test au démarrage.
 func _ready() -> void:
+	head = get_node_or_null(head_path) as HeadScript
+	phone_target = get_node_or_null(phone_target_path) as Node3D
+	phone_screen = get_node_or_null(phone_screen_path) as MeshInstance3D
+	phone_screen_light = get_node_or_null(phone_screen_light_path) as OmniLight3D
+	test_button = get_node_or_null(test_button_path) as Button
+
 	_set_phone_screen_lit(false)
 	if test_button != null:
 		test_button.pressed.connect(_on_test_button_pressed)

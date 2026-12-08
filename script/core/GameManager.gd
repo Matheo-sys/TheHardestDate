@@ -10,7 +10,7 @@ signal game_ended(won: bool)
 @onready var dialogue_manager: DialogueManager = %DialogueManager
 @onready var charm_hud: CharmHUD = %CharmUHD
 @onready var dialog_box: DialogueBox = %DialogBox
-@onready var player_camera: Node3D = get_node_or_null("PlayerCamera")
+@onready var phone_event_source: Node = _find_phone_event_source()
 
 var is_game_active: bool = false
 var _session_id: int = 0
@@ -18,9 +18,16 @@ var _session_id: int = 0
 
 func _ready() -> void:
 	dialog_box.choice_selected.connect(_on_choice_selected)
-	if player_camera != null and player_camera.has_signal("phone_event_toggled"):
-		player_camera.connect("phone_event_toggled", _on_phone_event_toggled)
+	if phone_event_source != null and phone_event_source.has_signal("phone_event_toggled"):
+		phone_event_source.connect("phone_event_toggled", _on_phone_event_toggled)
 	start_game()
+
+
+func _find_phone_event_source() -> Node:
+	var pc: Node = get_node_or_null("PlayerCamera")
+	if pc != null:
+		return pc
+	return get_node_or_null("PhoneEvent")
 
 
 func start_game() -> void:
