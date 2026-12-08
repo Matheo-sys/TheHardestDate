@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d18q72ck4e3dr"
-path="res://.godot/imported/health_bar_decoration.png-a59d243ee27be897e9f3017b955239b3.ctex"
+path="res://.godot/imported/health_bar_decoration.png-881c12f5509cb5953bb956227027c86f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/hearts/health_bar_decoration.png"
-dest_files=["res://.godot/imported/health_bar_decoration.png-a59d243ee27be897e9f3017b955239b3.ctex"]
+source_file="res://Assets/ui/hearts/health_bar_decoration.png"
+dest_files=["res://.godot/imported/health_bar_decoration.png-881c12f5509cb5953bb956227027c86f.ctex"]
 
 [params]
 
