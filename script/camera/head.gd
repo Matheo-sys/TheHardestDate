@@ -34,13 +34,17 @@ var offset_yaw: float = 0.0
 var offset_pitch: float = 0.0
 var is_qte_active: bool = false
 var _fov_tween: Tween = null
+var _base_fov: float = 75.0
+## Décalage FOV additif piloté par le système de stress (ex: distorsion focale au 1er Red Flag).
+var stress_fov_offset: float = 0.0
 
 ## Initialise l'ordre de rotation YXZ, le FOV de base et mémorise l'orientation de départ.
 func _ready() -> void:
 	# YXZ évite le roulis parasite quand on combine yaw (Y) et pitch (X)
 	rotation_order = EULER_ORDER_YXZ
+	_base_fov = default_fov
 	if camera != null:
-		camera.fov = default_fov
+		camera.fov = _base_fov
 	initial_yaw = rotation.y
 	initial_pitch = rotation.x
 	center_yaw = initial_yaw
@@ -66,6 +70,8 @@ func _process(delta: float) -> void:
 	_clamp_offsets()
 
 	rotation = Vector3(center_pitch + offset_pitch, center_yaw + offset_yaw, 0.0)
+	if camera != null:
+		camera.fov = clampf(_base_fov + stress_fov_offset, 40.0, 110.0)
 
 ## Borne l'offset souris selon les limites normales ou QTE.
 func _clamp_offsets() -> void:
@@ -81,7 +87,7 @@ func _tween_fov(target_fov: float) -> void:
 	if _fov_tween != null and _fov_tween.is_valid():
 		_fov_tween.kill()
 	_fov_tween = create_tween()
-	_fov_tween.tween_property(camera, "fov", target_fov, 0.35).set_trans(Tween.TRANS_SINE)
+	_fov_tween.tween_property(self, "_base_fov", target_fov, 0.35).set_trans(Tween.TRANS_SINE)
 
 ## Active le mode QTE en visant la position globale d'un nœud cible.
 func set_qte_center(target: Node3D, zoom_in: bool = false, reset_user_offset: bool = true) -> void:

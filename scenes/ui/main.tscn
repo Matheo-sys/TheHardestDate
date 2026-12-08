@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dcdb6tsyc6v83" path="res://restaurant_in_the_evening/Restaurant.gltf" id="6_jvuow"]
 [ext_resource type="Script" uid="uid://88ie2416g2nw" path="res://script/camera/test_phone_event.gd" id="7_phone_evt"]
 [ext_resource type="Texture2D" path="res://assets/ui/dialog_panel.png" id="8_dialog_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/stress_overlay.tscn" id="9_stress_ov"]
 
 [sub_resource type="Environment" id="Environment_restaurant"]
 background_mode = 1
@@ -16,7 +17,6 @@ ambient_light_source = 2
 ambient_light_color = Color(1, 0.95, 0.88, 1)
 ambient_light_energy = 0.85
 tonemap_exposure = 1.15
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_panel"]
 texture = ExtResource("8_dialog_panel")
 texture_margin_left = 12.0
@@ -106,6 +106,9 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 offset_left = -4.0
 offset_right = -4.0
+
+[node name="StressOverlay" parent="UI" unique_id=990990932 instance=ExtResource("9_stress_ov")]
+unique_name_in_owner = true
 
 [node name="Sketchfab_Scene" parent="." unique_id=967432257 instance=ExtResource("6_jvuow")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5349135, 1.4032776, 5.8180256)
