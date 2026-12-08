@@ -1,5 +1,7 @@
 extends Node3D
 
+signal phone_event_toggled(is_active: bool)
+
 const HeadScript = preload("res://script/camera/head.gd")
 
 @onready var head: HeadScript = $Head as HeadScript
@@ -39,3 +41,5 @@ func _toggle_phone_event() -> void:
 		head.clear_qte_mode(true)
 		if test_button != null:
 			test_button.text = "Tester appel téléphone"
+
+	phone_event_toggled.emit(is_phone_ringing)

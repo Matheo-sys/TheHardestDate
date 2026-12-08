@@ -68,7 +68,7 @@ func _on_card_pressed(index: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_locked or _current_choices.is_empty():
+	if not is_visible_in_tree() or _is_locked or _current_choices.is_empty():
 		return
 
 	var actions: Array[String] = ["choice_1", "choice_2", "choice_3"]
