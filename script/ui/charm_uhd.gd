@@ -1,0 +1,152 @@
+class_name CharmHUD
+extends Control
+## HUD autonome : Jauge de Charme (0-100, départ 50) + 4 Cœurs animés pour les Red Flags.
+
+signal charm_changed(current_charm: float, max_charm: float)
+signal red_flags_changed(current_red_flags: int, max_red_flags: int)
+signal charm_maxed
+signal charm_depleted
+signal red_flags_maxed
+
+const HEART_FRAME_COUNT: int = 5
+const HEART_FRAME_SIZE: Vector2 = Vector2(17, 17)
+
+@export_group("Équilibrage")
+@export var start_charm: float = 50.0
+@export var max_charm: float = 100.0
+@export var max_red_flags: int = 4
+
+@export_group("Visuels")
+@export var heart_sheet: Texture2D  # Glisser heart_animated_2.png ici dans l'Inspecteur
+@export var bar_tween_duration: float = 0.25
+@export var heart_break_frame_time: float = 0.08
+
+@export_group("Debug")
+@export var test_on_ready: bool = true  # Permet de tester la scène seule avec Cmd+B
+
+@onready var charm_bar: TextureProgressBar = %CharmBar
+@onready var heart_nodes: Array[TextureRect] = [%Heart1, %Heart2, %Heart3, %Heart4]
+
+var charm: float = 50.0
+var red_flags: int = 0
+
+var _heart_frames: Array[AtlasTexture] = []
+var _bar_tween: Tween
+var _reset_id: int = 0
+
+
+func _ready() -> void:
+	_build_heart_frames()
+	charm_bar.min_value = 0.0
+	charm_bar.max_value = max_charm
+	reset()
+
+
+## Remet la jauge à 50 % et les 4 cœurs pleins.
+func reset() -> void:
+	_reset_id += 1
+	charm = clampf(start_charm, 0.0, max_charm)
+	red_flags = 0
+
+	if _bar_tween:
+		_bar_tween.kill()
+	charm_bar.value = charm
+
+	for heart in heart_nodes:
+		_set_heart_frame(heart, 0)
+
+	charm_changed.emit(charm, max_charm)
+	red_flags_changed.emit(red_flags, max_red_flags)
+
+
+## Modifie le charme avec une animation fluide (pour les réponses de dialogue).
+func add_charm(delta: float) -> void:
+	var previous: float = charm
+	charm = clampf(charm + delta, 0.0, max_charm)
+
+	if _bar_tween:
+		_bar_tween.kill()
+	_bar_tween = create_tween()
+	_bar_tween.tween_property(charm_bar, "value", charm, bar_tween_duration) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	charm_changed.emit(charm, max_charm)
+
+	if charm >= max_charm and previous < max_charm:
+		charm_maxed.emit()
+	elif charm <= 0.0 and previous > 0.0:
+		charm_depleted.emit()
+
+
+## Baisse le charme en continu sans tween (prêt pour le futur QTE Téléphone).
+func drain_charm(amount: float) -> void:
+	var previous: float = charm
+	charm = clampf(charm - absf(amount), 0.0, max_charm)
+	charm_bar.value = charm
+	charm_changed.emit(charm, max_charm)
+
+	if charm <= 0.0 and previous > 0.0:
+		charm_depleted.emit()
+
+
+## Ajoute un Red Flag et lance l'animation de fissure sur le cœur perdu.
+func add_red_flag(amount: int = 1) -> void:
+	if amount <= 0 or red_flags >= max_red_flags:
+		return
+
+	var old_rf: int = red_flags
+	red_flags = clampi(red_flags + amount, 0, max_red_flags)
+	red_flags_changed.emit(red_flags, max_red_flags)
+
+	# Casse les cœurs de droite à gauche (Heart4 -> Heart3 -> Heart2 -> Heart1)
+	for step in range(old_rf + 1, red_flags + 1):
+		var heart_index: int = max_red_flags - step
+		if heart_index >= 0 and heart_index < heart_nodes.size():
+			_animate_heart_break(heart_nodes[heart_index], _reset_id)
+
+	if red_flags >= max_red_flags:
+		red_flags_maxed.emit()
+
+
+func _build_heart_frames() -> void:
+	_heart_frames.clear()
+	if heart_sheet == null:
+		push_warning("CharmHUD: glisse heart_animated_2.png dans la propriété 'Heart Sheet' de l'Inspecteur !")
+		return
+
+	for i in range(HEART_FRAME_COUNT):
+		var atlas := AtlasTexture.new()
+		atlas.atlas = heart_sheet
+		atlas.region = Rect2(Vector2(i * HEART_FRAME_SIZE.x, 0.0), HEART_FRAME_SIZE)
+		_heart_frames.append(atlas)
+
+
+func _set_heart_frame(heart: TextureRect, frame_index: int) -> void:
+	if frame_index >= 0 and frame_index < _heart_frames.size():
+		heart.texture = _heart_frames[frame_index]
+
+
+func _animate_heart_break(heart: TextureRect, generation: int) -> void:
+	for frame in range(1, HEART_FRAME_COUNT):
+		await get_tree().create_timer(heart_break_frame_time).timeout
+		if generation != _reset_id:
+			return
+		_set_heart_frame(heart, frame)
+
+
+# --- Test autonome (uniquement si on lance CharmHUD seule avec Cmd+B) ---
+func _unhandled_input(event: InputEvent) -> void:
+	if not test_on_ready or get_tree().current_scene != self:
+		return
+
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_UP:
+			add_charm(8.0)
+			print("Charme +8 -> %.0f%%" % charm)
+		elif event.keycode == KEY_DOWN:
+			add_charm(-12.0)
+			add_red_flag(1)
+			print("Red Flag ! (%d/%d) | Charme -> %.0f%%" % [red_flags, max_red_flags, charm])
+		elif event.keycode == KEY_R:
+			reset()
+			print("Reset HUD !")

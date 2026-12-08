@@ -1,0 +1,139 @@
+{
+	"questions": [
+		{
+			"id": "q_weekend",
+			"text": "Alors, tu fais quoi de tes week-ends en général ?",
+			"choices": [
+				{
+					"text": "Je cuisine des plats maison et je fais de la rando.",
+					"charm_delta": 10,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Oh génial, j'adore les gens qui cuisinent !"
+				},
+				{
+					"text": "Séries sous un plaid, tranquille.",
+					"charm_delta": 2,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Classique mais efficace."
+				},
+				{
+					"text": "Je classe mes ex dans un Excel par niveau de toxicité.",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "...Pardon ?!"
+				}
+			]
+		},
+		{
+			"id": "q_resto",
+			"text": "Tu connaissais déjà ce restaurant ? L'ambiance est super sympa.",
+			"choices": [
+				{
+					"text": "Non, je l'ai choisi exprès pour nous ce soir.",
+					"charm_delta": 10,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Aww, c'est vraiment adorable !"
+				},
+				{
+					"text": "Oui, c'est juste à côté de chez moi.",
+					"charm_delta": 2,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Pratique au moins."
+				},
+				{
+					"text": "Ouais j'amène tous mes dates ici, j'ai la carte de fidélité.",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "annoyed",
+					"reaction": "Sympa de me sentir unique..."
+				}
+			]
+		},
+		{
+			"id": "q_passion",
+			"text": "C'est quoi ta plus grande passion dans la vie ?",
+			"choices": [
+				{
+					"text": "Découvrir de nouveaux endroits et rencontrer des gens curieux.",
+					"charm_delta": 10,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "On va bien s'entendre alors !"
+				},
+				{
+					"text": "Les jeux vidéo et le cinéma, un peu de tout.",
+					"charm_delta": 2,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Cool, tu me conseilleras un film."
+				},
+				{
+					"text": "Expliquer aux gens pourquoi ils ont tort sur les réseaux.",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "Ok... je sens que la soirée va être longue."
+				}
+			]
+		},
+		{
+			"id": "q_voyage",
+			"text": "Si tu pouvais partir n'importe où demain, tu irais où ?",
+			"choices": [
+				{
+					"text": "Un road-trip en Italie pour la bouffe et les paysages.",
+					"charm_delta": 10,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Tu viens de marquer énormément de points !"
+				},
+				{
+					"text": "Peu importe tant qu'il fait beau.",
+					"charm_delta": 2,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Simple et efficace."
+				},
+				{
+					"text": "Chez ma mère, elle fait encore ma lessive.",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "Euh... d'accord."
+				}
+			]
+		},
+		{
+			"id": "q_animaux",
+			"text": "Tu es plutôt chien ou chat ?",
+			"choices": [
+				{
+					"text": "J'adore les deux, j'ai grandi entouré d'animaux !",
+					"charm_delta": 10,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Pareil, j'adore ça !"
+				},
+				{
+					"text": "Pas vraiment de préférence, ils sont mignons.",
+					"charm_delta": 2,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Je vois."
+				},
+				{
+					"text": "Aucun, je préfère mon élevage de mygales dans ma chambre.",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "Ne m'invite jamais chez toi."
+				}
+			]
+		}
+	]
+}

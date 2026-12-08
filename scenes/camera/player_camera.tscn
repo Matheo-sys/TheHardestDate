@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cse4ha107vlxv"]
+
+[ext_resource type="Script" uid="uid://dvxbc5wv2jt6s" path="res://script/camera/head.gd" id="1_ferba"]
+[ext_resource type="Script" uid="uid://88ie2416g2nw" path="res://script/camera/test_phone_event.gd" id="1_xtk0h"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_phone"]
+size = Vector3(0.14, 0.03, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bd8nx"]
+
+[node name="Node3D" type="Node3D" unique_id=1221561554]
+transform = Transform3D(0.7368105, 0, 0.6760993, 0, 1, 0, -0.6760993, 0, 0.7368105, 0, 0, 0)
+script = ExtResource("1_xtk0h")
+
+[node name="PhoneTarget" type="Marker3D" parent="." unique_id=773485029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.72, -1.1)
+
+[node name="PhoneMesh" type="MeshInstance3D" parent="PhoneTarget" unique_id=1498765432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.067227006, 0, 0.80228615)
+mesh = SubResource("BoxMesh_phone")
+
+[node name="Head" type="Node3D" parent="." unique_id=1108165871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+script = ExtResource("1_ferba")
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=863517675]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="TargetObject" type="MeshInstance3D" parent="." unique_id=1208664729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -3)
+mesh = SubResource("BoxMesh_bd8nx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1848679053]
+layer = 2
+
+[node name="TestPhoneButton" type="Button" parent="CanvasLayer" unique_id=562603810]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 60.0
+grow_horizontal = 0
+text = "Tester appel téléphone"
