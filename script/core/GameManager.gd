@@ -18,8 +18,11 @@ var _session_id: int = 0
 
 func _ready() -> void:
 	dialog_box.choice_selected.connect(_on_choice_selected)
-	if phone_event_source != null and phone_event_source.has_signal("phone_event_toggled"):
-		phone_event_source.connect("phone_event_toggled", _on_phone_event_toggled)
+	if phone_event_source != null:
+		if phone_event_source.has_signal("phone_event_toggled"):
+			phone_event_source.connect("phone_event_toggled", _on_phone_event_toggled)
+		if phone_event_source.has_signal("phone_qte_completed"):
+			phone_event_source.connect("phone_qte_completed", _on_phone_qte_completed)
 	start_game()
 
 
@@ -98,6 +101,14 @@ func _end_game(won: bool, message: String) -> void:
 func _on_phone_event_toggled(is_active: bool) -> void:
 	if dialog_box != null:
 		dialog_box.visible = not is_active
+
+
+func _on_phone_qte_completed(success: bool) -> void:
+	if not is_game_active or success:
+		return
+	charm_hud.add_red_flag(1)
+	if charm_hud.red_flags >= charm_hud.max_red_flags:
+		_end_game(false, "GAME OVER — 4 Red Flags ! Elle a fui par les toilettes... (R pour rejouer)")
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -22,6 +22,14 @@ emission_energy_multiplier = 2.2
 [sub_resource type="BoxMesh" id="BoxMesh_t1dln"]
 size = Vector3(0.5085449, 0.8925781, 0.63720703)
 
+[sub_resource type="Environment" id="Environment_restaurant"]
+background_mode = 1
+background_color = Color(0.18, 0.16, 0.19, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.95, 0.88, 1)
+ambient_light_energy = 0.85
+tonemap_exposure = 1.15
+
 [node name="Main" type="Node3D" unique_id=1442826025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045971155, 0.34150624)
 script = ExtResource("1_7n028")
@@ -42,6 +50,21 @@ offset_right = -4.0
 
 [node name="Sketchfab_Scene" parent="." unique_id=967432257 instance=ExtResource("6_jvuow")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5349135, 1.4032776, 5.8180256)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2011223344]
+environment = SubResource("Environment_restaurant")
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=2011223345]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 6, 0)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="RestaurantFillLight" type="OmniLight3D" parent="." unique_id=2011223346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 2.4, -0.5)
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 2.2
+omni_range = 12.0
 
 [node name="PhoneTarget" type="Marker3D" parent="." unique_id=157063256]
 transform = Transform3D(0.89221555, 0, 0.45160973, 0, 1, 0, -0.45160973, 0, 0.89221555, -1.0393575, 0.510347, -0.36423898)
@@ -88,6 +111,48 @@ grow_horizontal = 0
 text = "Tester appel téléphone"
 metadata/_edit_use_anchors_ = true
 
+[node name="PhoneQTEPanel" type="PanelContainer" parent="CanvasLayer" unique_id=2011223347]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -170.0
+offset_right = 240.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="CanvasLayer/PhoneQTEPanel" unique_id=2011223348]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/PhoneQTEPanel/Margin" unique_id=2011223349]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="QTETitleLabel" type="Label" parent="CanvasLayer/PhoneQTEPanel/Margin/VBox" unique_id=2011223350]
+layout_mode = 2
+text = "TÉLÉPHONE QUI SONNE !
+Spamme [ESPACE] pour l'éteindre !"
+horizontal_alignment = 1
+
+[node name="QTEProgressBar" type="ProgressBar" parent="CanvasLayer/PhoneQTEPanel/Margin/VBox" unique_id=2011223351]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+max_value = 70.0
+show_percentage = false
+
+[node name="QTEStatusLabel" type="Label" parent="CanvasLayer/PhoneQTEPanel/Margin/VBox" unique_id=2011223352]
+layout_mode = 2
+text = "Appuis : 0 / 70   |   Temps : 10.0 s"
+horizontal_alignment = 1
+
 [node name="PhoneEvent" type="Node3D" parent="." unique_id=1987654321]
 script = ExtResource("7_phone_evt")
 head_path = NodePath("../Head")
@@ -95,3 +160,4 @@ phone_target_path = NodePath("../PhoneTarget/PhoneMesh")
 phone_screen_path = NodePath("../PhoneTarget/PhoneMesh/PhoneScreen")
 phone_screen_light_path = NodePath("../PhoneTarget/PhoneMesh/PhoneScreenLight")
 test_button_path = NodePath("../CanvasLayer/TestPhoneButton")
+qte_panel_path = NodePath("../CanvasLayer/PhoneQTEPanel")
