@@ -7,6 +7,73 @@
 [ext_resource type="Script" uid="uid://dvxbc5wv2jt6s" path="res://script/camera/head.gd" id="6_aain1"]
 [ext_resource type="PackedScene" uid="uid://dcdb6tsyc6v83" path="res://restaurant_in_the_evening/Restaurant.gltf" id="6_jvuow"]
 [ext_resource type="Script" uid="uid://88ie2416g2nw" path="res://script/camera/test_phone_event.gd" id="7_phone_evt"]
+[ext_resource type="Texture2D" path="res://assets/ui/dialog_panel.png" id="8_dialog_panel"]
+
+[sub_resource type="Environment" id="Environment_restaurant"]
+background_mode = 1
+background_color = Color(0.18, 0.16, 0.19, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.95, 0.88, 1)
+ambient_light_energy = 0.85
+tonemap_exposure = 1.15
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_panel"]
+texture = ExtResource("8_dialog_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_btn_normal"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+texture = ExtResource("8_dialog_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_btn_hover"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+texture = ExtResource("8_dialog_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(1.08, 1.04, 0.96, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_btn_pressed"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+texture = ExtResource("8_dialog_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(0.86, 0.8, 0.72, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_phone_btn_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qte_bg"]
+bg_color = Color(0.32, 0.22, 0.14, 0.35)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qte_fill"]
+bg_color = Color(0.82, 0.32, 0.26, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="BoxMesh" id="BoxMesh_f8067"]
 size = Vector3(0.14, 0.03, 0.26)
@@ -21,14 +88,6 @@ emission_energy_multiplier = 2.2
 
 [sub_resource type="BoxMesh" id="BoxMesh_t1dln"]
 size = Vector3(0.5085449, 0.8925781, 0.63720703)
-
-[sub_resource type="Environment" id="Environment_restaurant"]
-background_mode = 1
-background_color = Color(0.18, 0.16, 0.19, 1)
-ambient_light_source = 2
-ambient_light_color = Color(1, 0.95, 0.88, 1)
-ambient_light_energy = 0.85
-tonemap_exposure = 1.15
 
 [node name="Main" type="Node3D" unique_id=1442826025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045971155, 0.34150624)
@@ -100,19 +159,29 @@ mesh = SubResource("BoxMesh_t1dln")
 layer = 2
 
 [node name="TestPhoneButton" type="Button" parent="CanvasLayer" unique_id=1524678531]
+texture_filter = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -220.0
+offset_left = -240.0
 offset_top = 24.0
 offset_right = -24.0
-offset_bottom = 60.0
+offset_bottom = 68.0
 grow_horizontal = 0
+theme_override_colors/font_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_colors/font_focus_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_colors/font_pressed_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_colors/font_hover_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_phone_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_phone_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_phone_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_phone_btn_focus")
 text = "Tester appel téléphone"
 metadata/_edit_use_anchors_ = true
 
 [node name="PhoneQTEPanel" type="PanelContainer" parent="CanvasLayer" unique_id=2011223347]
 visible = false
+texture_filter = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -124,6 +193,7 @@ offset_right = 240.0
 offset_bottom = -36.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_phone_panel")
 
 [node name="Margin" type="MarginContainer" parent="CanvasLayer/PhoneQTEPanel" unique_id=2011223348]
 layout_mode = 2
@@ -138,6 +208,7 @@ theme_override_constants/separation = 10
 
 [node name="QTETitleLabel" type="Label" parent="CanvasLayer/PhoneQTEPanel/Margin/VBox" unique_id=2011223350]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.15, 0.09, 1)
 text = "TÉLÉPHONE QUI SONNE !
 Spamme [ESPACE] pour l'éteindre !"
 horizontal_alignment = 1
@@ -145,11 +216,14 @@ horizontal_alignment = 1
 [node name="QTEProgressBar" type="ProgressBar" parent="CanvasLayer/PhoneQTEPanel/Margin/VBox" unique_id=2011223351]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_qte_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qte_fill")
 max_value = 70.0
 show_percentage = false
 
 [node name="QTEStatusLabel" type="Label" parent="CanvasLayer/PhoneQTEPanel/Margin/VBox" unique_id=2011223352]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.15, 0.09, 1)
 text = "Appuis : 0 / 70   |   Temps : 10.0 s"
 horizontal_alignment = 1
 
