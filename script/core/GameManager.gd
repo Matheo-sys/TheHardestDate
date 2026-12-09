@@ -33,6 +33,10 @@ signal game_ended(won: bool)
 @export var phone_ring_charm_penalty: float = -4.0
 @export var phone_fail_charm_penalty: float = -8.0
 @export var phone_ring_drain_per_sec: float = 0.0
+@export var phone_qte_chance: float = 0.35
+@export var phone_qte_min_questions_between: int = 1
+@export var phone_qte_min_delay: float = 0.8
+@export var phone_qte_max_delay: float = 2.0
 
 @export_group("Audio Stun & Désaccordage (Red Flag)")
 @export var stun_music_duck_db: float = -22.0
@@ -44,10 +48,6 @@ signal game_ended(won: bool)
 const DETUNE_AMPLITUDE_BY_RF: Array[float] = [0.0, 0.018, 0.05, 0.095]
 const DETUNE_DRIFT_BY_RF: Array[float] = [0.0, -0.005, -0.02, -0.04]
 const DETUNE_SPEED_BY_RF: Array[float] = [0.0, 1.4, 2.3, 3.6]
-@export var phone_qte_chance: float = 0.45
-@export var phone_qte_min_questions_between: int = 1
-@export var phone_qte_min_delay: float = 0.6
-@export var phone_qte_max_delay: float = 1.8
 
 @onready var dialogue_manager: DialogueManager = %DialogueManager
 @onready var charm_hud: CharmHUD = %CharmUHD
