@@ -20,12 +20,14 @@ const HEART_FRAME_SIZE: Vector2 = Vector2(17, 17)
 @export var heart_sheet: Texture2D  # Glisser heart_animated_2.png ici dans l'Inspecteur
 @export var bar_tween_duration: float = 0.25
 @export var heart_break_frame_time: float = 0.08
+@export var muffled_cutoff_hz: float = 1400.0
 
 @export_group("Debug")
 @export var test_on_ready: bool = true  # Permet de tester la scène seule avec Cmd+B
 
 @onready var charm_bar: TextureProgressBar = %CharmBar
 @onready var heart_nodes: Array[TextureRect] = [%Heart1, %Heart2, %Heart3, %Heart4]
+@onready var heart_break_audio: AudioStreamPlayer = get_node_or_null("HeartBreakAudio") as AudioStreamPlayer
 
 var charm: float = 50.0
 var red_flags: int = 0
@@ -36,6 +38,7 @@ var _reset_id: int = 0
 
 
 func _ready() -> void:
+	_setup_muffled_audio_bus()
 	_build_heart_frames()
 	charm_bar.min_value = 0.0
 	charm_bar.max_value = max_charm
@@ -98,6 +101,9 @@ func add_red_flag(amount: int = 1) -> void:
 	red_flags = clampi(red_flags + amount, 0, max_red_flags)
 	red_flags_changed.emit(red_flags, max_red_flags)
 
+	if heart_break_audio != null:
+		heart_break_audio.play()
+
 	# Casse les cœurs de droite à gauche (Heart4 -> Heart3 -> Heart2 -> Heart1)
 	for step in range(old_rf + 1, red_flags + 1):
 		var heart_index: int = max_red_flags - step
@@ -122,6 +128,23 @@ func remove_red_flag(amount: int = 1) -> void:
 		var heart_index: int = max_red_flags - step
 		if heart_index >= 0 and heart_index < heart_nodes.size():
 			_animate_heart_heal(heart_nodes[heart_index], _reset_id)
+
+
+func _setup_muffled_audio_bus() -> void:
+	if heart_break_audio == null:
+		return
+	var bus_idx: int = AudioServer.get_bus_index("MuffledSFX")
+	if bus_idx == -1:
+		bus_idx = AudioServer.bus_count
+		AudioServer.add_bus(bus_idx)
+		AudioServer.set_bus_name(bus_idx, "MuffledSFX")
+		AudioServer.set_bus_send(bus_idx, "Master")
+		var lowpass := AudioEffectLowPassFilter.new()
+		lowpass.cutoff_hz = muffled_cutoff_hz
+		lowpass.resonance = 0.5
+		lowpass.db = AudioEffectFilter.FILTER_6DB
+		AudioServer.add_bus_effect(bus_idx, lowpass)
+	heart_break_audio.bus = "MuffledSFX"
 
 
 func _build_heart_frames() -> void:

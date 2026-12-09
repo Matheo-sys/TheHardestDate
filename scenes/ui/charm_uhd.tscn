@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d18q72ck4e3dr" path="res://assets/ui/hearts/health_bar_decoration.png" id="2_15br0"]
 [ext_resource type="Texture2D" uid="uid://dxc4k8bpoobtk" path="res://assets/ui/hearts/health_bar.png" id="3_564hj"]
 [ext_resource type="Texture2D" uid="uid://cd1bfytbjrjcg" path="res://assets/ui/hearts/heart_animated_2.png" id="4_15br0"]
+[ext_resource type="AudioStream" path="res://assets/audio/flashbang-gah-dayum.mp3" id="5_flashbang"]
 
 [node name="CharmUHD" type="Control" unique_id=1890879235]
 layout_mode = 3
@@ -81,3 +82,8 @@ custom_minimum_size = Vector2(51, 51)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="HeartBreakAudio" type="AudioStreamPlayer" parent="." unique_id=2011223399]
+stream = ExtResource("5_flashbang")
+volume_db = -4.0
+pitch_scale = 1.6

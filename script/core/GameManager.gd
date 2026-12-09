@@ -40,6 +40,7 @@ signal game_ended(won: bool)
 @onready var stress_overlay: StressOverlay = get_node_or_null("%StressOverlay") as StressOverlay
 @onready var p1_sprite: Sprite3D = get_node_or_null("Sprite3D") as Sprite3D
 @onready var phone_event_source: Node = _find_phone_event_source()
+@onready var background_music: AudioStreamPlayer = get_node_or_null("BackgroundMusic") as AudioStreamPlayer
 
 var is_game_active: bool = false
 var _session_id: int = 0
@@ -65,6 +66,8 @@ func _ready() -> void:
 		stress_overlay.tier0_timed_out.connect(_on_tier0_timed_out)
 		stress_overlay.sweat_failed.connect(_on_sweat_failed)
 		stress_overlay.all_thoughts_cleared.connect(_on_all_thoughts_cleared)
+	if background_music != null:
+		background_music.finished.connect(background_music.play)
 	if phone_event_source != null:
 		if phone_event_source.has_signal("phone_event_toggled"):
 			phone_event_source.connect("phone_event_toggled", _on_phone_event_toggled)
