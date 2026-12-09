@@ -20,7 +20,8 @@ const HEART_FRAME_SIZE: Vector2 = Vector2(17, 17)
 @export var heart_sheet: Texture2D  # Glisser heart_animated_2.png ici dans l'Inspecteur
 @export var bar_tween_duration: float = 0.25
 @export var heart_break_frame_time: float = 0.08
-@export var muffled_cutoff_hz: float = 1400.0
+@export var stun_sfx_volume_db: float = -10.0
+@export var muffled_cutoff_hz: float = 2600.0
 
 @export_group("Debug")
 @export var test_on_ready: bool = true  # Permet de tester la scène seule avec Cmd+B
@@ -102,7 +103,8 @@ func add_red_flag(amount: int = 1) -> void:
 	red_flags_changed.emit(red_flags, max_red_flags)
 
 	if heart_break_audio != null:
-		heart_break_audio.play()
+		heart_break_audio.stop()
+		heart_break_audio.play(0.0)
 
 	# Casse les cœurs de droite à gauche (Heart4 -> Heart3 -> Heart2 -> Heart1)
 	for step in range(old_rf + 1, red_flags + 1):
@@ -145,6 +147,7 @@ func _setup_muffled_audio_bus() -> void:
 		lowpass.db = AudioEffectFilter.FILTER_6DB
 		AudioServer.add_bus_effect(bus_idx, lowpass)
 	heart_break_audio.bus = "MuffledSFX"
+	heart_break_audio.volume_db = stun_sfx_volume_db
 
 
 func _build_heart_frames() -> void:

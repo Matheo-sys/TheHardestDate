@@ -89,7 +89,7 @@ omni_range = 14.0
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("8_menu_bgm")
-volume_db = -22.0
+volume_db = -30.0
 autoplay = true
 
 [node name="MenuCamera" type="Camera3D" parent="."]

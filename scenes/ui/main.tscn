@@ -134,7 +134,7 @@ omni_range = 12.0
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=2011223354]
 stream = ExtResource("13_chill_bgm")
-volume_db = -22.0
+volume_db = -30.0
 autoplay = true
 
 [node name="PhoneTarget" type="Marker3D" parent="." unique_id=157063256]
@@ -158,7 +158,7 @@ omni_range = 0.8
 
 [node name="PhoneRingAudio" type="AudioStreamPlayer" parent="PhoneTarget/PhoneMesh" unique_id=2011223353]
 stream = ExtResource("12_phone_ring")
-volume_db = -12.0
+volume_db = -19.0
 
 [node name="Head" type="Node3D" parent="." unique_id=826071537]
 transform = Transform3D(0.9339602, -0.0304514, 0.3560773, 0, 0.9963632, 0.0852079, -0.357377, -0.0795808, 0.9305636, -0.7149844, 0.8547511, 1.0557716)

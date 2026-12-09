@@ -33,6 +33,17 @@ signal game_ended(won: bool)
 @export var phone_ring_charm_penalty: float = -4.0
 @export var phone_fail_charm_penalty: float = -8.0
 @export var phone_ring_drain_per_sec: float = 0.0
+
+@export_group("Audio Stun & Désaccordage (Red Flag)")
+@export var stun_music_duck_db: float = -22.0
+@export var stun_music_pitch: float = 0.72
+@export var stun_hold_duration: float = 2.2
+@export var stun_recover_duration: float = 3.2
+@export var music_detune_enabled: bool = true
+
+const DETUNE_AMPLITUDE_BY_RF: Array[float] = [0.0, 0.018, 0.05, 0.095]
+const DETUNE_DRIFT_BY_RF: Array[float] = [0.0, -0.005, -0.02, -0.04]
+const DETUNE_SPEED_BY_RF: Array[float] = [0.0, 1.4, 2.3, 3.6]
 @export var phone_qte_chance: float = 0.45
 @export var phone_qte_min_questions_between: int = 1
 @export var phone_qte_min_delay: float = 0.6
@@ -57,12 +68,23 @@ var _calm_points: int = 0
 var _questions_answered: int = 0
 var _questions_since_last_phone: int = 0
 var _phone_trigger_token: int = 0
+var _last_red_flags: int = 0
 var _current_question: Dictionary = {}
 var _endings_data: Dictionary = {}
+var _base_music_volume_db: float = -30.0
+var _base_music_pitch: float = 1.0
+var _stun_pitch_mult: float = 1.0
+var _detune_time: float = 0.0
+var _current_detune_amp: float = 0.0
+var _current_detune_drift: float = 0.0
+var _stun_audio_tween: Tween = null
 
 
 func _ready() -> void:
 	_load_endings()
+	if background_music != null:
+		_base_music_volume_db = background_music.volume_db
+		_base_music_pitch = background_music.pitch_scale
 	dialog_box.choice_selected.connect(_on_choice_selected)
 	dialog_box.advance_requested.connect(_on_dialogue_advance_requested)
 	charm_hud.red_flags_changed.connect(_on_red_flags_changed)
@@ -104,7 +126,9 @@ func start_game() -> void:
 	_questions_answered = 0
 	_questions_since_last_phone = 0
 	_phone_trigger_token += 1
+	_last_red_flags = 0
 	_current_question = {}
+	_reset_music_stun_filter()
 	if phone_event_source != null and phone_event_source.has_method("_stop_phone_event"):
 		phone_event_source.call("_stop_phone_event")
 
@@ -139,6 +163,8 @@ func _run_intro_and_first_question(expected_session: int) -> void:
 
 
 func _process(delta: float) -> void:
+	_update_music_detune(delta)
+
 	if not is_game_active or not _is_phone_ringing or phone_ring_drain_per_sec <= 0.0:
 		return
 	charm_hud.drain_charm(phone_ring_drain_per_sec * delta)
@@ -146,6 +172,29 @@ func _process(delta: float) -> void:
 		if phone_event_source != null and phone_event_source.has_method("_stop_phone_event"):
 			phone_event_source.call("_stop_phone_event")
 		_check_end_conditions()
+
+
+func _update_music_detune(delta: float) -> void:
+	if background_music == null:
+		return
+
+	var rf_idx: int = clampi(charm_hud.red_flags if (is_game_active and music_detune_enabled) else 0, 0, DETUNE_AMPLITUDE_BY_RF.size() - 1)
+	var target_amp: float = DETUNE_AMPLITUDE_BY_RF[rf_idx]
+	var target_drift: float = DETUNE_DRIFT_BY_RF[rf_idx]
+	var speed: float = DETUNE_SPEED_BY_RF[rf_idx]
+
+	var smooth: float = clampf(delta * 2.5, 0.0, 1.0)
+	_current_detune_amp = lerpf(_current_detune_amp, target_amp, smooth)
+	_current_detune_drift = lerpf(_current_detune_drift, target_drift, smooth)
+
+	var detune_mult: float = 1.0
+	if _current_detune_amp > 0.0005 or absf(_current_detune_drift) > 0.0005:
+		_detune_time += delta * maxf(speed, 1.0)
+		# Deux sinusoïdes non-harmoniques -> effet cassette/vinyle désaccordé qui "joue faux"
+		var wobble: float = 0.65 * sin(_detune_time) + 0.35 * sin(_detune_time * 2.13 + 1.1)
+		detune_mult = 1.0 + _current_detune_drift + wobble * _current_detune_amp
+
+	background_music.pitch_scale = clampf(_base_music_pitch * _stun_pitch_mult * detune_mult, 0.35, 1.5)
 
 
 func _get_idle_date_mood() -> String:
@@ -444,9 +493,52 @@ func _on_sweat_failed() -> void:
 
 
 func _on_red_flags_changed(current_red_flags: int, _max_red_flags: int) -> void:
+	if current_red_flags > _last_red_flags:
+		_trigger_red_flag_audio_stun()
+	_last_red_flags = current_red_flags
 	if stress_overlay != null:
 		stress_overlay.set_red_flags(current_red_flags)
 	_sync_dialog_panic_mode()
+
+
+func _exit_tree() -> void:
+	_reset_music_stun_filter()
+
+
+func _reset_music_stun_filter() -> void:
+	if _stun_audio_tween != null and _stun_audio_tween.is_valid():
+		_stun_audio_tween.kill()
+	_stun_pitch_mult = 1.0
+	_detune_time = 0.0
+	_current_detune_amp = 0.0
+	_current_detune_drift = 0.0
+	if background_music != null:
+		background_music.volume_db = _base_music_volume_db
+		background_music.pitch_scale = _base_music_pitch
+
+
+func _trigger_red_flag_audio_stun() -> void:
+	if background_music == null:
+		return
+	if _stun_audio_tween != null and _stun_audio_tween.is_valid():
+		_stun_audio_tween.kill()
+
+	var ducked_db: float = _base_music_volume_db + stun_music_duck_db
+	var stunned_pitch: float = clampf(stun_music_pitch, 0.35, 1.0)
+
+	_stun_audio_tween = create_tween()
+	# Attaque instantanée : la musique chute en volume et ralentit (effet sonné/étourdi)
+	_stun_audio_tween.tween_property(background_music, "volume_db", ducked_db, 0.08) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_stun_audio_tween.parallel().tween_property(self, "_stun_pitch_mult", stunned_pitch, 0.12) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	# Maintien pendant que le son de flashbang résonne clairement
+	_stun_audio_tween.tween_interval(stun_hold_duration)
+	# Retour lent et progressif à la musique (avec le désaccordage du nouveau palier Red Flag)
+	_stun_audio_tween.tween_property(background_music, "volume_db", _base_music_volume_db, stun_recover_duration) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_stun_audio_tween.parallel().tween_property(self, "_stun_pitch_mult", 1.0, stun_recover_duration) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
 func _end_game(won: bool, message: String, end_type: String = "") -> void:
