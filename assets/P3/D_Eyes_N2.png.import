@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcs883afuyq3"
 path.s3tc="res://.godot/imported/D_Eyes_N2.png-308e8c89c293b89697c34d15f631bf4c.s3tc.ctex"
+path.etc2="res://.godot/imported/D_Eyes_N2.png-308e8c89c293b89697c34d15f631bf4c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/P3/D_Eyes_N2.png"
-dest_files=["res://.godot/imported/D_Eyes_N2.png-308e8c89c293b89697c34d15f631bf4c.s3tc.ctex"]
+dest_files=["res://.godot/imported/D_Eyes_N2.png-308e8c89c293b89697c34d15f631bf4c.s3tc.ctex", "res://.godot/imported/D_Eyes_N2.png-308e8c89c293b89697c34d15f631bf4c.etc2.ctex"]
 
 [params]
 

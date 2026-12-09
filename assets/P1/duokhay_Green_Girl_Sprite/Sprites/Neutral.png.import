@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgg4aren850th"
 path.s3tc="res://.godot/imported/Neutral.png-b323717bc5ce0dcf291b3d26f890f161.s3tc.ctex"
+path.etc2="res://.godot/imported/Neutral.png-b323717bc5ce0dcf291b3d26f890f161.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/P1/duokhay_Green_Girl_Sprite/Sprites/Neutral.png"
-dest_files=["res://.godot/imported/Neutral.png-b323717bc5ce0dcf291b3d26f890f161.s3tc.ctex"]
+dest_files=["res://.godot/imported/Neutral.png-b323717bc5ce0dcf291b3d26f890f161.s3tc.ctex", "res://.godot/imported/Neutral.png-b323717bc5ce0dcf291b3d26f890f161.etc2.ctex"]
 
 [params]
 

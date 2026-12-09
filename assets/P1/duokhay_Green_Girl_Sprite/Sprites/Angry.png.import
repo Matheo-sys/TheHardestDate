@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgrjiy2v3fpf8"
 path.s3tc="res://.godot/imported/Angry.png-f619d9dd3d83028f2162b989a4e249e4.s3tc.ctex"
+path.etc2="res://.godot/imported/Angry.png-f619d9dd3d83028f2162b989a4e249e4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/P1/duokhay_Green_Girl_Sprite/Sprites/Angry.png"
-dest_files=["res://.godot/imported/Angry.png-f619d9dd3d83028f2162b989a4e249e4.s3tc.ctex"]
+dest_files=["res://.godot/imported/Angry.png-f619d9dd3d83028f2162b989a4e249e4.s3tc.ctex", "res://.godot/imported/Angry.png-f619d9dd3d83028f2162b989a4e249e4.etc2.ctex"]
 
 [params]
 

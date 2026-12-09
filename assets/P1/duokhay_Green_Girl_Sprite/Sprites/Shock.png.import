@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dni6xmh63ykj2"
 path.s3tc="res://.godot/imported/Shock.png-b8f8cd929780e922cbe3c1edb5ced607.s3tc.ctex"
+path.etc2="res://.godot/imported/Shock.png-b8f8cd929780e922cbe3c1edb5ced607.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/P1/duokhay_Green_Girl_Sprite/Sprites/Shock.png"
-dest_files=["res://.godot/imported/Shock.png-b8f8cd929780e922cbe3c1edb5ced607.s3tc.ctex"]
+dest_files=["res://.godot/imported/Shock.png-b8f8cd929780e922cbe3c1edb5ced607.s3tc.ctex", "res://.godot/imported/Shock.png-b8f8cd929780e922cbe3c1edb5ced607.etc2.ctex"]
 
 [params]
 

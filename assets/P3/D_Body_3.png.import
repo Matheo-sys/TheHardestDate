@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccpkar4tnhmmq"
 path.s3tc="res://.godot/imported/D_Body_3.png-e3c4b0792c6e0960fd8c926774d4c8d7.s3tc.ctex"
+path.etc2="res://.godot/imported/D_Body_3.png-e3c4b0792c6e0960fd8c926774d4c8d7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/P3/D_Body_3.png"
-dest_files=["res://.godot/imported/D_Body_3.png-e3c4b0792c6e0960fd8c926774d4c8d7.s3tc.ctex"]
+dest_files=["res://.godot/imported/D_Body_3.png-e3c4b0792c6e0960fd8c926774d4c8d7.s3tc.ctex", "res://.godot/imported/D_Body_3.png-e3c4b0792c6e0960fd8c926774d4c8d7.etc2.ctex"]
 
 [params]
 

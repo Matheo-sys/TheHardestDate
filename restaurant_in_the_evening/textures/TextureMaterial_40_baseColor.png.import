@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cck4lc2gco15k"
 path.s3tc="res://.godot/imported/TextureMaterial_40_baseColor.png-cdc7610f1499a20706d7c0f36e3cb3de.s3tc.ctex"
+path.etc2="res://.godot/imported/TextureMaterial_40_baseColor.png-cdc7610f1499a20706d7c0f36e3cb3de.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://restaurant_in_the_evening/textures/TextureMaterial_40_baseColor.png"
-dest_files=["res://.godot/imported/TextureMaterial_40_baseColor.png-cdc7610f1499a20706d7c0f36e3cb3de.s3tc.ctex"]
+dest_files=["res://.godot/imported/TextureMaterial_40_baseColor.png-cdc7610f1499a20706d7c0f36e3cb3de.s3tc.ctex", "res://.godot/imported/TextureMaterial_40_baseColor.png-cdc7610f1499a20706d7c0f36e3cb3de.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxifhgk5u2wxi"
 path.s3tc="res://.godot/imported/D_Mouth_J1.png-f39280fbad00926ba6873ff3140da55f.s3tc.ctex"
+path.etc2="res://.godot/imported/D_Mouth_J1.png-f39280fbad00926ba6873ff3140da55f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/P3/D_Mouth_J1.png"
-dest_files=["res://.godot/imported/D_Mouth_J1.png-f39280fbad00926ba6873ff3140da55f.s3tc.ctex"]
+dest_files=["res://.godot/imported/D_Mouth_J1.png-f39280fbad00926ba6873ff3140da55f.s3tc.ctex", "res://.godot/imported/D_Mouth_J1.png-f39280fbad00926ba6873ff3140da55f.etc2.ctex"]
 
 [params]
 
