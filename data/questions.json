@@ -2,15 +2,15 @@
 	"intro_lines": [
 		{
 			"text": "Bonsoir ! Désolée du petit retard, j'ai failli me perdre en venant.",
-			"mood": "happy"
+			"mood": "shy"
 		},
 		{
 			"text": "En tout cas le resto est vraiment canon...",
-			"mood": "neutral"
+			"mood": "happy"
 		},
 		{
 			"text": "Bon, j'espère que tu es prêt à survivre à mes questions !",
-			"mood": "happy"
+			"mood": "love"
 		}
 	],
 	"transitions": [
@@ -20,15 +20,15 @@
 		},
 		{
 			"text": "Un serveur passe à côté de votre table. L'ambiance est tamisée.",
-			"mood": "neutral"
+			"mood": "calm"
 		},
 		{
 			"text": "Elle joue machinalement avec sa serviette avant de reprendre la parole.",
-			"mood": "neutral"
+			"mood": "shy"
 		},
 		{
 			"text": "Petit silence autour de la table. La bougie vacille légèrement.",
-			"mood": "neutral"
+			"mood": "calm"
 		},
 		{
 			"text": "Elle s'appuie sur ses coudes et te fixe avec curiosité.",
@@ -40,7 +40,7 @@
 		},
 		{
 			"text": "Je note tout ça dans un coin de ma tête, tu sais...",
-			"mood": "neutral"
+			"mood": "blush"
 		}
 	],
 	"questions": [
@@ -48,13 +48,14 @@
 			"id": "q_resto",
 			"phase": 1,
 			"intro_phrase": "Elle jette un coup d'œil aux bougies et aux tables autour de vous.",
+			"intro_mood": "happy",
 			"text": "Tu connaissais déjà ce restaurant ? L'ambiance est super sympa.",
 			"choices": [
 				{
 					"text": "Non, j'ai cherché un endroit cosy exprès pour nous ce soir.",
 					"charm_delta": 6,
 					"red_flag_delta": 0,
-					"mood": "happy",
+					"mood": "blush",
 					"reaction": "Aww, c'est vraiment adorable d'avoir pris le temps !"
 				},
 				{
@@ -77,6 +78,7 @@
 			"id": "q_etudes",
 			"phase": 1,
 			"intro_phrase": "Au fait, on n'a même pas encore parlé de ce que tu fais de tes journées !",
+			"intro_mood": "happy",
 			"text": "Tu fais des études en ce moment, ou tu bosses déjà ?",
 			"outro_phrase": "Ça donne déjà une petite idée de ton rythme de vie !",
 			"choices": [
@@ -86,7 +88,7 @@
 						{
 							"charm_delta": 6,
 							"red_flag_delta": 0,
-							"mood": "happy",
+							"mood": "love",
 							"reaction": "Oh trop stylé ! J'adore les gens de la Coding Factory, ils sont hyper débrouillards !"
 						},
 						{
@@ -117,20 +119,21 @@
 			"id": "q_weekend",
 			"phase": 1,
 			"intro_phrase": "Moi j'adore savoir comment les gens occupent leur temps libre.",
+			"intro_mood": "happy",
 			"text": "Alors, tu fais quoi de tes week-ends en général ?",
 			"choices": [
 				{
 					"text": "Je cuisine des plats maison et je sors prendre l'air.",
 					"charm_delta": 6,
 					"red_flag_delta": 0,
-					"mood": "happy",
+					"mood": "love",
 					"reaction": "Oh génial, j'adore les gens qui savent cuisiner !"
 				},
 				{
 					"text": "Séries sous un plaid et un peu de repos, rien de fou.",
 					"charm_delta": 3,
 					"red_flag_delta": 0,
-					"mood": "neutral",
+					"mood": "calm",
 					"reaction": "Classique mais efficace, ça fait du bien."
 				},
 				{
@@ -146,6 +149,7 @@
 			"id": "q_metier_reve",
 			"phase": 1,
 			"intro_phrase": "Tiens, question un peu plus ambitieuse pour briser la glace...",
+			"intro_mood": "neutral",
 			"text": "Si tu pouvais choisir, c'est quoi ton métier de rêve ?",
 			"outro_phrase": "C'est toujours marrant de voir ce qui fait rêver les gens.",
 			"choices": [
@@ -155,7 +159,7 @@
 						{
 							"charm_delta": 6,
 							"red_flag_delta": 0,
-							"mood": "happy",
+							"mood": "love",
 							"reaction": "Sérieux ?! Je m'y intéresse à fond aussi, tu m'expliqueras tes projets !"
 						},
 						{
@@ -177,7 +181,7 @@
 					"text": "Peu importe le boulot tant que la paie tombe à la fin du mois.",
 					"charm_delta": 3,
 					"red_flag_delta": 0,
-					"mood": "neutral",
+					"mood": "sad",
 					"reaction": "Pragmatique, au moins tu es honnête."
 				}
 			]
@@ -186,13 +190,14 @@
 			"id": "q_animaux",
 			"phase": 1,
 			"intro_phrase": "Attention, c'est le genre de question qui peut tout changer pour moi !",
+			"intro_mood": "love",
 			"text": "Question décisive : tu es plutôt chien ou chat ?",
 			"choices": [
 				{
 					"text": "J'adore les deux, j'ai grandi entouré d'animaux !",
 					"charm_delta": 6,
 					"red_flag_delta": 0,
-					"mood": "happy",
+					"mood": "love",
 					"reaction": "Meilleure réponse possible, j'adore ça !"
 				},
 				{
@@ -215,6 +220,7 @@
 			"id": "q_musique",
 			"phase": 1,
 			"intro_phrase": "J'aime bien la playlist du resto ce soir, ça me fait penser...",
+			"intro_mood": "calm",
 			"text": "Tu écoutes quoi en boucle dans tes écouteurs en ce moment ?",
 			"choices": [
 				{
@@ -228,7 +234,7 @@
 					"text": "Les classiques pop et rap du moment, rien de très original.",
 					"charm_delta": 3,
 					"red_flag_delta": 0,
-					"mood": "neutral",
+					"mood": "calm",
 					"reaction": "Ça passe toujours bien en voiture."
 				},
 				{
@@ -244,20 +250,21 @@
 			"id": "q_voyage",
 			"phase": 2,
 			"intro_phrase": "Les plats arrivent bientôt... En attendant, fais-moi un peu voyager !",
+			"intro_mood": "happy",
 			"text": "Si tu pouvais partir n'importe où demain, tu irais où ?",
 			"choices": [
 				{
 					"text": "Un road-trip en Italie pour la cuisine et les petits villages.",
 					"charm_delta": 6,
 					"red_flag_delta": 0,
-					"mood": "happy",
+					"mood": "love",
 					"reaction": "Tu viens de marquer énormément de points là !"
 				},
 				{
 					"text": "Quelque part au soleil, pas besoin d'aller à l'autre bout du monde.",
 					"charm_delta": 3,
 					"red_flag_delta": 0,
-					"mood": "neutral",
+					"mood": "calm",
 					"reaction": "Simple et reposant, pourquoi pas."
 				},
 				{
@@ -273,6 +280,7 @@
 			"id": "q_cuisine",
 			"phase": 2,
 			"intro_phrase": "En parlant de manger, ça sent tellement bon ici que ça me donne faim.",
+			"intro_mood": "happy",
 			"text": "Si tu devais me cuisiner un plat pour m'impressionner, tu ferais quoi ?",
 			"outro_phrase": "Bon, je garde ça en tête si un jour on passe en cuisine !",
 			"choices": [
@@ -280,14 +288,14 @@
 					"text": "Des pâtes fraîches maison avec une vraie sauce mijotée.",
 					"charm_delta": 6,
 					"red_flag_delta": 0,
-					"mood": "happy",
+					"mood": "blush",
 					"reaction": "Ok, quand est-ce que tu m'invites ?"
 				},
 				{
 					"text": "Un truc simple mais bon, genre un bon burger ou une quiche.",
 					"charm_delta": 3,
 					"red_flag_delta": 0,
-					"mood": "neutral",
+					"mood": "happy",
 					"reaction": "Simple et efficace, j'approuve."
 				},
 				{
@@ -303,6 +311,7 @@
 			"id": "q_cinema",
 			"phase": 2,
 			"intro_phrase": "J'essaie de voir si on survivrait à une soirée Netflix ensemble...",
+			"intro_mood": "shy",
 			"text": "C'est quoi ton style de films préféré quand tu vas au ciné ?",
 			"choices": [
 				{
@@ -311,13 +320,13 @@
 						{
 							"charm_delta": 6,
 							"red_flag_delta": 0,
-							"mood": "happy",
+							"mood": "love",
 							"reaction": "Pareil ! On n'a jamais peur ensemble, faut qu'on s'en fasse un !"
 						},
 						{
 							"charm_delta": -12,
 							"red_flag_delta": 1,
-							"mood": "annoyed",
+							"mood": "sad",
 							"reaction": "Hors de question, je fais des cauchemars pendant trois semaines..."
 						}
 					]
@@ -342,6 +351,7 @@
 			"id": "q_sport",
 			"phase": 2,
 			"intro_phrase": "Bon, changeons un peu de sujet !",
+			"intro_mood": "neutral",
 			"text": "Tu fais un peu de sport ou tu es plutôt team canapé ?",
 			"choices": [
 				{
@@ -371,6 +381,7 @@
 			"id": "q_reseaux",
 			"phase": 2,
 			"intro_phrase": "Elle remarque ton téléphone posé sur la table et sourit.",
+			"intro_mood": "happy",
 			"text": "Tu passes beaucoup de temps sur les réseaux sociaux ?",
 			"outro_phrase": "On est tous un peu accros au fond, mais y a des limites !",
 			"choices": [
@@ -380,7 +391,7 @@
 						{
 							"charm_delta": 6,
 							"red_flag_delta": 0,
-							"mood": "happy",
+							"mood": "blush",
 							"reaction": "Trop cool ! Je passerai te voir dans le chat, tu me donneras ton pseudo !"
 						},
 						{
@@ -402,7 +413,7 @@
 					"text": "Je regarde Youtube et Twitch toute la journée, c'est ma vie.",
 					"charm_delta": -12,
 					"red_flag_delta": 1,
-					"mood": "disgusted",
+					"mood": "sad",
 					"reaction": "Ok... Faut sortir parfois."
 				}
 			]
@@ -411,6 +422,7 @@
 			"id": "q_karaoke",
 			"phase": 2,
 			"intro_phrase": "Petit test d'ambiance : j'adore voir si les gens assument le ridicule.",
+			"intro_mood": "shy",
 			"text": "On t'entraîne dans un karaoké avec des amis : tu fais quoi ?",
 			"choices": [
 				{
@@ -419,7 +431,7 @@
 						{
 							"charm_delta": 6,
 							"red_flag_delta": 0,
-							"mood": "happy",
+							"mood": "shy",
 							"reaction": "Hahaha j'adore ! L'autodérision c'est le plus grand green flag !"
 						},
 						{
@@ -434,14 +446,14 @@
 					"text": "Je chante en duo si quelqu'un vient m'aider sur le refrain.",
 					"charm_delta": 6,
 					"red_flag_delta": 0,
-					"mood": "happy",
+					"mood": "blush",
 					"reaction": "Marché conclu, on se fera un duo alors !"
 				},
 				{
 					"text": "J'aime pas trop chanter, je préfère écouter.",
 					"charm_delta": -12,
 					"red_flag_delta": 1,
-					"mood": "annoyed",
+					"mood": "sad",
 					"reaction": "Quelle ambiance de folie..."
 				}
 			]
@@ -450,6 +462,7 @@
 			"id": "q_astro",
 			"phase": 2,
 			"intro_phrase": "Promets-moi de ne pas rigoler, mes copines m'ont obligée à demander...",
+			"intro_mood": "shy",
 			"text": "Question très sérieuse : tu crois un peu à l'astrologie ?",
 			"outro_phrase": "Mes copines vont me faire un débrief complet demain matin de toute façon.",
 			"choices": [
@@ -459,7 +472,7 @@
 						{
 							"charm_delta": 6,
 							"red_flag_delta": 0,
-							"mood": "happy",
+							"mood": "love",
 							"reaction": "Nooon ! C'est exactement le signe le plus compatible avec le mien !"
 						},
 						{
@@ -490,6 +503,7 @@
 			"id": "q_potes",
 			"phase": 2,
 			"intro_phrase": "On en apprend souvent beaucoup sur quelqu'un grâce à son entourage.",
+			"intro_mood": "neutral",
 			"text": "Tes amis te décriraient comment en un mot ?",
 			"choices": [
 				{
@@ -503,7 +517,7 @@
 					"text": "Plutôt calme et facile à vivre au quotidien.",
 					"charm_delta": 3,
 					"red_flag_delta": 0,
-					"mood": "neutral",
+					"mood": "calm",
 					"reaction": "C'est agréable les gens posés."
 				},
 				{
@@ -519,6 +533,7 @@
 			"id": "q_compliment_piege",
 			"phase": 3,
 			"intro_phrase": "La soirée avance bien... Elle penche légèrement la tête vers toi.",
+			"intro_mood": "blush",
 			"text": "Tu as l'air de bien m'observer depuis tout à l'heure, tout va bien ?",
 			"outro_phrase": "Haha, c'est dans ces moments-là qu'on voit si quelqu'un perd ses moyens.",
 			"choices": [
@@ -526,14 +541,14 @@
 					"text": "Oui, je trouve juste que tu as un sourire super lumineux.",
 					"charm_delta": 6,
 					"red_flag_delta": 0,
-					"mood": "happy",
+					"mood": "blush",
 					"reaction": "Oh merci... tu vas me faire rougir !"
 				},
 				{
 					"text": "Oui pardon, j'écoutais juste attentivement ce que tu disais.",
 					"charm_delta": 3,
 					"red_flag_delta": 0,
-					"mood": "neutral",
+					"mood": "shy",
 					"reaction": "Haha ok, tu m'as fait peur une seconde."
 				},
 				{
@@ -549,6 +564,7 @@
 			"id": "q_conflit",
 			"phase": 3,
 			"intro_phrase": "Maintenant qu'on se connaît un peu mieux, passons aux vraies questions...",
+			"intro_mood": "neutral",
 			"text": "Quand tu as un désaccord avec quelqu'un que tu aimes bien, tu réagis comment ?",
 			"choices": [
 				{
@@ -562,7 +578,7 @@
 					"text": "Je prends un peu de recul cinq minutes et on en discute.",
 					"charm_delta": 3,
 					"red_flag_delta": 0,
-					"mood": "neutral",
+					"mood": "calm",
 					"reaction": "Sage réaction, ça évite de dire n'importe quoi."
 				},
 				{
@@ -578,6 +594,7 @@
 			"id": "q_defaut",
 			"phase": 3,
 			"intro_phrase": "Jusqu'ici tu essaies de montrer ton meilleur profil, mais je ne suis pas dupe...",
+			"intro_mood": "shy",
 			"text": "Sois honnête, c'est quoi ton plus gros défaut ?",
 			"outro_phrase": "Merci d'avoir joué le jeu, tout le monde en a de toute façon !",
 			"choices": [
@@ -585,14 +602,14 @@
 					"text": "Je réfléchis parfois un peu trop avant de me lancer, mais je me soigne.",
 					"charm_delta": 6,
 					"red_flag_delta": 0,
-					"mood": "happy",
+					"mood": "shy",
 					"reaction": "Haha c'est honnête et plutôt mignon comme défaut."
 				},
 				{
 					"text": "Je suis pas toujours super matinal le week-end.",
 					"charm_delta": 3,
 					"red_flag_delta": 0,
-					"mood": "neutral",
+					"mood": "calm",
 					"reaction": "Ça va, je suis pareille le dimanche."
 				},
 				{
@@ -608,6 +625,7 @@
 			"id": "q_avenir",
 			"phase": 3,
 			"intro_phrase": "On approche du dessert... Laisse-moi te poser une question un peu plus profonde.",
+			"intro_mood": "calm",
 			"text": "Tu te vois où dans cinq ans, si tout se passe bien ?",
 			"choices": [
 				{
@@ -637,20 +655,21 @@
 			"id": "q_soiree_ideale",
 			"phase": 3,
 			"intro_phrase": "Le restaurant commence doucement à se vider autour de nous...",
+			"intro_mood": "calm",
 			"text": "Dis-moi, c'est quoi une soirée idéale pour toi ?",
 			"choices": [
 				{
 					"text": "Un bon resto comme ce soir suivi d'une balade pour discuter.",
 					"charm_delta": 6,
 					"red_flag_delta": 0,
-					"mood": "happy",
+					"mood": "blush",
 					"reaction": "Tu sais parler aux gens toi, j'aime beaucoup l'idée !"
 				},
 				{
 					"text": "Un verre tranquille dans un bar pas trop bruyant.",
 					"charm_delta": 3,
 					"red_flag_delta": 0,
-					"mood": "neutral",
+					"mood": "calm",
 					"reaction": "Simple et sympa, j'aime bien."
 				},
 				{
@@ -659,13 +678,13 @@
 						{
 							"charm_delta": 6,
 							"red_flag_delta": 0,
-							"mood": "happy",
+							"mood": "love",
 							"reaction": "Oh trop bien, tu m'apprendras à jouer !"
 						},
 						{
 							"charm_delta": -12,
 							"red_flag_delta": 1,
-							"mood": "disgusted",
+							"mood": "annoyed",
 							"reaction": "Wow... Le geek."
 						}
 					]
@@ -676,6 +695,7 @@
 			"id": "q_addition",
 			"phase": 3,
 			"intro_phrase": "Le serveur passe près de la table avec le terminal de paiement à la main...",
+			"intro_mood": "shy",
 			"text": "Par pure curiosité, au premier date tu préfères faire comment pour l'addition ?",
 			"outro_phrase": "C'est dingue comme ce petit moment peut vite devenir gênant en vrai.",
 			"choices": [

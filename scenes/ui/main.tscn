@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://dvxbc5wv2jt6s" path="res://script/camera/head.gd" id="6_aain1"]
 [ext_resource type="PackedScene" uid="uid://dcdb6tsyc6v83" path="res://restaurant_in_the_evening/Restaurant.gltf" id="6_jvuow"]
 [ext_resource type="Script" uid="uid://88ie2416g2nw" path="res://script/camera/test_phone_event.gd" id="7_phone_evt"]
-[ext_resource type="Texture2D" path="res://assets/ui/dialog_panel.png" id="8_dialog_panel"]
+[ext_resource type="Texture2D" uid="uid://bpdgphxjo65du" path="res://assets/ui/dialog_panel.png" id="8_dialog_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/stress_overlay.tscn" id="9_stress_ov"]
 [ext_resource type="Texture2D" uid="uid://dni6xmh63ykj2" path="res://assets/P1/duokhay_Green_Girl_Sprite/Sprites/Shock.png" id="10_p1_shock"]
 [ext_resource type="Script" uid="uid://b3vrdm6omix8c" path="res://script/P1/p1.gd" id="11_p1_script"]
@@ -19,63 +19,6 @@ ambient_light_source = 2
 ambient_light_color = Color(1, 0.95, 0.88, 1)
 ambient_light_energy = 0.85
 tonemap_exposure = 1.15
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_panel"]
-texture = ExtResource("8_dialog_panel")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_btn_normal"]
-content_margin_left = 14.0
-content_margin_top = 8.0
-content_margin_right = 14.0
-content_margin_bottom = 8.0
-texture = ExtResource("8_dialog_panel")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_btn_hover"]
-content_margin_left = 14.0
-content_margin_top = 8.0
-content_margin_right = 14.0
-content_margin_bottom = 8.0
-texture = ExtResource("8_dialog_panel")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-modulate_color = Color(1.08, 1.04, 0.96, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_btn_pressed"]
-content_margin_left = 14.0
-content_margin_top = 8.0
-content_margin_right = 14.0
-content_margin_bottom = 8.0
-texture = ExtResource("8_dialog_panel")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-modulate_color = Color(0.86, 0.8, 0.72, 1)
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_phone_btn_focus"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qte_bg"]
-bg_color = Color(0.32, 0.22, 0.14, 0.35)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qte_fill"]
-bg_color = Color(0.82, 0.32, 0.26, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
 
 [sub_resource type="BoxMesh" id="BoxMesh_f8067"]
 size = Vector3(0.14, 0.03, 0.26)
@@ -90,6 +33,64 @@ emission_energy_multiplier = 2.2
 
 [sub_resource type="BoxMesh" id="BoxMesh_t1dln"]
 size = Vector3(0.5085449, 0.8925781, 0.63720703)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_btn_normal"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+texture = ExtResource("8_dialog_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_btn_pressed"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+texture = ExtResource("8_dialog_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(0.86, 0.8, 0.72, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_btn_hover"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+texture = ExtResource("8_dialog_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(1.08, 1.04, 0.96, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_phone_btn_focus"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_panel"]
+texture = ExtResource("8_dialog_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qte_bg"]
+bg_color = Color(0.32, 0.22, 0.14, 0.35)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qte_fill"]
+bg_color = Color(0.82, 0.32, 0.26, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="Main" type="Node3D" unique_id=1442826025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045971155, 0.34150624)
