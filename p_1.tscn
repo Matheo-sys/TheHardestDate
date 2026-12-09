@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://blnl8oax7xgpt"]
+
+[ext_resource type="Texture2D" uid="uid://dni6xmh63ykj2" path="res://assets/P1/duokhay_Green_Girl_Sprite/Sprites/Shock.png" id="1_jjlup"]
+[ext_resource type="Script" uid="uid://b3vrdm6omix8c" path="res://script/P1/p1.gd" id="2_hvadw"]
+
+[node name="P1" type="Node3D" unique_id=1999526163]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1997917313]
+transform = Transform3D(0.9919438, -0.12491542, -0.02106111, 0.12522638, 0.9920273, 0.014150785, 0.019125545, -0.016674189, 0.99967796, 0.8469608, -0.00083887577, -0.03206539)
+pixel_size = 0.001
+texture = ExtResource("1_jjlup")
+script = ExtResource("2_hvadw")

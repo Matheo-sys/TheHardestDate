@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbgr1bs4eg8q0"
-path.s3tc="res://.godot/imported/P1_Ema clothes cavity.png-9a5b938117a0c3bccacbf5c669422f0c.s3tc.ctex"
+uid="uid://b8y56pi50qg23"
+path.s3tc="res://.godot/imported/Doki.png-a3e53086bd0eecb1e952f0b05913e9eb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "b6b6b60be60cea1a8d7d3580896e89f2"
-}
 
 [deps]
 
-source_file="res://assets/femme/P1_Ema clothes cavity.png"
-dest_files=["res://.godot/imported/P1_Ema clothes cavity.png-9a5b938117a0c3bccacbf5c669422f0c.s3tc.ctex"]
+source_file="res://assets/P1/duokhay_Green_Girl_Sprite/Sprites/Doki.png"
+dest_files=["res://.godot/imported/Doki.png-a3e53086bd0eecb1e952f0b05913e9eb.s3tc.ctex"]
 
 [params]
 

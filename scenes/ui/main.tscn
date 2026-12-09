@@ -7,6 +7,16 @@
 [ext_resource type="Script" uid="uid://dvxbc5wv2jt6s" path="res://script/camera/head.gd" id="6_aain1"]
 [ext_resource type="PackedScene" uid="uid://dcdb6tsyc6v83" path="res://restaurant_in_the_evening/Restaurant.gltf" id="6_jvuow"]
 [ext_resource type="Script" uid="uid://88ie2416g2nw" path="res://script/camera/test_phone_event.gd" id="7_phone_evt"]
+[ext_resource type="Texture2D" uid="uid://dni6xmh63ykj2" path="res://assets/P1/duokhay_Green_Girl_Sprite/Sprites/Shock.png" id="8_yiij1"]
+[ext_resource type="Script" uid="uid://b3vrdm6omix8c" path="res://script/P1/p1.gd" id="9_dpyut"]
+
+[sub_resource type="Environment" id="Environment_restaurant"]
+background_mode = 1
+background_color = Color(0.18, 0.16, 0.19, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.95, 0.88, 1)
+ambient_light_energy = 0.85
+tonemap_exposure = 1.15
 
 [sub_resource type="BoxMesh" id="BoxMesh_f8067"]
 size = Vector3(0.14, 0.03, 0.26)
@@ -21,14 +31,6 @@ emission_energy_multiplier = 2.2
 
 [sub_resource type="BoxMesh" id="BoxMesh_t1dln"]
 size = Vector3(0.5085449, 0.8925781, 0.63720703)
-
-[sub_resource type="Environment" id="Environment_restaurant"]
-background_mode = 1
-background_color = Color(0.18, 0.16, 0.19, 1)
-ambient_light_source = 2
-ambient_light_color = Color(1, 0.95, 0.88, 1)
-ambient_light_energy = 0.85
-tonemap_exposure = 1.15
 
 [node name="Main" type="Node3D" unique_id=1442826025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045971155, 0.34150624)
@@ -161,3 +163,11 @@ phone_screen_path = NodePath("../PhoneTarget/PhoneMesh/PhoneScreen")
 phone_screen_light_path = NodePath("../PhoneTarget/PhoneMesh/PhoneScreenLight")
 test_button_path = NodePath("../CanvasLayer/TestPhoneButton")
 qte_panel_path = NodePath("../CanvasLayer/PhoneQTEPanel")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1217502716]
+transform = Transform3D(0.9904573, -0.12583022, 0.0562241, 0.12522636, 0.9920273, 0.014150787, -0.05755644, -0.0069750063, 0.99831796, -1.2780988, 0.6602335, -0.41585755)
+pixel_size = 0.001
+texture = ExtResource("8_yiij1")
+script = ExtResource("9_dpyut")
+
+[node name="BoucheSprite" type="Sprite3D" parent="Sprite3D" unique_id=1732788116]
