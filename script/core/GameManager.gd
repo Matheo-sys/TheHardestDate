@@ -45,6 +45,32 @@ signal game_ended(won: bool)
 @export var stun_recover_duration: float = 3.2
 @export var music_detune_enabled: bool = true
 
+@export_group("SFX & Voix")
+@export var good_answer_sfx: AudioStream
+@export var neutral_answer_sfx: AudioStream
+@export var smirk_sfx: AudioStream
+@export var win_sfx: AudioStream
+@export var lose_sfx: AudioStream
+@export var voice_streams: Array[AudioStream] = []
+@export var good_sfx_volume_db: float = -10.0
+@export var neutral_sfx_volume_db: float = -12.0
+@export var smirk_sfx_volume_db: float = -10.0
+@export var end_sfx_volume_db: float = -8.0
+@export var voice_volume_db: float = -14.0
+@export var voice_min_duration: float = 0.65
+@export var voice_max_duration: float = 2.1
+@export var end_music_duck_db: float = -12.0
+
+const DEFAULT_GOOD_ANSWER_SFX: String = "res://assets/audio/goodanswer.mp3"
+const DEFAULT_NEUTRAL_ANSWER_SFX: String = "res://assets/audio/neutralanswer.mp3"
+const DEFAULT_SMIRK_SFX: String = "res://assets/audio/smirking-emote-animal-crossing.mp3"
+const DEFAULT_WIN_SFX: String = "res://assets/audio/winsound.mp3"
+const DEFAULT_LOSE_SFX: String = "res://assets/audio/loosesound.mp3"
+const DEFAULT_VOICE_STREAMS: Array[String] = [
+	"res://assets/audio/voice1.mp3",
+	"res://assets/audio/voice2.mp3",
+]
+
 const DETUNE_AMPLITUDE_BY_RF: Array[float] = [0.0, 0.018, 0.05, 0.095]
 const DETUNE_DRIFT_BY_RF: Array[float] = [0.0, -0.005, -0.02, -0.04]
 const DETUNE_SPEED_BY_RF: Array[float] = [0.0, 1.4, 2.3, 3.6]
@@ -78,10 +104,16 @@ var _detune_time: float = 0.0
 var _current_detune_amp: float = 0.0
 var _current_detune_drift: float = 0.0
 var _stun_audio_tween: Tween = null
+var _sfx_player: AudioStreamPlayer = null
+var _voice_player: AudioStreamPlayer = null
+var _end_audio_player: AudioStreamPlayer = null
+var _voice_play_id: int = 0
+var _voice_fade_tween: Tween = null
 
 
 func _ready() -> void:
 	_load_endings()
+	_setup_audio_players()
 	if background_music != null:
 		_base_music_volume_db = background_music.volume_db
 		_base_music_pitch = background_music.pitch_scale
@@ -128,6 +160,7 @@ func start_game() -> void:
 	_phone_trigger_token += 1
 	_last_red_flags = 0
 	_current_question = {}
+	_stop_all_sfx_and_voice()
 	_reset_music_stun_filter()
 	if phone_event_source != null and phone_event_source.has_method("_stop_phone_event"):
 		phone_event_source.call("_stop_phone_event")
@@ -232,7 +265,9 @@ func _show_next_question() -> void:
 
 	var choices: Array = question.get("choices", []).duplicate(true)
 	choices.shuffle()
-	dialog_box.display_question(str(question.get("text", "")), choices)
+	var question_text: String = str(question.get("text", ""))
+	dialog_box.display_question(question_text, choices)
+	_play_p1_voice(question_text)
 
 	if stress_overlay != null:
 		stress_overlay.start_question_timer()
@@ -286,10 +321,12 @@ func _on_choice_selected(_choice_index: int, choice_data: Dictionary) -> void:
 	_phone_trigger_token += 1
 	_is_in_dialogue_sequence = true
 	_questions_answered += 1
+	_stop_p1_voice()
 	if stress_overlay != null:
 		stress_overlay.stop_question_timer()
 
 	var current_session: int = _session_id
+	var is_random_choice: bool = choice_data.has("random_outcomes")
 	var outcome: Dictionary = _resolve_choice_outcome(choice_data)
 
 	var charm_delta: float = float(outcome.get("charm_delta", 0))
@@ -306,11 +343,18 @@ func _on_choice_selected(_choice_index: int, choice_data: Dictionary) -> void:
 		_reset_calm_streaks()
 		charm_hud.add_red_flag(red_flag_delta)
 	else:
-		_update_tier1_recovery_streak(charm_delta)
+		var calm_triggered: bool = _update_tier1_recovery_streak(charm_delta)
+		if calm_triggered or (is_random_choice and charm_delta >= great_answer_charm_min):
+			_play_sfx(smirk_sfx, smirk_sfx_volume_db)
+		elif charm_delta >= great_answer_charm_min:
+			_play_sfx(good_answer_sfx, good_sfx_volume_db)
+		else:
+			_play_sfx(neutral_answer_sfx, neutral_sfx_volume_db)
 
 	# 1. Dialogue d'après-question (réaction de P1, sans cartes)
+	# (On coupe la voix pendant le stun flashbang d'un Red Flag pour garder l'effet sonore propre)
 	if not reaction.is_empty():
-		var ok: bool = await _play_dialogue_line(reaction, mood, current_session)
+		var ok: bool = await _play_dialogue_line(reaction, mood, current_session, red_flag_delta <= 0)
 		if not ok:
 			return
 	else:
@@ -344,7 +388,7 @@ func _on_choice_selected(_choice_index: int, choice_data: Dictionary) -> void:
 
 ## Affiche une ligne de dialogue sans cartes pendant une durée adaptée à sa longueur.
 ## Skippable au clic gauche ou Entrée après dialogue_skip_lockout secondes ; se met en pause pendant le QTE Téléphone.
-func _play_dialogue_line(text: String, mood: String, expected_session: int) -> bool:
+func _play_dialogue_line(text: String, mood: String, expected_session: int, play_voice: bool = true) -> bool:
 	if text.is_empty():
 		return expected_session == _session_id and is_game_active
 
@@ -352,6 +396,10 @@ func _play_dialogue_line(text: String, mood: String, expected_session: int) -> b
 		date_mood_changed.emit(mood)
 
 	dialog_box.display_dialogue_line(text, true)
+	if play_voice:
+		_play_p1_voice(text)
+	else:
+		_stop_p1_voice()
 	_skip_requested = false
 
 	var duration: float = clampf(
@@ -364,6 +412,7 @@ func _play_dialogue_line(text: String, mood: String, expected_session: int) -> b
 	while elapsed < duration:
 		await get_tree().process_frame
 		if expected_session != _session_id or not is_game_active:
+			_stop_p1_voice()
 			return false
 		if _is_phone_ringing:
 			_skip_requested = false
@@ -373,6 +422,7 @@ func _play_dialogue_line(text: String, mood: String, expected_session: int) -> b
 			break
 
 	_skip_requested = false
+	_stop_p1_voice()
 	return expected_session == _session_id and is_game_active
 
 
@@ -382,9 +432,9 @@ func _reset_calm_streaks() -> void:
 		stress_overlay.set_calm_progress(0, calm_points_goal)
 
 
-func _update_tier1_recovery_streak(charm_delta: float) -> void:
+func _update_tier1_recovery_streak(charm_delta: float) -> bool:
 	if stress_overlay == null or not stress_overlay.can_earn_calm():
-		return
+		return false
 
 	var gained: int = great_answer_calm_points if charm_delta >= great_answer_charm_min else basic_answer_calm_points
 	_calm_points = mini(_calm_points + gained, calm_points_goal)
@@ -393,8 +443,9 @@ func _update_tier1_recovery_streak(charm_delta: float) -> void:
 		_calm_points = 0
 		stress_overlay.apply_calm_reward(true)
 		_sync_dialog_panic_mode()
-	else:
-		stress_overlay.set_calm_progress(_calm_points, calm_points_goal)
+		return true
+	stress_overlay.set_calm_progress(_calm_points, calm_points_goal)
+	return false
 
 
 func _sync_dialog_panic_mode() -> void:
@@ -424,7 +475,7 @@ func _handle_question_timeout(reaction_text: String) -> void:
 		charm_hud.add_charm(timeout_charm_penalty)
 	charm_hud.add_red_flag(1)
 
-	var ok: bool = await _play_dialogue_line(reaction_text, "annoyed", current_session)
+	var ok: bool = await _play_dialogue_line(reaction_text, "annoyed", current_session, false)
 	if not ok:
 		return
 
@@ -502,7 +553,150 @@ func _on_red_flags_changed(current_red_flags: int, _max_red_flags: int) -> void:
 
 
 func _exit_tree() -> void:
+	_stop_all_sfx_and_voice()
 	_reset_music_stun_filter()
+
+
+func _setup_audio_players() -> void:
+	if good_answer_sfx == null:
+		good_answer_sfx = load(DEFAULT_GOOD_ANSWER_SFX) as AudioStream
+	if neutral_answer_sfx == null:
+		neutral_answer_sfx = load(DEFAULT_NEUTRAL_ANSWER_SFX) as AudioStream
+	if smirk_sfx == null:
+		smirk_sfx = load(DEFAULT_SMIRK_SFX) as AudioStream
+	if win_sfx == null:
+		win_sfx = load(DEFAULT_WIN_SFX) as AudioStream
+	if lose_sfx == null:
+		lose_sfx = load(DEFAULT_LOSE_SFX) as AudioStream
+	if voice_streams.is_empty():
+		for path in DEFAULT_VOICE_STREAMS:
+			var stream := load(path) as AudioStream
+			if stream != null:
+				voice_streams.append(stream)
+
+	_sfx_player = AudioStreamPlayer.new()
+	_sfx_player.name = "AnswerSFXPlayer"
+	_sfx_player.bus = &"Master"
+	add_child(_sfx_player)
+
+	_voice_player = AudioStreamPlayer.new()
+	_voice_player.name = "P1VoicePlayer"
+	_voice_player.bus = &"Master"
+	add_child(_voice_player)
+
+	_end_audio_player = AudioStreamPlayer.new()
+	_end_audio_player.name = "EndGameSFXPlayer"
+	_end_audio_player.bus = &"Master"
+	_end_audio_player.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_end_audio_player)
+
+
+func _play_sfx(stream: AudioStream, volume_db: float) -> void:
+	if _sfx_player == null or stream == null:
+		return
+	_sfx_player.stop()
+	_sfx_player.stream = stream
+	_sfx_player.volume_db = volume_db
+	_sfx_player.pitch_scale = 1.0
+	_sfx_player.play(0.0)
+
+
+func _is_narrator_line(text: String) -> bool:
+	var t: String = text.strip_edges()
+	if t.is_empty():
+		return true
+	if t.begins_with("Elle ") or t.contains(" Elle "):
+		return true
+	for prefix in ["Un serveur", "Le serveur", "Petit silence", "La musique"]:
+		if t.begins_with(prefix):
+			return true
+	return false
+
+
+func _play_p1_voice(text: String) -> void:
+	if _voice_player == null or not is_game_active or _is_phone_ringing:
+		return
+	if voice_streams.is_empty() or _is_narrator_line(text):
+		_stop_p1_voice()
+		return
+
+	var stream: AudioStream = voice_streams[randi() % voice_streams.size()]
+	if stream == null:
+		return
+
+	_voice_play_id += 1
+	var my_id: int = _voice_play_id
+	if _voice_fade_tween != null and _voice_fade_tween.is_valid():
+		_voice_fade_tween.kill()
+
+	var speak_duration: float = clampf(
+		0.45 + float(text.length()) * 0.024,
+		voice_min_duration,
+		voice_max_duration
+	)
+	var stream_len: float = stream.get_length()
+	var max_offset: float = maxf(0.0, stream_len - speak_duration - 0.5)
+	var start_pos: float = randf_range(0.0, max_offset) if max_offset > 0.1 else 0.0
+
+	_voice_player.stop()
+	_voice_player.stream = stream
+	_voice_player.volume_db = voice_volume_db
+	_voice_player.pitch_scale = randf_range(0.96, 1.05)
+	_voice_player.play(start_pos)
+
+	_schedule_voice_stop(my_id, speak_duration)
+
+
+func _schedule_voice_stop(expected_id: int, duration: float) -> void:
+	await get_tree().create_timer(duration, false).timeout
+	if expected_id != _voice_play_id or _voice_player == null or not _voice_player.playing:
+		return
+	_voice_fade_tween = create_tween()
+	_voice_fade_tween.tween_property(_voice_player, "volume_db", -45.0, 0.14) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_voice_fade_tween.tween_callback(func() -> void:
+		if expected_id == _voice_play_id and _voice_player != null:
+			_voice_player.stop()
+	)
+
+
+func _stop_p1_voice() -> void:
+	_voice_play_id += 1
+	if _voice_fade_tween != null and _voice_fade_tween.is_valid():
+		_voice_fade_tween.kill()
+	if _voice_player != null and _voice_player.playing:
+		_voice_player.stop()
+
+
+func _stop_all_sfx_and_voice() -> void:
+	_stop_p1_voice()
+	if _sfx_player != null and _sfx_player.playing:
+		_sfx_player.stop()
+	if _end_audio_player != null and _end_audio_player.playing:
+		_end_audio_player.stop()
+
+
+func _play_end_game_sound(won: bool) -> void:
+	_stop_p1_voice()
+	if _sfx_player != null and _sfx_player.playing:
+		_sfx_player.stop()
+
+	# Baisse doucement la musique de fond pour laisser respirer le jingle de fin
+	if background_music != null:
+		if _stun_audio_tween != null and _stun_audio_tween.is_valid():
+			_stun_audio_tween.kill()
+		_stun_pitch_mult = 1.0
+		_stun_audio_tween = create_tween()
+		_stun_audio_tween.tween_property(background_music, "volume_db", _base_music_volume_db + end_music_duck_db, 0.25) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	var stream: AudioStream = win_sfx if won else lose_sfx
+	if _end_audio_player != null and stream != null:
+		_end_audio_player.stop()
+		_end_audio_player.stream = stream
+		_end_audio_player.volume_db = end_sfx_volume_db
+		_end_audio_player.pitch_scale = 1.0
+		_end_audio_player.play(0.0)
 
 
 func _reset_music_stun_filter() -> void:
@@ -545,6 +739,7 @@ func _end_game(won: bool, message: String, end_type: String = "") -> void:
 	_phone_trigger_token += 1
 	is_game_active = false
 	_is_in_dialogue_sequence = false
+	_play_end_game_sound(won)
 	if phone_event_source != null and phone_event_source.has_method("_stop_phone_event"):
 		phone_event_source.call("_stop_phone_event")
 	if stress_overlay != null:
@@ -602,6 +797,8 @@ func _trigger_phone_after_delay(expected_session: int, expected_token: int, dela
 
 func _on_phone_event_toggled(is_active: bool) -> void:
 	_is_phone_ringing = is_active
+	if is_active:
+		_stop_p1_voice()
 	if dialog_box != null:
 		dialog_box.visible = not is_active
 	if stress_overlay != null:
