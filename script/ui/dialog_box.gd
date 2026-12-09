@@ -1,11 +1,14 @@
 class_name DialogueBox
 extends Control
-## Boîte de dialogue modulaire : affiche une question et 3 cartes de réponses cliquables.
-## Supporte aussi le mode panique (Palier 3) : clic désactivé + touches clavier aléatoires à chaque question.
+## Boîte de dialogue modulaire :
+## - Mode Question : affiche la question + les 3 cartes de réponses dessous.
+## - Mode Dialogue (intro, réaction, transition, fin) : masque les cartes et n'affiche que le texte.
+## - Supporte le mode panique (Palier 3) : clic désactivé sur les cartes + touches clavier aléatoires.
 
 signal choice_selected(choice_index: int, choice_data: Dictionary)
+signal advance_requested
 
-# Pool de touches faciles d'accès (zéro conflit avec ESPACE=tel, SHIFT=sueur, T=test tel, R=reset)
+# Pool de touches faciles d'accès (zéro conflit avec ESPACE=tel/pensées, SHIFT=sueur, T=test tel, R=reset)
 const RANDOM_KEY_POOL: Array[Dictionary] = [
 	{ "label": "A", "keycode": KEY_A },
 	{ "label": "Z", "keycode": KEY_Z },
@@ -25,6 +28,7 @@ const RANDOM_KEY_POOL: Array[Dictionary] = [
 @export var test_on_ready: bool = true
 
 @onready var question_label: Label = %QuestionLabel
+@onready var cards_container: Control = %CardsContainer
 @onready var cards: Array[Button] = [%Card1, %Card2, %Card3]
 
 var _current_choices: Array[Dictionary] = []
@@ -32,6 +36,8 @@ var _mouse_click_enabled: bool = true
 var _random_keys_enabled: bool = false
 var _active_key_bindings: Array[Dictionary] = []
 var _is_locked: bool = false
+var _dialogue_only_mode: bool = false
+var _can_skip_dialogue: bool = false
 
 
 func _ready() -> void:
@@ -44,11 +50,14 @@ func _ready() -> void:
 		_run_standalone_test()
 
 
-## Affiche une question et remplit les cartes de réponses dessous.
+## Affiche une question et réaffiche les 3 cartes de réponses dessous.
 func display_question(question_text: String, choices: Array) -> void:
+	_dialogue_only_mode = false
+	_can_skip_dialogue = false
 	question_label.text = question_text
 	_current_choices.clear()
 	_is_locked = false
+	cards_container.visible = true
 
 	if _random_keys_enabled:
 		_roll_random_key_bindings()
@@ -69,10 +78,18 @@ func display_question(question_text: String, choices: Array) -> void:
 			cards[i].visible = false
 
 
-## Affiche un texte simple (ex: réaction de P1) et verrouille les cartes.
-func display_reaction(reaction_text: String) -> void:
-	question_label.text = reaction_text
+## Affiche un dialogue sans carte de réponse (intro, réaction de P1, transition, fin de partie).
+func display_dialogue_line(text: String, allow_skip: bool = true) -> void:
+	_dialogue_only_mode = true
+	_can_skip_dialogue = allow_skip
+	question_label.text = text
+	cards_container.visible = false
 	set_locked(true)
+
+
+## Alias rétrocompatible pour afficher une réaction / fin de partie sans cartes.
+func display_reaction(reaction_text: String) -> void:
+	display_dialogue_line(reaction_text, true)
 
 
 ## Verrouille/déverrouille toutes les interactions (pendant une réaction, un QTE ou des pensées intrusives).
@@ -99,6 +116,8 @@ func set_random_keys_enabled(enabled: bool) -> void:
 ## Retourne les rectangles écran des cartes visibles (pour placer les bulles de pensées pile dessus).
 func get_cards_global_rects() -> Array[Rect2]:
 	var rects: Array[Rect2] = []
+	if not cards_container.visible:
+		return rects
 	for card in cards:
 		if card.visible:
 			rects.append(card.get_global_rect())
@@ -123,13 +142,34 @@ func _get_key_label_for_card(index: int) -> String:
 
 
 func _on_card_pressed(index: int) -> void:
-	if _is_locked or not _mouse_click_enabled:
+	if _is_locked or _dialogue_only_mode or not _mouse_click_enabled:
 		return
 	_select_choice(index)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_locked or not visible or _current_choices.is_empty():
+	if not visible:
+		return
+
+	# En mode dialogue sans cartes : clic gauche ou Entrée permet de passer à la ligne suivante
+	if _dialogue_only_mode:
+		if not _can_skip_dialogue:
+			return
+		if event is InputEventMouseButton:
+			var mouse_btn := event as InputEventMouseButton
+			if mouse_btn.pressed and mouse_btn.button_index == MOUSE_BUTTON_LEFT:
+				advance_requested.emit()
+				get_viewport().set_input_as_handled()
+				return
+		elif event is InputEventKey:
+			var key_ev := event as InputEventKey
+			if key_ev.pressed and not key_ev.echo and (key_ev.keycode == KEY_ENTER or key_ev.keycode == KEY_KP_ENTER):
+				advance_requested.emit()
+				get_viewport().set_input_as_handled()
+				return
+		return
+
+	if _is_locked or _current_choices.is_empty():
 		return
 
 	# Mode Palier 3 : écoute les 3 touches dynamiques tirées pour cette question

@@ -1,26 +1,37 @@
 class_name GameManager
 extends Node3D
-## Chef d'orchestre : relie DialogueManager, DialogBox et CharmUHD.
+## Chef d'orchestre : relie DialogueManager, DialogBox, CharmUHD et StressOverlay.
+## Gère l'introduction, les dialogues sans cartes (réactions + transitions),
+## les choix "Quitte ou Double" (random_outcomes) et le timing de lecture adaptatif.
 
 signal date_mood_changed(mood: String)
 signal game_ended(won: bool)
 
-@export var reaction_delay: float = 0.9
-@export var timeout_charm_penalty: float = -20.0
+@export_group("Boucle & Pénalités")
+@export var max_questions: int = 20
+@export var timeout_charm_penalty: float = -12.0
 @export var timeout_reaction_text: String = "Tu comptes me répondre un jour ?..."
 @export var tier0_timeout_reaction_text: String = "Euh... tu comptes me fixer en silence longtemps ? C'est un peu gênant là..."
-@export var sweat_fail_charm_penalty: float = -20.0
+@export var sweat_fail_charm_penalty: float = -12.0
 @export_file("*.json") var endings_file_path: String = "res://data/endings.json"
 
-@export_group("Récupération Palier 1")
-@export var great_answer_charm_min: float = 8.0
+@export_group("Rythme des dialogues")
+@export var dialogue_base_duration: float = 1.15
+@export var dialogue_seconds_per_char: float = 0.032
+@export var dialogue_min_duration: float = 1.45
+@export var dialogue_max_duration: float = 3.5
+@export var dialogue_skip_lockout: float = 0.35
+@export var transition_every_n_questions: int = 2
+
+@export_group("Récupération Calme")
+@export var great_answer_charm_min: float = 6.0
 @export var calm_points_goal: int = 15
 @export var great_answer_calm_points: int = 5
 @export var basic_answer_calm_points: int = 3
 
 @export_group("QTE Téléphone")
-@export var phone_ring_charm_penalty: float = -6.0
-@export var phone_fail_charm_penalty: float = -14.0
+@export var phone_ring_charm_penalty: float = -4.0
+@export var phone_fail_charm_penalty: float = -8.0
 @export var phone_ring_drain_per_sec: float = 0.0
 
 @onready var dialogue_manager: DialogueManager = %DialogueManager
@@ -31,15 +42,19 @@ signal game_ended(won: bool)
 
 var is_game_active: bool = false
 var _session_id: int = 0
-var _is_waiting_reaction: bool = false
+var _is_in_dialogue_sequence: bool = false
 var _is_phone_ringing: bool = false
+var _skip_requested: bool = false
 var _calm_points: int = 0
+var _questions_answered: int = 0
+var _current_question: Dictionary = {}
 var _endings_data: Dictionary = {}
 
 
 func _ready() -> void:
 	_load_endings()
 	dialog_box.choice_selected.connect(_on_choice_selected)
+	dialog_box.advance_requested.connect(_on_dialogue_advance_requested)
 	charm_hud.red_flags_changed.connect(_on_red_flags_changed)
 	if stress_overlay != null:
 		stress_overlay.head_node = get_node_or_null("Head")
@@ -64,10 +79,15 @@ func _find_phone_event_source() -> Node:
 
 func start_game() -> void:
 	_session_id += 1
+	var my_session: int = _session_id
 	is_game_active = true
-	_is_waiting_reaction = false
+	_is_in_dialogue_sequence = true
 	_is_phone_ringing = false
+	_skip_requested = false
 	_calm_points = 0
+	_questions_answered = 0
+	_current_question = {}
+
 	dialog_box.set_mouse_click_enabled(true)
 	dialog_box.set_random_keys_enabled(false)
 	if stress_overlay != null:
@@ -75,6 +95,21 @@ func start_game() -> void:
 	charm_hud.reset()
 	dialogue_manager.reset_deck()
 	date_mood_changed.emit("neutral")
+
+	_run_intro_and_first_question(my_session)
+
+
+func _run_intro_and_first_question(expected_session: int) -> void:
+	var intro_lines: Array[Dictionary] = dialogue_manager.get_intro_lines()
+	for line in intro_lines:
+		var text: String = str(line.get("text", "")).strip_edges()
+		var mood: String = str(line.get("mood", "neutral"))
+		var ok: bool = await _play_dialogue_line(text, mood, expected_session)
+		if not ok:
+			return
+
+	if expected_session != _session_id or not is_game_active:
+		return
 	_show_next_question()
 
 
@@ -89,11 +124,24 @@ func _process(delta: float) -> void:
 
 
 func _show_next_question() -> void:
-	_is_waiting_reaction = false
+	var current_session: int = _session_id
 	var question: Dictionary = dialogue_manager.get_next_question()
 	if question.is_empty():
-		dialog_box.display_reaction("Aucune question trouvée dans res://data/questions.json !")
+		dialog_box.display_dialogue_line("Aucune question trouvée dans res://data/questions.json !", false)
 		return
+
+	_current_question = question
+
+	# Joue la phrase d'introduction spécifique à cette question (sans cartes) si présente
+	var intro_phrase: String = str(question.get("intro_phrase", "")).strip_edges()
+	if not intro_phrase.is_empty():
+		_is_in_dialogue_sequence = true
+		var intro_mood: String = str(question.get("intro_mood", "neutral"))
+		var ok: bool = await _play_dialogue_line(intro_phrase, intro_mood, current_session)
+		if not ok:
+			return
+
+	_is_in_dialogue_sequence = false
 
 	var panic_mode: bool = stress_overlay != null and stress_overlay.is_tier3_active()
 	dialog_box.set_mouse_click_enabled(not panic_mode)
@@ -114,7 +162,7 @@ func _show_next_question() -> void:
 
 
 func _spawn_thoughts_for_current_question(expected_session: int) -> void:
-	if expected_session != _session_id or not is_game_active or _is_waiting_reaction:
+	if expected_session != _session_id or not is_game_active or _is_in_dialogue_sequence:
 		return
 	if stress_overlay == null or not stress_overlay.is_tier3_active():
 		dialog_box.set_locked(false)
@@ -125,24 +173,45 @@ func _spawn_thoughts_for_current_question(expected_session: int) -> void:
 
 
 func _on_all_thoughts_cleared() -> void:
-	if not is_game_active or _is_waiting_reaction:
+	if not is_game_active or _is_in_dialogue_sequence:
 		return
 	dialog_box.set_locked(false)
 
 
+func _on_dialogue_advance_requested() -> void:
+	_skip_requested = true
+
+
+func _resolve_choice_outcome(choice_data: Dictionary) -> Dictionary:
+	var outcomes: Variant = choice_data.get("random_outcomes", null)
+	if outcomes is Array and not (outcomes as Array).is_empty():
+		var valid: Array[Dictionary] = []
+		for item in outcomes:
+			if item is Dictionary:
+				valid.append(item)
+		if not valid.is_empty():
+			return valid[randi() % valid.size()]
+	return choice_data
+
+
 func _on_choice_selected(_choice_index: int, choice_data: Dictionary) -> void:
-	if not is_game_active or _is_waiting_reaction:
+	if not is_game_active or _is_in_dialogue_sequence:
 		return
 
-	_is_waiting_reaction = true
+	_is_in_dialogue_sequence = true
+	_questions_answered += 1
 	if stress_overlay != null:
 		stress_overlay.stop_question_timer()
 
 	var current_session: int = _session_id
-	var charm_delta: float = float(choice_data.get("charm_delta", 0))
-	var red_flag_delta: int = int(choice_data.get("red_flag_delta", 0))
-	var mood: String = str(choice_data.get("mood", "neutral"))
-	var reaction: String = str(choice_data.get("reaction", ""))
+	var outcome: Dictionary = _resolve_choice_outcome(choice_data)
+
+	var charm_delta: float = float(outcome.get("charm_delta", 0))
+	var red_flag_delta: int = int(outcome.get("red_flag_delta", 0))
+	var mood: String = str(outcome.get("mood", "neutral"))
+	var reaction: String = str(outcome.get("reaction", "")).strip_edges()
+	var after_line: String = str(outcome.get("after_line", "")).strip_edges()
+	var question_outro: String = str(_current_question.get("outro_phrase", "")).strip_edges()
 
 	# Applique les effets sur la jauge de charme et les cœurs Red Flags
 	if charm_delta != 0.0:
@@ -153,11 +222,72 @@ func _on_choice_selected(_choice_index: int, choice_data: Dictionary) -> void:
 	else:
 		_update_tier1_recovery_streak(charm_delta)
 
-	date_mood_changed.emit(mood)
+	# 1. Dialogue d'après-question (réaction de P1, sans cartes)
 	if not reaction.is_empty():
-		dialog_box.display_reaction(reaction)
+		var ok: bool = await _play_dialogue_line(reaction, mood, current_session)
+		if not ok:
+			return
+	else:
+		date_mood_changed.emit(mood)
 
-	await _finish_turn_after_reaction(current_session)
+	# 2. Vérifie Victoire / Défaite / Fin de soirée (20 questions)
+	if _check_end_conditions():
+		return
+
+	# 3. Outro de débriefing (du choix ou de la question), sinon transition générique toutes les N questions
+	if not after_line.is_empty():
+		var ok_after: bool = await _play_dialogue_line(after_line, mood, current_session)
+		if not ok_after:
+			return
+	elif not question_outro.is_empty():
+		var outro_mood: String = str(_current_question.get("outro_mood", "neutral"))
+		var ok_outro: bool = await _play_dialogue_line(question_outro, outro_mood, current_session)
+		if not ok_outro:
+			return
+	elif transition_every_n_questions > 0 and (_questions_answered % transition_every_n_questions) == 0:
+		var transition: Dictionary = dialogue_manager.get_next_transition()
+		var tr_text: String = str(transition.get("text", "")).strip_edges()
+		if not tr_text.is_empty():
+			var tr_mood: String = str(transition.get("mood", "neutral"))
+			var ok_tr: bool = await _play_dialogue_line(tr_text, tr_mood, current_session)
+			if not ok_tr:
+				return
+
+	_show_next_question()
+
+
+## Affiche une ligne de dialogue sans cartes pendant une durée adaptée à sa longueur.
+## Skippable au clic gauche ou Entrée après dialogue_skip_lockout secondes ; se met en pause pendant le QTE Téléphone.
+func _play_dialogue_line(text: String, mood: String, expected_session: int) -> bool:
+	if text.is_empty():
+		return expected_session == _session_id and is_game_active
+
+	if not mood.is_empty():
+		date_mood_changed.emit(mood)
+
+	dialog_box.display_dialogue_line(text, true)
+	_skip_requested = false
+
+	var duration: float = clampf(
+		dialogue_base_duration + float(text.length()) * dialogue_seconds_per_char,
+		dialogue_min_duration,
+		dialogue_max_duration
+	)
+	var elapsed: float = 0.0
+
+	while elapsed < duration:
+		await get_tree().process_frame
+		if expected_session != _session_id or not is_game_active:
+			return false
+		if _is_phone_ringing:
+			_skip_requested = false
+			continue
+		elapsed += get_process_delta_time()
+		if _skip_requested and elapsed >= dialogue_skip_lockout:
+			break
+
+	_skip_requested = false
+	return expected_session == _session_id and is_game_active
 
 
 func _reset_calm_streaks() -> void:
@@ -196,10 +326,11 @@ func _on_tier0_timed_out() -> void:
 
 
 func _handle_question_timeout(reaction_text: String) -> void:
-	if not is_game_active or _is_waiting_reaction:
+	if not is_game_active or _is_in_dialogue_sequence:
 		return
 
-	_is_waiting_reaction = true
+	_is_in_dialogue_sequence = true
+	_questions_answered += 1
 	_reset_calm_streaks()
 	var current_session: int = _session_id
 
@@ -207,16 +338,8 @@ func _handle_question_timeout(reaction_text: String) -> void:
 		charm_hud.add_charm(timeout_charm_penalty)
 	charm_hud.add_red_flag(1)
 
-	date_mood_changed.emit("annoyed")
-	dialog_box.display_reaction(reaction_text)
-
-	await _finish_turn_after_reaction(current_session)
-
-
-func _finish_turn_after_reaction(expected_session: int) -> void:
-	# Laisse le temps de lire la réaction + voir la barre et le cœur s'animer
-	await get_tree().create_timer(reaction_delay).timeout
-	if expected_session != _session_id or not is_game_active:
+	var ok: bool = await _play_dialogue_line(reaction_text, "annoyed", current_session)
+	if not ok:
 		return
 
 	if _check_end_conditions():
@@ -258,6 +381,9 @@ func _check_end_conditions() -> bool:
 	if charm_hud.charm <= 0.0:
 		_end_game(false, _get_gameover_message("gameover_charm_zero", "GAME OVER — 0% de Charme ! Date catastrophique..."))
 		return true
+	if max_questions > 0 and _questions_answered >= max_questions:
+		_end_game(false, _get_gameover_message("gameover_friendzone", "FIN DE LA SOIRÉE — Le serveur apporte l'addition... « C'était sympa ! On reste amis, hein ? »"))
+		return true
 	return false
 
 
@@ -272,7 +398,7 @@ func _on_sweat_failed() -> void:
 	date_mood_changed.emit("disgusted")
 	if _check_end_conditions():
 		return
-	if prev_rf < 3 and charm_hud.red_flags >= 3 and not _is_waiting_reaction:
+	if prev_rf < 3 and charm_hud.red_flags >= 3 and not _is_in_dialogue_sequence:
 		dialog_box.set_locked(true)
 		call_deferred("_spawn_thoughts_for_current_question", _session_id)
 
@@ -285,11 +411,11 @@ func _on_red_flags_changed(current_red_flags: int, _max_red_flags: int) -> void:
 
 func _end_game(won: bool, message: String) -> void:
 	is_game_active = false
-	_is_waiting_reaction = false
+	_is_in_dialogue_sequence = false
 	if stress_overlay != null:
 		stress_overlay.stop_question_timer()
 		stress_overlay.set_paused(true)
-	dialog_box.display_reaction(message)
+	dialog_box.display_dialogue_line(message, false)
 	game_ended.emit(won)
 
 
@@ -299,7 +425,7 @@ func _on_phone_event_toggled(is_active: bool) -> void:
 		dialog_box.visible = not is_active
 	if stress_overlay != null:
 		stress_overlay.set_paused(is_active)
-		if not is_active and is_game_active and not _is_waiting_reaction and stress_overlay.is_tier1_active():
+		if not is_active and is_game_active and not _is_in_dialogue_sequence and stress_overlay.is_tier1_active():
 			if not stress_overlay.is_timer_running():
 				stress_overlay.start_question_timer()
 
@@ -322,9 +448,9 @@ func _on_phone_qte_completed(success: bool) -> void:
 	charm_hud.add_red_flag(1)
 	if _check_end_conditions():
 		return
-	if stress_overlay != null and not _is_waiting_reaction and stress_overlay.is_tier1_active() and not stress_overlay.is_timer_running():
+	if stress_overlay != null and not _is_in_dialogue_sequence and stress_overlay.is_tier1_active() and not stress_overlay.is_timer_running():
 		stress_overlay.start_question_timer()
-	if prev_rf < 3 and charm_hud.red_flags >= 3 and not _is_waiting_reaction:
+	if prev_rf < 3 and charm_hud.red_flags >= 3 and not _is_in_dialogue_sequence:
 		dialog_box.set_locked(true)
 		call_deferred("_spawn_thoughts_for_current_question", _session_id)
 

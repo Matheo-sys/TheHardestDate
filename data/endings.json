@@ -6,5 +6,6 @@
 		"1": "VICTOIRE MIRACULEUSE (1/4 cœur) ! « Bon... t'es clairement un peu bizarre, mais au moins je me suis pas ennuyée. Tiens mon num, mais la prochaine fois fais un effort ! »"
 	},
 	"gameover_red_flags": "GAME OVER — 4 Red Flags ! Elle a fui par les toilettes...",
-	"gameover_charm_zero": "GAME OVER — 0% de Charme ! Date catastrophique..."
+	"gameover_charm_zero": "GAME OVER — 0% de Charme ! Date catastrophique...",
+	"gameover_friendzone": "FIN DE LA SOIRÉE — Le serveur apporte l'addition... « C'était sympa ! On reste amis, hein ? »"
 }

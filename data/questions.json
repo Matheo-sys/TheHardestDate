@@ -1,137 +1,704 @@
 {
-	"questions": [
+	"intro_lines": [
 		{
-			"id": "q_weekend",
-			"text": "Alors, tu fais quoi de tes week-ends en général ?",
-			"choices": [
-				{
-					"text": "Je cuisine des plats maison et je fais de la rando.",
-					"charm_delta": 10,
-					"red_flag_delta": 0,
-					"mood": "happy",
-					"reaction": "Oh génial, j'adore les gens qui cuisinent !"
-				},
-				{
-					"text": "Séries sous un plaid, tranquille.",
-					"charm_delta": 2,
-					"red_flag_delta": 0,
-					"mood": "neutral",
-					"reaction": "Classique mais efficace."
-				},
-				{
-					"text": "Je classe mes ex dans un Excel par niveau de toxicité.",
-					"charm_delta": -20,
-					"red_flag_delta": 1,
-					"mood": "disgusted",
-					"reaction": "...Pardon ?!"
-				}
-			]
+			"text": "Bonsoir ! Désolée du petit retard, j'ai failli me perdre en venant.",
+			"mood": "happy"
 		},
 		{
+			"text": "En tout cas le resto est vraiment canon...",
+			"mood": "neutral"
+		},
+		{
+			"text": "Bon, j'espère que tu es prêt à survivre à mes questions !",
+			"mood": "happy"
+		}
+	],
+	"transitions": [
+		{
+			"text": "Elle prend une gorgée de son verre en t'observant du coin de l'œil...",
+			"mood": "neutral"
+		},
+		{
+			"text": "Un serveur passe à côté de votre table. L'ambiance est tamisée.",
+			"mood": "neutral"
+		},
+		{
+			"text": "Elle joue machinalement avec sa serviette avant de reprendre la parole.",
+			"mood": "neutral"
+		},
+		{
+			"text": "Petit silence autour de la table. La bougie vacille légèrement.",
+			"mood": "neutral"
+		},
+		{
+			"text": "Elle s'appuie sur ses coudes et te fixe avec curiosité.",
+			"mood": "happy"
+		},
+		{
+			"text": "La musique du restaurant ralentit un peu. À toi de jouer.",
+			"mood": "neutral"
+		},
+		{
+			"text": "Je note tout ça dans un coin de ma tête, tu sais...",
+			"mood": "neutral"
+		}
+	],
+	"questions": [
+		{
 			"id": "q_resto",
+			"phase": 1,
+			"intro_phrase": "Elle jette un coup d'œil aux bougies et aux tables autour de vous.",
 			"text": "Tu connaissais déjà ce restaurant ? L'ambiance est super sympa.",
 			"choices": [
 				{
-					"text": "Non, je l'ai choisi exprès pour nous ce soir.",
-					"charm_delta": 10,
+					"text": "Non, j'ai cherché un endroit cosy exprès pour nous ce soir.",
+					"charm_delta": 6,
 					"red_flag_delta": 0,
 					"mood": "happy",
-					"reaction": "Aww, c'est vraiment adorable !"
+					"reaction": "Aww, c'est vraiment adorable d'avoir pris le temps !"
 				},
 				{
-					"text": "Oui, c'est juste à côté de chez moi.",
-					"charm_delta": 2,
+					"text": "Oui, c'est juste à côté de chez moi, c'est pratique.",
+					"charm_delta": 3,
 					"red_flag_delta": 0,
 					"mood": "neutral",
-					"reaction": "Pratique au moins."
+					"reaction": "Pratique au moins, tu rentres pas tard."
 				},
 				{
-					"text": "Ouais j'amène tous mes dates ici, j'ai la carte de fidélité.",
-					"charm_delta": -20,
+					"text": "Oui je suis déjà venu plusieurs fois.",
+					"charm_delta": -12,
 					"red_flag_delta": 1,
 					"mood": "annoyed",
-					"reaction": "Sympa de me sentir unique..."
+					"reaction": "En gros tu ramènes tous tes dates ici quoi..."
 				}
 			]
 		},
 		{
-			"id": "q_passion",
-			"text": "C'est quoi ta plus grande passion dans la vie ?",
+			"id": "q_etudes",
+			"phase": 1,
+			"intro_phrase": "Au fait, on n'a même pas encore parlé de ce que tu fais de tes journées !",
+			"text": "Tu fais des études en ce moment, ou tu bosses déjà ?",
+			"outro_phrase": "Ça donne déjà une petite idée de ton rythme de vie !",
 			"choices": [
 				{
-					"text": "Découvrir de nouveaux endroits et rencontrer des gens curieux.",
-					"charm_delta": 10,
+					"text": "Oui, j'apprends le dev à la Coding Factory !",
+					"random_outcomes": [
+						{
+							"charm_delta": 6,
+							"red_flag_delta": 0,
+							"mood": "happy",
+							"reaction": "Oh trop stylé ! J'adore les gens de la Coding Factory, ils sont hyper débrouillards !"
+						},
+						{
+							"charm_delta": -12,
+							"red_flag_delta": 1,
+							"mood": "annoyed",
+							"reaction": "Aïe... encore un dev qui va me parler de Git et de café toute la soirée..."
+						}
+					]
+				},
+				{
+					"text": "Je suis en formation, j'essaie d'apprendre plein de trucs concrets.",
+					"charm_delta": 6,
 					"red_flag_delta": 0,
 					"mood": "happy",
-					"reaction": "On va bien s'entendre alors !"
+					"reaction": "C'est cool de voir quelqu'un de motivé par ce qu'il fait !"
 				},
 				{
-					"text": "Les jeux vidéo et le cinéma, un peu de tout.",
-					"charm_delta": 2,
-					"red_flag_delta": 0,
-					"mood": "neutral",
-					"reaction": "Cool, tu me conseilleras un film."
-				},
-				{
-					"text": "Expliquer aux gens pourquoi ils ont tort sur les réseaux.",
-					"charm_delta": -20,
+					"text": "J'ai arrêté l'école, j'attends surtout de devenir riche sur TikTok.",
+					"charm_delta": -12,
 					"red_flag_delta": 1,
 					"mood": "disgusted",
-					"reaction": "Ok... je sens que la soirée va être longue."
+					"reaction": "Ok... super plan de carrière dis donc."
 				}
 			]
 		},
 		{
-			"id": "q_voyage",
-			"text": "Si tu pouvais partir n'importe où demain, tu irais où ?",
+			"id": "q_weekend",
+			"phase": 1,
+			"intro_phrase": "Moi j'adore savoir comment les gens occupent leur temps libre.",
+			"text": "Alors, tu fais quoi de tes week-ends en général ?",
 			"choices": [
 				{
-					"text": "Un road-trip en Italie pour la bouffe et les paysages.",
-					"charm_delta": 10,
+					"text": "Je cuisine des plats maison et je sors prendre l'air.",
+					"charm_delta": 6,
 					"red_flag_delta": 0,
 					"mood": "happy",
-					"reaction": "Tu viens de marquer énormément de points !"
+					"reaction": "Oh génial, j'adore les gens qui savent cuisiner !"
 				},
 				{
-					"text": "Peu importe tant qu'il fait beau.",
-					"charm_delta": 2,
+					"text": "Séries sous un plaid et un peu de repos, rien de fou.",
+					"charm_delta": 3,
 					"red_flag_delta": 0,
 					"mood": "neutral",
-					"reaction": "Simple et efficace."
+					"reaction": "Classique mais efficace, ça fait du bien."
 				},
 				{
-					"text": "Chez ma mère, elle fait encore ma lessive.",
-					"charm_delta": -20,
+					"text": "Je classe mes ex dans un Excel par niveau de toxicité.",
+					"charm_delta": -12,
 					"red_flag_delta": 1,
 					"mood": "disgusted",
-					"reaction": "Euh... d'accord."
+					"reaction": "...Pardon ?! J'espère que je suis pas dans la colonne B."
+				}
+			]
+		},
+		{
+			"id": "q_metier_reve",
+			"phase": 1,
+			"intro_phrase": "Tiens, question un peu plus ambitieuse pour briser la glace...",
+			"text": "Si tu pouvais choisir, c'est quoi ton métier de rêve ?",
+			"outro_phrase": "C'est toujours marrant de voir ce qui fait rêver les gens.",
+			"choices": [
+				{
+					"text": "Travailler dans la crypto et monter un projet Web3.",
+					"random_outcomes": [
+						{
+							"charm_delta": 6,
+							"red_flag_delta": 0,
+							"mood": "happy",
+							"reaction": "Sérieux ?! Je m'y intéresse à fond aussi, tu m'expliqueras tes projets !"
+						},
+						{
+							"charm_delta": -12,
+							"red_flag_delta": 1,
+							"mood": "disgusted",
+							"reaction": "Oh non... tu vas pas essayer de me vendre une formation au dessert ?"
+						}
+					]
+				},
+				{
+					"text": "Un métier créatif où je peux voyager et garder du temps libre.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Franchement, c'est le meilleur équilibre possible."
+				},
+				{
+					"text": "Peu importe le boulot tant que la paie tombe à la fin du mois.",
+					"charm_delta": 3,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Pragmatique, au moins tu es honnête."
 				}
 			]
 		},
 		{
 			"id": "q_animaux",
-			"text": "Tu es plutôt chien ou chat ?",
+			"phase": 1,
+			"intro_phrase": "Attention, c'est le genre de question qui peut tout changer pour moi !",
+			"text": "Question décisive : tu es plutôt chien ou chat ?",
 			"choices": [
 				{
 					"text": "J'adore les deux, j'ai grandi entouré d'animaux !",
-					"charm_delta": 10,
+					"charm_delta": 6,
 					"red_flag_delta": 0,
 					"mood": "happy",
-					"reaction": "Pareil, j'adore ça !"
+					"reaction": "Meilleure réponse possible, j'adore ça !"
 				},
 				{
-					"text": "Pas vraiment de préférence, ils sont mignons.",
-					"charm_delta": 2,
+					"text": "Pas de vraie préférence, tant qu'ils sont calmes.",
+					"charm_delta": 3,
 					"red_flag_delta": 0,
 					"mood": "neutral",
-					"reaction": "Je vois."
+					"reaction": "Je vois, diplomate."
 				},
 				{
-					"text": "Aucun, je préfère mon élevage de mygales dans ma chambre.",
-					"charm_delta": -20,
+					"text": "Aucun, par contre j'ai un élevage de souris",
+					"charm_delta": -12,
 					"red_flag_delta": 1,
 					"mood": "disgusted",
-					"reaction": "Ne m'invite jamais chez toi."
+					"reaction": "Ne m'invite jamais chez toi. Jamais."
+				}
+			]
+		},
+		{
+			"id": "q_musique",
+			"phase": 1,
+			"intro_phrase": "J'aime bien la playlist du resto ce soir, ça me fait penser...",
+			"text": "Tu écoutes quoi en boucle dans tes écouteurs en ce moment ?",
+			"choices": [
+				{
+					"text": "Un peu de tout, j'adore découvrir des playlists et aller en concert.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Trop bien, tu me partageras tes coups de cœur !"
+				},
+				{
+					"text": "Les classiques pop et rap du moment, rien de très original.",
+					"charm_delta": 3,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Ça passe toujours bien en voiture."
+				},
+				{
+					"text": "Uniquement les musiques Tiktok du moment",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "annoyed",
+					"reaction": "T'as aucune culture musicale enfaite..."
+				}
+			]
+		},
+		{
+			"id": "q_voyage",
+			"phase": 2,
+			"intro_phrase": "Les plats arrivent bientôt... En attendant, fais-moi un peu voyager !",
+			"text": "Si tu pouvais partir n'importe où demain, tu irais où ?",
+			"choices": [
+				{
+					"text": "Un road-trip en Italie pour la cuisine et les petits villages.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Tu viens de marquer énormément de points là !"
+				},
+				{
+					"text": "Quelque part au soleil, pas besoin d'aller à l'autre bout du monde.",
+					"charm_delta": 3,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Simple et reposant, pourquoi pas."
+				},
+				{
+					"text": "La Thaïlande, j'ai envie de me faire masser",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "Ah... très bien..."
+				}
+			]
+		},
+		{
+			"id": "q_cuisine",
+			"phase": 2,
+			"intro_phrase": "En parlant de manger, ça sent tellement bon ici que ça me donne faim.",
+			"text": "Si tu devais me cuisiner un plat pour m'impressionner, tu ferais quoi ?",
+			"outro_phrase": "Bon, je garde ça en tête si un jour on passe en cuisine !",
+			"choices": [
+				{
+					"text": "Des pâtes fraîches maison avec une vraie sauce mijotée.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Ok, quand est-ce que tu m'invites ?"
+				},
+				{
+					"text": "Un truc simple mais bon, genre un bon burger ou une quiche.",
+					"charm_delta": 3,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Simple et efficace, j'approuve."
+				},
+				{
+					"text": "J'aime pas trop cuisiner, de toute façon c'est toi qui cuisineras non ?",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "Pardon ?! On est en quelle année là ?"
+				}
+			]
+		},
+		{
+			"id": "q_cinema",
+			"phase": 2,
+			"intro_phrase": "J'essaie de voir si on survivrait à une soirée Netflix ensemble...",
+			"text": "C'est quoi ton style de films préféré quand tu vas au ciné ?",
+			"choices": [
+				{
+					"text": "Les films d'horreur bien flippants, j'aime bien le frisson !",
+					"random_outcomes": [
+						{
+							"charm_delta": 6,
+							"red_flag_delta": 0,
+							"mood": "happy",
+							"reaction": "Pareil ! On n'a jamais peur ensemble, faut qu'on s'en fasse un !"
+						},
+						{
+							"charm_delta": -12,
+							"red_flag_delta": 1,
+							"mood": "annoyed",
+							"reaction": "Hors de question, je fais des cauchemars pendant trois semaines..."
+						}
+					]
+				},
+				{
+					"text": "Un bon thriller ou une comédie bien écrite, selon l'humeur.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Top, on devrait pas se battre pour choisir un film !"
+				},
+				{
+					"text": "Les 50 nuances de grey, tu connais ?",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "Pff... Tu dégoutes"
+				}
+			]
+		},
+		{
+			"id": "q_sport",
+			"phase": 2,
+			"intro_phrase": "Bon, changeons un peu de sujet !",
+			"text": "Tu fais un peu de sport ou tu es plutôt team canapé ?",
+			"choices": [
+				{
+					"text": "Je cours un peu et j'aime bien tester des sports avec des potes.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Super cool, j'aime bien les gens actifs sans être obsédés."
+				},
+				{
+					"text": "Je marche beaucoup et je fais un peu de sport quand j'ai le temps.",
+					"charm_delta": 3,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "C'est déjà très bien honnêtement."
+				},
+				{
+					"text": "Je fais 3h de muscu par jour, je pèse même mes grains de riz.",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "annoyed",
+					"reaction": "Ok... du coup tu vas calculer les calories de ton dessert ?"
+				}
+			]
+		},
+		{
+			"id": "q_reseaux",
+			"phase": 2,
+			"intro_phrase": "Elle remarque ton téléphone posé sur la table et sourit.",
+			"text": "Tu passes beaucoup de temps sur les réseaux sociaux ?",
+			"outro_phrase": "On est tous un peu accros au fond, mais y a des limites !",
+			"choices": [
+				{
+					"text": "J'ai une petite chaîne Twitch où je stream parfois le soir.",
+					"random_outcomes": [
+						{
+							"charm_delta": 6,
+							"red_flag_delta": 0,
+							"mood": "happy",
+							"reaction": "Trop cool ! Je passerai te voir dans le chat, tu me donneras ton pseudo !"
+						},
+						{
+							"charm_delta": -12,
+							"red_flag_delta": 1,
+							"mood": "annoyed",
+							"reaction": "Oh non... j'imagine déjà la chambre dans le noir à crier sur un micro..."
+						}
+					]
+				},
+				{
+					"text": "Un peu pour garder contact avec mes potes, sans plus.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "C'est sain, j'aime bien les gens qui sont pas collés à leur écran."
+				},
+				{
+					"text": "Je regarde Youtube et Twitch toute la journée, c'est ma vie.",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "Ok... Faut sortir parfois."
+				}
+			]
+		},
+		{
+			"id": "q_karaoke",
+			"phase": 2,
+			"intro_phrase": "Petit test d'ambiance : j'adore voir si les gens assument le ridicule.",
+			"text": "On t'entraîne dans un karaoké avec des amis : tu fais quoi ?",
+			"choices": [
+				{
+					"text": "Je prends le micro et je hurle du Céline Dion à fond !",
+					"random_outcomes": [
+						{
+							"charm_delta": 6,
+							"red_flag_delta": 0,
+							"mood": "happy",
+							"reaction": "Hahaha j'adore ! L'autodérision c'est le plus grand green flag !"
+						},
+						{
+							"charm_delta": -12,
+							"red_flag_delta": 1,
+							"mood": "annoyed",
+							"reaction": "Oula... j'ai déjà mal aux oreilles rien que d'y penser."
+						}
+					]
+				},
+				{
+					"text": "Je chante en duo si quelqu'un vient m'aider sur le refrain.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Marché conclu, on se fera un duo alors !"
+				},
+				{
+					"text": "J'aime pas trop chanter, je préfère écouter.",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "annoyed",
+					"reaction": "Quelle ambiance de folie..."
+				}
+			]
+		},
+		{
+			"id": "q_astro",
+			"phase": 2,
+			"intro_phrase": "Promets-moi de ne pas rigoler, mes copines m'ont obligée à demander...",
+			"text": "Question très sérieuse : tu crois un peu à l'astrologie ?",
+			"outro_phrase": "Mes copines vont me faire un débrief complet demain matin de toute façon.",
+			"choices": [
+				{
+					"text": "Je suis Scorpion ascendant Lion, apparemment c'est intense !",
+					"random_outcomes": [
+						{
+							"charm_delta": 6,
+							"red_flag_delta": 0,
+							"mood": "happy",
+							"reaction": "Nooon ! C'est exactement le signe le plus compatible avec le mien !"
+						},
+						{
+							"charm_delta": -12,
+							"red_flag_delta": 1,
+							"mood": "disgusted",
+							"reaction": "Scorpion ascendant Lion ?! Oula... mes copines m'avaient prévenue."
+						}
+					]
+				},
+				{
+					"text": "Pas trop, mais j'adore quand on m'explique comment ça marche.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "C'est cool de pas te moquer, je te lirai ton thème un jour !"
+				},
+				{
+					"text": "C'est un truc pour les gens naïfs, franchement ça sert à rien.",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "annoyed",
+					"reaction": "Merci pour le jugement gratuit, super ambiance."
+				}
+			]
+		},
+		{
+			"id": "q_potes",
+			"phase": 2,
+			"intro_phrase": "On en apprend souvent beaucoup sur quelqu'un grâce à son entourage.",
+			"text": "Tes amis te décriraient comment en un mot ?",
+			"choices": [
+				{
+					"text": "Fiable : je suis toujours là quand quelqu'un a besoin d'aide.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "C'est la plus belle qualité chez quelqu'un."
+				},
+				{
+					"text": "Plutôt calme et facile à vivre au quotidien.",
+					"charm_delta": 3,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "C'est agréable les gens posés."
+				},
+				{
+					"text": "Un vrai mâle alpha, mes potes disent que je fais peur parfois.",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "Oh là là... s'il te plaît, dis-moi que c'est une blague."
+				}
+			]
+		},
+		{
+			"id": "q_compliment_piege",
+			"phase": 3,
+			"intro_phrase": "La soirée avance bien... Elle penche légèrement la tête vers toi.",
+			"text": "Tu as l'air de bien m'observer depuis tout à l'heure, tout va bien ?",
+			"outro_phrase": "Haha, c'est dans ces moments-là qu'on voit si quelqu'un perd ses moyens.",
+			"choices": [
+				{
+					"text": "Oui, je trouve juste que tu as un sourire super lumineux.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Oh merci... tu vas me faire rougir !"
+				},
+				{
+					"text": "Oui pardon, j'écoutais juste attentivement ce que tu disais.",
+					"charm_delta": 3,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Haha ok, tu m'as fait peur une seconde."
+				},
+				{
+					"text": "C'est fou, tu ressembles beaucoup à mon ex mais en mieux !",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "Tu viens vraiment de me comparer à ton ex là ?!"
+				}
+			]
+		},
+		{
+			"id": "q_conflit",
+			"phase": 3,
+			"intro_phrase": "Maintenant qu'on se connaît un peu mieux, passons aux vraies questions...",
+			"text": "Quand tu as un désaccord avec quelqu'un que tu aimes bien, tu réagis comment ?",
+			"choices": [
+				{
+					"text": "Je préfère en parler calmement plutôt que de laisser pourrir.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "La communication, c'est tellement rare et précieux !"
+				},
+				{
+					"text": "Je prends un peu de recul cinq minutes et on en discute.",
+					"charm_delta": 3,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Sage réaction, ça évite de dire n'importe quoi."
+				},
+				{
+					"text": "Je ghoste pendant deux semaines jusqu'à ce que l'autre s'excuse.",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "Ah oui, niveau de maturité proche de zéro..."
+				}
+			]
+		},
+		{
+			"id": "q_defaut",
+			"phase": 3,
+			"intro_phrase": "Jusqu'ici tu essaies de montrer ton meilleur profil, mais je ne suis pas dupe...",
+			"text": "Sois honnête, c'est quoi ton plus gros défaut ?",
+			"outro_phrase": "Merci d'avoir joué le jeu, tout le monde en a de toute façon !",
+			"choices": [
+				{
+					"text": "Je réfléchis parfois un peu trop avant de me lancer, mais je me soigne.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Haha c'est honnête et plutôt mignon comme défaut."
+				},
+				{
+					"text": "Je suis pas toujours super matinal le week-end.",
+					"charm_delta": 3,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Ça va, je suis pareille le dimanche."
+				},
+				{
+					"text": "Je suis un peu jaloux, j'aime bien lire les messages de ma copine.",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "Euh... énorme alerte rouge là, non merci."
+				}
+			]
+		},
+		{
+			"id": "q_avenir",
+			"phase": 3,
+			"intro_phrase": "On approche du dessert... Laisse-moi te poser une question un peu plus profonde.",
+			"text": "Tu te vois où dans cinq ans, si tout se passe bien ?",
+			"choices": [
+				{
+					"text": "Épanoui dans mon boulot, avec des projets et de belles rencontres.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "C'est tout ce que je te souhaite, c'est une belle vision."
+				},
+				{
+					"text": "J'avance étape par étape, je préfère voir où la vie me mène.",
+					"charm_delta": 3,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Au jour le jour, pourquoi pas."
+				},
+				{
+					"text": "Marié avec toi et trois enfants, j'ai déjà choisi les prénoms !",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "On se connaît depuis vingt minutes... calme-toi !"
+				}
+			]
+		},
+		{
+			"id": "q_soiree_ideale",
+			"phase": 3,
+			"intro_phrase": "Le restaurant commence doucement à se vider autour de nous...",
+			"text": "Dis-moi, c'est quoi une soirée idéale pour toi ?",
+			"choices": [
+				{
+					"text": "Un bon resto comme ce soir suivi d'une balade pour discuter.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Tu sais parler aux gens toi, j'aime beaucoup l'idée !"
+				},
+				{
+					"text": "Un verre tranquille dans un bar pas trop bruyant.",
+					"charm_delta": 3,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Simple et sympa, j'aime bien."
+				},
+				{
+					"text": "Rentrer et jouer à la play avec ma partenaire",
+					"random_outcomes": [
+						{
+							"charm_delta": 6,
+							"red_flag_delta": 0,
+							"mood": "happy",
+							"reaction": "Oh trop bien, tu m'apprendras à jouer !"
+						},
+						{
+							"charm_delta": -12,
+							"red_flag_delta": 1,
+							"mood": "disgusted",
+							"reaction": "Wow... Le geek."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "q_addition",
+			"phase": 3,
+			"intro_phrase": "Le serveur passe près de la table avec le terminal de paiement à la main...",
+			"text": "Par pure curiosité, au premier date tu préfères faire comment pour l'addition ?",
+			"outro_phrase": "C'est dingue comme ce petit moment peut vite devenir gênant en vrai.",
+			"choices": [
+				{
+					"text": "On fait comme tu te sens le plus à l'aise, moitié-moitié ou j'invite.",
+					"charm_delta": 6,
+					"red_flag_delta": 0,
+					"mood": "happy",
+					"reaction": "Zéro pression, j'aime vraiment cette mentalité !"
+				},
+				{
+					"text": "Chacun paie ce qu'il a pris, comme ça c'est simple.",
+					"charm_delta": 3,
+					"red_flag_delta": 0,
+					"mood": "neutral",
+					"reaction": "Clair et carré, ça me va."
+				},
+				{
+					"text": "Je paie tout ce soir, mais du coup tu me dois un deuxième date !",
+					"charm_delta": -12,
+					"red_flag_delta": 1,
+					"mood": "disgusted",
+					"reaction": "Euh... je te dois rien du tout en fait."
 				}
 			]
 		}
