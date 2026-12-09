@@ -2,24 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dg0dqqkga2nfb"
-path.s3tc="res://.godot/imported/P2_Diesel Color.png-2587af03ac8978c8e6ee31f3cfdb3ca1.s3tc.ctex"
+uid="uid://cyvdpt5keil5t"
+path="res://.godot/imported/Pleased.png-21e3f1be0797556bcc5e27e4c7ef200a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "64c8f09dfc673c41a5e38b53d08187fb"
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/homme/P2_Diesel Color.png"
-dest_files=["res://.godot/imported/P2_Diesel Color.png-2587af03ac8978c8e6ee31f3cfdb3ca1.s3tc.ctex"]
+source_file="res://assets/P1/duokhay_Green_Girl_Sprite/Sprites/Pleased.png"
+dest_files=["res://.godot/imported/Pleased.png-21e3f1be0797556bcc5e27e4c7ef200a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -27,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -41,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

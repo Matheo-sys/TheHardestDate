@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://88ie2416g2nw" path="res://script/camera/test_phone_event.gd" id="7_phone_evt"]
 [ext_resource type="Texture2D" path="res://assets/ui/dialog_panel.png" id="8_dialog_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/stress_overlay.tscn" id="9_stress_ov"]
+[ext_resource type="Texture2D" uid="uid://dni6xmh63ykj2" path="res://assets/P1/duokhay_Green_Girl_Sprite/Sprites/Shock.png" id="10_p1_shock"]
+[ext_resource type="Script" uid="uid://b3vrdm6omix8c" path="res://script/P1/p1.gd" id="11_p1_script"]
 
 [sub_resource type="Environment" id="Environment_restaurant"]
 background_mode = 1
@@ -238,3 +240,11 @@ phone_screen_path = NodePath("../PhoneTarget/PhoneMesh/PhoneScreen")
 phone_screen_light_path = NodePath("../PhoneTarget/PhoneMesh/PhoneScreenLight")
 test_button_path = NodePath("../CanvasLayer/TestPhoneButton")
 qte_panel_path = NodePath("../CanvasLayer/PhoneQTEPanel")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1217502716]
+transform = Transform3D(0.9904573, -0.12583022, 0.0562241, 0.12522636, 0.9920273, 0.014150787, -0.05755644, -0.0069750063, 0.99831796, -1.2780988, 0.6602335, -0.41585755)
+pixel_size = 0.001
+texture = ExtResource("10_p1_shock")
+script = ExtResource("11_p1_script")
+
+[node name="BoucheSprite" type="Sprite3D" parent="Sprite3D" unique_id=1732788116]

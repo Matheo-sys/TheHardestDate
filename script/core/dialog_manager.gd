@@ -1,7 +1,7 @@
 class_name DialogueManager
 extends Node
 ## Charge les dialogues d'introduction, les transitions et les questions depuis questions.json.
-## Gère des pioches aléatoires sans répétition immédiate.
+## Regroupe les questions par phase (1 = début, 2 = milieu, 3 = fin de date) et mélange dans chaque phase.
 
 @export_file("*.json") var questions_file_path: String = "res://data/questions.json"
 

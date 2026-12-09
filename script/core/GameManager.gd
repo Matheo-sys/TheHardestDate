@@ -1,8 +1,8 @@
 class_name GameManager
 extends Node3D
-## Chef d'orchestre : relie DialogueManager, DialogBox, CharmUHD et StressOverlay.
-## Gère l'introduction, les dialogues sans cartes (réactions + transitions),
-## les choix "Quitte ou Double" (random_outcomes) et le timing de lecture adaptatif.
+## Chef d'orchestre : relie DialogueManager, DialogBox, CharmUHD, StressOverlay et Sprite3D (P1).
+## Gère l'introduction, les dialogues sans cartes (intro/réaction/outro/transition),
+## les choix "Quitte ou Double" (random_outcomes), le timing adaptatif et les expressions de P1.
 
 signal date_mood_changed(mood: String)
 signal game_ended(won: bool)
@@ -38,6 +38,7 @@ signal game_ended(won: bool)
 @onready var charm_hud: CharmHUD = %CharmUHD
 @onready var dialog_box: DialogueBox = %DialogBox
 @onready var stress_overlay: StressOverlay = get_node_or_null("%StressOverlay") as StressOverlay
+@onready var p1_sprite: Sprite3D = get_node_or_null("Sprite3D") as Sprite3D
 @onready var phone_event_source: Node = _find_phone_event_source()
 
 var is_game_active: bool = false
@@ -56,6 +57,8 @@ func _ready() -> void:
 	dialog_box.choice_selected.connect(_on_choice_selected)
 	dialog_box.advance_requested.connect(_on_dialogue_advance_requested)
 	charm_hud.red_flags_changed.connect(_on_red_flags_changed)
+	if p1_sprite != null and p1_sprite.has_method("changer_etat"):
+		date_mood_changed.connect(p1_sprite.changer_etat)
 	if stress_overlay != null:
 		stress_overlay.head_node = get_node_or_null("Head")
 		stress_overlay.question_timed_out.connect(_on_question_timed_out)
@@ -123,6 +126,12 @@ func _process(delta: float) -> void:
 		_check_end_conditions()
 
 
+func _get_idle_date_mood() -> String:
+	if stress_overlay != null and stress_overlay.get_stress_level() >= 1:
+		return "annoyed"
+	return "neutral"
+
+
 func _show_next_question() -> void:
 	var current_session: int = _session_id
 	var question: Dictionary = dialogue_manager.get_next_question()
@@ -136,12 +145,15 @@ func _show_next_question() -> void:
 	var intro_phrase: String = str(question.get("intro_phrase", "")).strip_edges()
 	if not intro_phrase.is_empty():
 		_is_in_dialogue_sequence = true
-		var intro_mood: String = str(question.get("intro_mood", "neutral"))
+		var intro_mood: String = str(question.get("intro_mood", _get_idle_date_mood()))
 		var ok: bool = await _play_dialogue_line(intro_phrase, intro_mood, current_session)
 		if not ok:
 			return
 
 	_is_in_dialogue_sequence = false
+
+	# Remet P1 sur son expression de base (Neutral ou Angry si stress actif)
+	date_mood_changed.emit(_get_idle_date_mood())
 
 	var panic_mode: bool = stress_overlay != null and stress_overlay.is_tier3_active()
 	dialog_box.set_mouse_click_enabled(not panic_mode)
@@ -240,7 +252,7 @@ func _on_choice_selected(_choice_index: int, choice_data: Dictionary) -> void:
 		if not ok_after:
 			return
 	elif not question_outro.is_empty():
-		var outro_mood: String = str(_current_question.get("outro_mood", "neutral"))
+		var outro_mood: String = str(_current_question.get("outro_mood", _get_idle_date_mood()))
 		var ok_outro: bool = await _play_dialogue_line(question_outro, outro_mood, current_session)
 		if not ok_outro:
 			return
@@ -248,7 +260,7 @@ func _on_choice_selected(_choice_index: int, choice_data: Dictionary) -> void:
 		var transition: Dictionary = dialogue_manager.get_next_transition()
 		var tr_text: String = str(transition.get("text", "")).strip_edges()
 		if not tr_text.is_empty():
-			var tr_mood: String = str(transition.get("mood", "neutral"))
+			var tr_mood: String = str(transition.get("mood", _get_idle_date_mood()))
 			var ok_tr: bool = await _play_dialogue_line(tr_text, tr_mood, current_session)
 			if not ok_tr:
 				return
@@ -373,15 +385,19 @@ func _get_gameover_message(key: String, fallback: String) -> String:
 
 func _check_end_conditions() -> bool:
 	if charm_hud.charm >= charm_hud.max_charm:
+		date_mood_changed.emit("Doki")
 		_end_game(true, _get_victory_message())
 		return true
 	if charm_hud.red_flags >= charm_hud.max_red_flags:
+		date_mood_changed.emit("disgusted")
 		_end_game(false, _get_gameover_message("gameover_red_flags", "GAME OVER — 4 Red Flags ! Elle a fui par les toilettes..."))
 		return true
 	if charm_hud.charm <= 0.0:
+		date_mood_changed.emit("Sad")
 		_end_game(false, _get_gameover_message("gameover_charm_zero", "GAME OVER — 0% de Charme ! Date catastrophique..."))
 		return true
 	if max_questions > 0 and _questions_answered >= max_questions:
+		date_mood_changed.emit("Sheepish")
 		_end_game(false, _get_gameover_message("gameover_friendzone", "FIN DE LA SOIRÉE — Le serveur apporte l'addition... « C'était sympa ! On reste amis, hein ? »"))
 		return true
 	return false
@@ -446,6 +462,7 @@ func _on_phone_qte_completed(success: bool) -> void:
 	if phone_fail_charm_penalty != 0.0:
 		charm_hud.add_charm(phone_fail_charm_penalty)
 	charm_hud.add_red_flag(1)
+	date_mood_changed.emit("annoyed")
 	if _check_end_conditions():
 		return
 	if stress_overlay != null and not _is_in_dialogue_sequence and stress_overlay.is_tier1_active() and not stress_overlay.is_timer_running():
