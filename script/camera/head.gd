@@ -6,8 +6,8 @@ extends Node3D
 @export var yaw_sign: float = 1.0
 
 @export_group("Sensibilité")
-@export var normal_sensitivity: float = 0.002
-@export var qte_sensitivity: float = 0.001
+@export var normal_sensitivity: float = 0.0008
+@export var qte_sensitivity: float = 0.0004
 
 @export_group("Limites normales (degrés)")
 @export var normal_yaw_deg: float = 35.0
