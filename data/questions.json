@@ -722,5 +722,390 @@
 				}
 			]
 		}
-	]
+	],
+	"waiter_events": {
+		"boisson": [
+			{
+				"id": "w_boisson_1",
+				"stage": "boisson",
+				"intro_phrase": "Le serveur s'approche discrètement de votre table avec la carte des boissons.",
+				"text": "[Serveur] Bonsoir ! Qu'est-ce que je peux vous servir à boire pour commencer ?",
+				"choices": [
+					{
+						"text": "Un verre d'eau bien fraîche pour moi, et sers d'abord madame s'il te plaît.",
+						"table_item": "water",
+						"charm_delta": 8,
+						"red_flag_delta": 0,
+						"mood": "blush",
+						"reaction": "Oh, super attentionné ! Rester sobre et classe dès le début, j'adore."
+					},
+					{
+						"text": "Une canette de coca toute simple, merci.",
+						"table_item": "cola",
+						"charm_delta": 0,
+						"red_flag_delta": 0,
+						"mood": "neutral",
+						"reaction": "Un coca classique, simple et efficace."
+					},
+					{
+						"text": "Ramène une bouteille et un verre de vin bien corsé, j'ai besoin d'alcool vite !",
+						"table_item": "wine",
+						"charm_delta": -12,
+						"red_flag_delta": 1,
+						"mood": "annoyed",
+						"reaction": "De l'alcool dès le début du date en disant ça... ça donne vraiment pas confiance."
+					}
+				]
+			},
+			{
+				"id": "w_boisson_2",
+				"stage": "boisson",
+				"intro_phrase": "Le serveur arrive près de la table avec son carnet.",
+				"text": "[Serveur] Vous avez choisi vos boissons pour l'apéritif ?",
+				"choices": [
+					{
+						"text": "Juste un verre d'eau fraîche s'il vous plaît, merci beaucoup !",
+						"table_item": "water",
+						"charm_delta": 8,
+						"red_flag_delta": 0,
+						"mood": "happy",
+						"reaction": "Poli, simple et sans alcool, tu pars vraiment sur de bonnes bases !"
+					},
+					{
+						"text": "Je vais prendre une canette de coca bien froide.",
+						"table_item": "cola",
+						"charm_delta": 0,
+						"red_flag_delta": 0,
+						"mood": "neutral",
+						"reaction": "Ok, basique mais ça passe très bien."
+					},
+					{
+						"text": "Sers-moi le vin le plus fort de la carte, histoire de chauffer l'ambiance !",
+						"table_item": "wine",
+						"charm_delta": -12,
+						"red_flag_delta": 1,
+						"mood": "disgusted",
+						"reaction": "Tu bois déjà comme ça au premier rendez-vous ? Moyen rassurant..."
+					}
+				]
+			},
+			{
+				"id": "w_boisson_3",
+				"stage": "boisson",
+				"intro_phrase": "Le serveur s'incline légèrement à gauche de la table.",
+				"text": "[Serveur] Je vous apporte quoi à boire ce soir ?",
+				"choices": [
+					{
+						"text": "Un verre d'eau fraîche pour accompagner le repas, s'il vous plaît.",
+						"table_item": "water",
+						"charm_delta": 8,
+						"red_flag_delta": 0,
+						"mood": "happy",
+						"reaction": "Parfait, au moins on garde les idées claires pour discuter !"
+					},
+					{
+						"text": "Une canette de coca, tout simplement.",
+						"table_item": "cola",
+						"charm_delta": 0,
+						"red_flag_delta": 0,
+						"mood": "neutral",
+						"reaction": "Un grand classique, rien à redire."
+					},
+					{
+						"text": "Une bouteille de vin direct sur la table, c'est plus drôle bourré !",
+						"table_item": "wine",
+						"charm_delta": -12,
+						"red_flag_delta": 1,
+						"mood": "annoyed",
+						"reaction": "Plus drôle bourré ?! Euh... c'est un énorme red flag ça."
+					}
+				]
+			}
+		],
+		"plat": [
+			{
+				"id": "w_plat_1",
+				"stage": "plat",
+				"intro_phrase": "Le serveur revient prendre la commande des pizzas.",
+				"text": "[Serveur] Quelle pizza vous ferait plaisir pour le plat principal ?",
+				"choices": [
+					{
+						"text": "La pizza truffe et burrata du chef s'il vous plaît, et servez madame en premier !",
+						"table_item": "pizza",
+						"charm_delta": 8,
+						"red_flag_delta": 0,
+						"mood": "blush",
+						"reaction": "Truffe et burrata, et super galant avec le serveur... j'adore !"
+					},
+					{
+						"text": "Une pizza Margherita classique, merci.",
+						"table_item": "pizza",
+						"charm_delta": 0,
+						"red_flag_delta": 0,
+						"mood": "neutral",
+						"reaction": "La Margherita, valeur sûre qui ne déçoit jamais."
+					},
+					{
+						"text": "Une pizza ananas, anchois et double dose d'ail, tant pis pour l'haleine !",
+						"table_item": "pizza",
+						"charm_delta": -12,
+						"red_flag_delta": 1,
+						"mood": "disgusted",
+						"reaction": "Ananas, anchois ET double ail en premier date ?! J'ai envie de fuir..."
+					}
+				]
+			},
+			{
+				"id": "w_plat_2",
+				"stage": "plat",
+				"intro_phrase": "Le serveur sort son stylo pour noter votre choix de pizza.",
+				"text": "[Serveur] Avez-vous choisi votre pizza ce soir ?",
+				"choices": [
+					{
+						"text": "La pizza quatre fromages gratinée maison, on peut même partager une part !",
+						"table_item": "pizza",
+						"charm_delta": 8,
+						"red_flag_delta": 0,
+						"mood": "happy",
+						"reaction": "Proposer de partager une part de quatre fromages, c'est tellement sympa !"
+					},
+					{
+						"text": "Une pizza Reine jambon-champignons, merci bien.",
+						"table_item": "pizza",
+						"charm_delta": 0,
+						"red_flag_delta": 0,
+						"mood": "neutral",
+						"reaction": "Classique et efficace, ça fait le taf."
+					},
+					{
+						"text": "La pizza la moins chère de la carte, et dépêche-toi chef j'ai la dalle !",
+						"table_item": "pizza",
+						"charm_delta": -12,
+						"red_flag_delta": 1,
+						"mood": "annoyed",
+						"reaction": "Parler comme ça au serveur... c'est vraiment gênant pour moi."
+					}
+				]
+			},
+			{
+				"id": "w_plat_3",
+				"stage": "plat",
+				"intro_phrase": "Le serveur s'arrête près de vous avec un sourire.",
+				"text": "[Serveur] Je peux noter quelle pizza pour vous ?",
+				"choices": [
+					{
+						"text": "La pizza Diavola artisanale, merci beaucoup pour le conseil !",
+						"table_item": "pizza",
+						"charm_delta": 8,
+						"red_flag_delta": 0,
+						"mood": "love",
+						"reaction": "Bon goût et super agréable avec le serveur, tu marques des points !"
+					},
+					{
+						"text": "Une pizza Margherita toute simple, merci.",
+						"table_item": "pizza",
+						"charm_delta": 0,
+						"red_flag_delta": 0,
+						"mood": "neutral",
+						"reaction": "Sobre et classique, rien à dire."
+					},
+					{
+						"text": "Une pizza roquefort-oignons crus, et pour elle rien elle doit garder la ligne.",
+						"table_item": "pizza",
+						"charm_delta": -12,
+						"red_flag_delta": 1,
+						"mood": "disgusted",
+						"reaction": "Pardon ?! Non seulement tu commandes à ma place mais en plus tu oses dire ça ?!"
+					}
+				]
+			}
+		],
+		"dessert": [
+			{
+				"id": "w_dessert_1",
+				"stage": "dessert",
+				"intro_phrase": "Le serveur débarrasse la pizza et vous présente les desserts.",
+				"text": "[Serveur] Une petite douceur pour terminer : notre dessert aux fruits ou celui au caramel ?",
+				"choices": [
+					{
+						"text": "Le sundae aux fruits frais, c'est léger et gourmand, merci !",
+						"table_item": "fruit_sunday",
+						"charm_delta": 8,
+						"red_flag_delta": 0,
+						"mood": "blush",
+						"reaction": "Oh trop bon choix, il a l'air délicieux ce dessert aux fruits !"
+					},
+					{
+						"text": "Je vais prendre le dessert au caramel, merci.",
+						"table_item": "caramel",
+						"charm_delta": 0,
+						"red_flag_delta": 0,
+						"mood": "neutral",
+						"reaction": "Classique au caramel, simple et sympa."
+					},
+					{
+						"text": "Pas de dessert, c'est beaucoup trop cher ici pour du sucre !",
+						"table_item": "",
+						"charm_delta": -12,
+						"red_flag_delta": 1,
+						"mood": "annoyed",
+						"reaction": "Faire une remarque radine devant le serveur... super l'ambiance."
+					}
+				]
+			},
+			{
+				"id": "w_dessert_2",
+				"stage": "dessert",
+				"intro_phrase": "Le serveur revient en débarrassant l'assiette de pizza.",
+				"text": "[Serveur] Je vous tente avec notre dessert au caramel ou le sundae aux fruits ?",
+				"choices": [
+					{
+						"text": "Le dessert au caramel maison, avec deux cuillères si tu veux goûter !",
+						"table_item": "caramel",
+						"charm_delta": 8,
+						"red_flag_delta": 0,
+						"mood": "happy",
+						"reaction": "Deux cuillères pour partager le dessert au caramel, trop mignon !"
+					},
+					{
+						"text": "Le sundae aux fruits frais pour moi, merci.",
+						"table_item": "fruit_sunday",
+						"charm_delta": 0,
+						"red_flag_delta": 0,
+						"mood": "neutral",
+						"reaction": "Frais et tranquille, ça passe bien."
+					},
+					{
+						"text": "Pas de dessert du tout, ramène juste des cure-dents gratuits !",
+						"table_item": "",
+						"charm_delta": -12,
+						"red_flag_delta": 1,
+						"mood": "disgusted",
+						"reaction": "Des cure-dents gratuits... j'ai rarement eu aussi honte au resto."
+					}
+				]
+			},
+			{
+				"id": "w_dessert_3",
+				"stage": "dessert",
+				"intro_phrase": "Le serveur enlève l'assiette et sourit en attendant votre choix.",
+				"text": "[Serveur] Vous gardez une petite place pour un dessert aux fruits ou au caramel ?",
+				"choices": [
+					{
+						"text": "Le sundae aux fruits frais s'il vous plaît, et prends ce qui te fait envie toi aussi !",
+						"table_item": "fruit_sunday",
+						"charm_delta": 8,
+						"red_flag_delta": 0,
+						"mood": "happy",
+						"reaction": "Trop chou ! C'est exactement l'esprit d'une belle fin de repas."
+					},
+					{
+						"text": "Le dessert au caramel pour finir tranquillement.",
+						"table_item": "caramel",
+						"charm_delta": 0,
+						"red_flag_delta": 0,
+						"mood": "neutral",
+						"reaction": "Un petit caramel, classique et efficace."
+					},
+					{
+						"text": "Pas de dessert pour nous deux, ça fait trop grossir !",
+						"table_item": "",
+						"charm_delta": -12,
+						"red_flag_delta": 1,
+						"mood": "disgusted",
+						"reaction": "Tu viens vraiment de dire ça devant le serveur ?! Incroyable..."
+					}
+				]
+			}
+		],
+		"addition": [
+			{
+				"id": "w_addition_1",
+				"stage": "addition",
+				"intro_phrase": "Le serveur s'approche finalement avec la petite soucoupe de l'addition.",
+				"text": "[Serveur] Voici l'addition. Comment souhaitez-vous régler ce soir ?",
+				"choices": [
+					{
+						"text": "C'est pour moi ce soir, et je laisse un bon pourboire. Merci pour le service !",
+						"charm_delta": 10,
+						"red_flag_delta": 0,
+						"mood": "love",
+						"reaction": "Généreux avec moi ET avec le serveur... franchement respect !"
+					},
+					{
+						"text": "On partage en deux si ça te va, chacun sa part.",
+						"charm_delta": 0,
+						"red_flag_delta": 0,
+						"mood": "neutral",
+						"reaction": "Équitable et sans prise de tête, ça me va."
+					},
+					{
+						"text": "Oups j'ai oublié ma carte... tu peux tout avancer ? Je te rembourse un jour !",
+						"charm_delta": -12,
+						"red_flag_delta": 1,
+						"mood": "disgusted",
+						"reaction": "Sérieusement ?! Le coup de la carte oubliée au moment de l'addition..."
+					}
+				]
+			},
+			{
+				"id": "w_addition_2",
+				"stage": "addition",
+				"intro_phrase": "Le serveur pose délicatement le terminal de paiement sur la table.",
+				"text": "[Serveur] Tout s'est bien passé ? Je vous laisse régler quand vous voulez.",
+				"choices": [
+					{
+						"text": "Tout était parfait ! Je m'occupe de la note, tu paieras un café une prochaine fois.",
+						"charm_delta": 10,
+						"red_flag_delta": 0,
+						"mood": "blush",
+						"reaction": "Oh c'est super fluide comme façon de proposer un deuxième date !"
+					},
+					{
+						"text": "On divise la note en deux parts égales, s'il vous plaît.",
+						"charm_delta": 0,
+						"red_flag_delta": 0,
+						"mood": "neutral",
+						"reaction": "Très bien, carré et honnête."
+					},
+					{
+						"text": "Attends, toi t'as pris une sauce à 1€50 en plus, tu me dois 1€50 pile !",
+						"charm_delta": -12,
+						"red_flag_delta": 1,
+						"mood": "annoyed",
+						"reaction": "Compter 1€50 devant le serveur... c'est vraiment glacial."
+					}
+				]
+			},
+			{
+				"id": "w_addition_3",
+				"stage": "addition",
+				"intro_phrase": "Le serveur arrive avec l'addition pour clore le repas.",
+				"text": "[Serveur] Je vous apporte la note. Vous réglez ensemble ou séparément ?",
+				"choices": [
+					{
+						"text": "Je prends tout sans souci, merci encore pour votre accueil !",
+						"charm_delta": 10,
+						"red_flag_delta": 0,
+						"mood": "happy",
+						"reaction": "Vraiment classe jusqu'au bout de la soirée !"
+					},
+					{
+						"text": "Séparément s'il vous plaît, chacun ce qu'il a commandé.",
+						"charm_delta": 0,
+						"red_flag_delta": 0,
+						"mood": "neutral",
+						"reaction": "Ça marche, c'est clean."
+					},
+					{
+						"text": "Euh je file aux toilettes deux secondes... tu gères la note ?",
+						"charm_delta": -12,
+						"red_flag_delta": 1,
+						"mood": "disgusted",
+						"reaction": "Tu crois vraiment que je vais avaler le coup des toilettes à l'addition ?!"
+					}
+				]
+			}
+		]
+	}
 }

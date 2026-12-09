@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://t8fjbsa42cpk" path="res://assets/P3/D_Cloth_3.png" id="17_wweun"]
 [ext_resource type="Texture2D" uid="uid://dcs883afuyq3" path="res://assets/P3/D_Eyes_N2.png" id="18_rvf5f"]
 [ext_resource type="Texture2D" uid="uid://dxifhgk5u2wxi" path="res://assets/P3/D_Mouth_J1.png" id="19_uk7en"]
+[ext_resource type="Script" uid="uid://b4yq3mh04frp6" path="res://script/camera/waiter_qte.gd" id="20_waiter_qte"]
 
 [sub_resource type="Environment" id="Environment_restaurant"]
 background_mode = 1
@@ -242,6 +243,49 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.15, 0.09, 1)
 text = "Appuis : 0 / 70   |   Temps : 10.0 s"
 horizontal_alignment = 1
+
+[node name="TestWaiterButton" type="Button" parent="CanvasLayer" unique_id=2011223360]
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -324.0
+offset_top = 80.0
+offset_right = -104.0
+offset_bottom = 124.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_colors/font_focus_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_colors/font_pressed_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_colors/font_hover_color = Color(0.24, 0.15, 0.09, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_phone_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_phone_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_phone_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_phone_btn_focus")
+text = "Tester Serveur"
+
+[node name="WaiterEvent" type="Node3D" parent="." unique_id=2011223368]
+script = ExtResource("20_waiter_qte")
+
+[node name="TableItems" type="Node3D" parent="." unique_id=2011223370]
+
+[node name="PlayerDrinkSpot" type="Marker3D" parent="TableItems" unique_id=2011223371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.22, 0.495, 0.5200975)
+
+[node name="DateDrinkSpot" type="Marker3D" parent="TableItems" unique_id=2011223374]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.5167606, 0.495, -0.1865265)
+
+[node name="PlayerDishSpot" type="Marker3D" parent="TableItems" unique_id=2011223372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.495, 0.33)
+
+[node name="DateDishSpot" type="Marker3D" parent="TableItems" unique_id=2011223375]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.2949636, 0.495, -0.2947944)
+
+[node name="PlayerDessertSpot" type="Marker3D" parent="TableItems" unique_id=2011223373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.495, 0.3744619)
+
+[node name="DateDessertSpot" type="Marker3D" parent="TableItems" unique_id=2011223376]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.2591615, 0.495, -0.3607622)
 
 [node name="PhoneEvent" type="Node3D" parent="." unique_id=1987654321]
 script = ExtResource("7_phone_evt")

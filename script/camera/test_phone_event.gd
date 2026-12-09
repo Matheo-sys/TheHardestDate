@@ -65,7 +65,10 @@ func _ready() -> void:
 
 	_set_phone_screen_lit(false)
 	if test_button != null:
+		test_button.focus_mode = Control.FOCUS_NONE
+		test_button.text = "Couper téléphone (Test)"
 		test_button.visible = false
+		test_button.pressed.connect(_on_stop_button_pressed)
 
 ## Décrémente le chrono du QTE, anime la vibration et déclenche l'échec si le temps arrive à zéro.
 func _process(delta: float) -> void:
@@ -106,8 +109,15 @@ func start_phone_qte() -> void:
 		phone_audio.play()
 	if qte_panel != null:
 		qte_panel.visible = true
+	if test_button != null:
+		test_button.visible = true
 	_update_qte_ui()
 	phone_event_toggled.emit(true)
+
+## Coupe immédiatement le téléphone en cours via le bouton de test (sans pénalité).
+func _on_stop_button_pressed() -> void:
+	if is_phone_ringing:
+		_stop_phone_event()
 
 ## Enregistre un appui sur Espace et valide le QTE si l'objectif est atteint.
 func _register_space_press() -> void:
@@ -134,6 +144,8 @@ func _stop_phone_event() -> void:
 		phone_audio.stop()
 	if qte_panel != null:
 		qte_panel.visible = false
+	if test_button != null:
+		test_button.visible = false
 	phone_event_toggled.emit(false)
 
 ## Fait vibrer le téléphone par rafales synchronisées avec la sonnerie.

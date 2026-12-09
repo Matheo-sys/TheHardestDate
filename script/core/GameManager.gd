@@ -38,6 +38,9 @@ signal game_ended(won: bool)
 @export var phone_qte_min_delay: float = 0.8
 @export var phone_qte_max_delay: float = 2.0
 
+@export_group("Serveur")
+@export var waiter_every_n_questions: int = 5
+
 @export_group("Audio Stun & Désaccordage (Red Flag)")
 @export var stun_music_duck_db: float = -22.0
 @export var stun_music_pitch: float = 0.72
@@ -84,12 +87,18 @@ const DETUNE_SPEED_BY_RF: Array[float] = [0.0, 1.4, 2.3, 3.6]
 @onready var end_screen: EndScreen = get_node_or_null("%EndScreen") as EndScreen
 @onready var p1_sprite: Sprite3D = get_node_or_null("Sprite_P1") as Sprite3D
 @onready var phone_event_source: Node = _find_phone_event_source()
+@onready var waiter_event_source: Node = get_node_or_null("WaiterEvent")
 @onready var background_music: AudioStreamPlayer = get_node_or_null("BackgroundMusic") as AudioStreamPlayer
 
 var is_game_active: bool = false
 var _session_id: int = 0
+var _dialogue_token: int = 0
 var _is_in_dialogue_sequence: bool = false
 var _is_phone_ringing: bool = false
+var _is_waiter_active: bool = false
+var _active_waiter_stage: String = ""
+var _was_test_waiter_trigger: bool = false
+var _test_waiter_stage_index: int = 0
 var _skip_requested: bool = false
 var _calm_points: int = 0
 var _questions_answered: int = 0
@@ -138,6 +147,9 @@ func _ready() -> void:
 			phone_event_source.connect("phone_event_toggled", _on_phone_event_toggled)
 		if phone_event_source.has_signal("phone_qte_completed"):
 			phone_event_source.connect("phone_qte_completed", _on_phone_qte_completed)
+	if waiter_event_source != null:
+		if waiter_event_source.has_signal("test_waiter_requested"):
+			waiter_event_source.connect("test_waiter_requested", _on_test_waiter_requested)
 	start_game()
 
 
@@ -150,10 +162,15 @@ func _find_phone_event_source() -> Node:
 
 func start_game() -> void:
 	_session_id += 1
+	_dialogue_token += 1
 	var my_session: int = _session_id
 	is_game_active = true
 	_is_in_dialogue_sequence = true
 	_is_phone_ringing = false
+	_is_waiter_active = false
+	_active_waiter_stage = ""
+	_was_test_waiter_trigger = false
+	_test_waiter_stage_index = 0
 	_skip_requested = false
 	_calm_points = 0
 	_questions_answered = 0
@@ -165,6 +182,11 @@ func start_game() -> void:
 	_reset_music_stun_filter()
 	if phone_event_source != null and phone_event_source.has_method("_stop_phone_event"):
 		phone_event_source.call("_stop_phone_event")
+	if waiter_event_source != null:
+		if waiter_event_source.has_method("exit_waiter"):
+			waiter_event_source.call("exit_waiter", true)
+		if waiter_event_source.has_method("clear_table_items"):
+			waiter_event_source.call("clear_table_items")
 
 	dialog_box.visible = true
 	dialog_box.set_mouse_click_enabled(true)
@@ -239,12 +261,22 @@ func _get_idle_date_mood() -> String:
 
 func _show_next_question() -> void:
 	var current_session: int = _session_id
+
+	# Le serveur arrive exactement aux questions 5 (boisson), 10 (plat), 15 (dessert) et 20 (addition)
+	var next_question_number: int = _questions_answered + 1
+	var waiter_stage: String = dialogue_manager.get_waiter_stage_for_question_number(next_question_number, waiter_every_n_questions)
+	if not waiter_stage.is_empty() and dialogue_manager.has_pending_waiter_stage(waiter_stage):
+		_start_waiter_question(waiter_stage, current_session, false)
+		return
+
 	var question: Dictionary = dialogue_manager.get_next_question()
 	if question.is_empty():
 		dialog_box.display_dialogue_line("Aucune question trouvée dans res://data/questions.json !", false)
 		return
 
 	_current_question = question
+	_is_waiter_active = false
+	_was_test_waiter_trigger = false
 
 	# Joue la phrase d'introduction spécifique à cette question (sans cartes) si présente
 	var intro_phrase: String = str(question.get("intro_phrase", "")).strip_edges()
@@ -255,10 +287,17 @@ func _show_next_question() -> void:
 		if not ok:
 			return
 
+	_display_question_cards(question, false)
+	_maybe_schedule_phone_qte(current_session)
+
+
+func _display_question_cards(question: Dictionary, is_waiter: bool) -> void:
 	_is_in_dialogue_sequence = false
+	dialog_box.visible = true
 
 	# Remet P1 sur son expression de base (Neutral ou Angry si stress actif)
-	date_mood_changed.emit(_get_idle_date_mood())
+	if not is_waiter:
+		date_mood_changed.emit(_get_idle_date_mood())
 
 	var panic_mode: bool = stress_overlay != null and stress_overlay.is_tier3_active()
 	dialog_box.set_mouse_click_enabled(not panic_mode)
@@ -271,6 +310,7 @@ func _show_next_question() -> void:
 	_play_p1_voice(question_text)
 
 	if stress_overlay != null:
+		stress_overlay.set_paused(false)
 		stress_overlay.start_question_timer()
 		if panic_mode:
 			if stress_overlay.should_spawn_thoughts_for_next_question():
@@ -279,7 +319,63 @@ func _show_next_question() -> void:
 			else:
 				stress_overlay.show_tier3_keyboard_hint()
 
-	_maybe_schedule_phone_qte(current_session)
+
+func _on_test_waiter_requested() -> void:
+	if not is_game_active:
+		return
+	if _is_waiter_active:
+		# Si le serveur est déjà là, recliquer sur le bouton le renvoie proprement
+		_dialogue_token += 1
+		_is_waiter_active = false
+		_was_test_waiter_trigger = false
+		if waiter_event_source != null and waiter_event_source.has_method("exit_waiter"):
+			waiter_event_source.call("exit_waiter", false)
+		_show_next_question()
+		return
+
+	var stage: String = dialogue_manager.get_waiter_stage_by_index(_test_waiter_stage_index)
+	_test_waiter_stage_index += 1
+	if stage.is_empty():
+		return
+	_dialogue_token += 1
+	_start_waiter_question(stage, _session_id, true)
+
+
+func _start_waiter_question(stage: String, expected_session: int, is_test_trigger: bool) -> void:
+	# En mode normal, l'étape est marquée comme utilisée ; en mode test, on la marque aussi si encore en attente pour éviter tout doublon
+	var waiter_q: Dictionary = dialogue_manager.get_waiter_question_for_stage(stage, not is_test_trigger)
+	if is_test_trigger and dialogue_manager.has_pending_waiter_stage(stage):
+		dialogue_manager.get_waiter_question_for_stage(stage, true)
+	if waiter_q.is_empty():
+		if not is_test_trigger:
+			if not _check_end_conditions(true):
+				_show_next_question()
+		return
+
+	# Empêche le téléphone d'interrompre le serveur
+	_phone_trigger_token += 1
+	if _is_phone_ringing and phone_event_source != null and phone_event_source.has_method("_stop_phone_event"):
+		phone_event_source.call("_stop_phone_event")
+
+	_is_waiter_active = true
+	_active_waiter_stage = stage
+	_was_test_waiter_trigger = is_test_trigger
+	_is_in_dialogue_sequence = true
+	if stress_overlay != null:
+		stress_overlay.stop_question_timer()
+
+	if waiter_event_source != null and waiter_event_source.has_method("enter_waiter"):
+		waiter_event_source.call("enter_waiter")
+
+	var intro_phrase: String = str(waiter_q.get("intro_phrase", "")).strip_edges()
+	if not intro_phrase.is_empty():
+		var ok: bool = await _play_dialogue_line(intro_phrase, "", expected_session, false)
+		if not ok or not _is_waiter_active:
+			return
+
+	if expected_session != _session_id or not is_game_active or not _is_waiter_active:
+		return
+	_display_question_cards(waiter_q, true)
 
 
 func _spawn_thoughts_for_current_question(expected_session: int) -> void:
@@ -321,14 +417,31 @@ func _on_choice_selected(_choice_index: int, choice_data: Dictionary) -> void:
 
 	_phone_trigger_token += 1
 	_is_in_dialogue_sequence = true
-	_questions_answered += 1
 	_stop_p1_voice()
+	var was_waiter: bool = _is_waiter_active
+	var waiter_stage: String = _active_waiter_stage
+	var was_test_waiter: bool = _was_test_waiter_trigger
+	if was_waiter:
+		_is_waiter_active = false
+		_active_waiter_stage = ""
+		_was_test_waiter_trigger = false
+		if waiter_event_source != null and waiter_event_source.has_method("exit_waiter"):
+			waiter_event_source.call("exit_waiter", false)
+		# Compte comme une question de la soirée (Q5, Q10, Q15, Q20), sauf en clic de test manuel
+		if not was_test_waiter:
+			_questions_answered += 1
+	else:
+		_questions_answered += 1
 	if stress_overlay != null:
 		stress_overlay.stop_question_timer()
 
 	var current_session: int = _session_id
 	var is_random_choice: bool = choice_data.has("random_outcomes")
 	var outcome: Dictionary = _resolve_choice_outcome(choice_data)
+
+	if was_waiter and waiter_event_source != null and waiter_event_source.has_method("spawn_table_item"):
+		var table_item: String = str(outcome.get("table_item", "")).strip_edges()
+		waiter_event_source.call("spawn_table_item", table_item, waiter_stage)
 
 	var charm_delta: float = float(outcome.get("charm_delta", 0))
 	var red_flag_delta: int = int(outcome.get("red_flag_delta", 0))
@@ -352,7 +465,7 @@ func _on_choice_selected(_choice_index: int, choice_data: Dictionary) -> void:
 		else:
 			_play_sfx(neutral_answer_sfx, neutral_sfx_volume_db)
 
-	# 1. Dialogue d'après-question (réaction de P1, sans cartes)
+	# 1. Dialogue d'après-question (réaction de P1 qui te juge, sans cartes)
 	# (On coupe la voix pendant le stun flashbang d'un Red Flag pour garder l'effet sonore propre)
 	if not reaction.is_empty():
 		var ok: bool = await _play_dialogue_line(reaction, mood, current_session, red_flag_delta <= 0)
@@ -362,10 +475,15 @@ func _on_choice_selected(_choice_index: int, choice_data: Dictionary) -> void:
 		date_mood_changed.emit(mood)
 
 	# 2. Vérifie Victoire / Défaite / Fin de soirée (20 questions)
-	if _check_end_conditions():
+	if _check_end_conditions(true):
 		return
 
-	# 3. Outro de débriefing (du choix ou de la question), sinon transition générique toutes les N questions
+	# 3. Si c'était une question du serveur : on passe directement aux questions suivantes
+	if was_waiter:
+		_show_next_question()
+		return
+
+	# 4. Outro de débriefing (du choix ou de la question), sinon transition générique toutes les N questions
 	if not after_line.is_empty():
 		var ok_after: bool = await _play_dialogue_line(after_line, mood, current_session)
 		if not ok_after:
@@ -391,11 +509,13 @@ func _on_choice_selected(_choice_index: int, choice_data: Dictionary) -> void:
 ## Skippable au clic gauche ou Entrée après dialogue_skip_lockout secondes ; se met en pause pendant le QTE Téléphone.
 func _play_dialogue_line(text: String, mood: String, expected_session: int, play_voice: bool = true) -> bool:
 	if text.is_empty():
-		return expected_session == _session_id and is_game_active
+		return is_inside_tree() and expected_session == _session_id and is_game_active
 
+	var my_dialogue_token: int = _dialogue_token
 	if not mood.is_empty():
 		date_mood_changed.emit(mood)
 
+	dialog_box.visible = true
 	dialog_box.display_dialogue_line(text, true)
 	if play_voice:
 		_play_p1_voice(text)
@@ -411,8 +531,15 @@ func _play_dialogue_line(text: String, mood: String, expected_session: int, play
 	var elapsed: float = 0.0
 
 	while elapsed < duration:
-		await get_tree().process_frame
-		if expected_session != _session_id or not is_game_active:
+		if not is_inside_tree():
+			_stop_p1_voice()
+			return false
+		var tree: SceneTree = get_tree()
+		if tree == null:
+			_stop_p1_voice()
+			return false
+		await tree.process_frame
+		if not is_inside_tree() or expected_session != _session_id or my_dialogue_token != _dialogue_token or not is_game_active:
 			_stop_p1_voice()
 			return false
 		if _is_phone_ringing:
@@ -424,7 +551,7 @@ func _play_dialogue_line(text: String, mood: String, expected_session: int, play
 
 	_skip_requested = false
 	_stop_p1_voice()
-	return expected_session == _session_id and is_game_active
+	return is_inside_tree() and expected_session == _session_id and my_dialogue_token == _dialogue_token and is_game_active
 
 
 func _reset_calm_streaks() -> void:
@@ -467,8 +594,21 @@ func _handle_question_timeout(reaction_text: String) -> void:
 	if not is_game_active or _is_in_dialogue_sequence:
 		return
 
+	_phone_trigger_token += 1
 	_is_in_dialogue_sequence = true
-	_questions_answered += 1
+	var was_waiter: bool = _is_waiter_active
+	var was_test_waiter: bool = _was_test_waiter_trigger
+	if was_waiter:
+		_is_waiter_active = false
+		_was_test_waiter_trigger = false
+		if waiter_event_source != null and waiter_event_source.has_method("exit_waiter"):
+			waiter_event_source.call("exit_waiter", false)
+		# Compte comme une question de la soirée (Q5, Q10, Q15, Q20), sauf en clic de test manuel
+		if not was_test_waiter:
+			_questions_answered += 1
+	else:
+		_questions_answered += 1
+
 	_reset_calm_streaks()
 	var current_session: int = _session_id
 
@@ -480,7 +620,7 @@ func _handle_question_timeout(reaction_text: String) -> void:
 	if not ok:
 		return
 
-	if _check_end_conditions():
+	if _check_end_conditions(true):
 		return
 
 	_show_next_question()
@@ -508,7 +648,7 @@ func _get_gameover_message(key: String, fallback: String) -> String:
 	return str(_endings_data.get(key, fallback))
 
 
-func _check_end_conditions() -> bool:
+func _check_end_conditions(include_max_questions: bool = true) -> bool:
 	if charm_hud.charm >= charm_hud.max_charm:
 		date_mood_changed.emit("Doki")
 		_end_game(true, _get_victory_message(), "victory")
@@ -521,7 +661,7 @@ func _check_end_conditions() -> bool:
 		date_mood_changed.emit("Sad")
 		_end_game(false, _get_gameover_message("gameover_charm_zero", "GAME OVER — 0% de Charme ! Date catastrophique..."), "gameover_charm_zero")
 		return true
-	if max_questions > 0 and _questions_answered >= max_questions:
+	if include_max_questions and max_questions > 0 and _questions_answered >= max_questions:
 		date_mood_changed.emit("Sheepish")
 		_end_game(false, _get_gameover_message("gameover_friendzone", "FIN DE LA SOIRÉE — Le serveur apporte l'addition... « C'était sympa ! On reste amis, hein ? »"), "gameover_friendzone")
 		return true
@@ -740,11 +880,16 @@ func _trigger_red_flag_audio_stun() -> void:
 
 func _end_game(won: bool, message: String, end_type: String = "") -> void:
 	_phone_trigger_token += 1
+	_dialogue_token += 1
 	is_game_active = false
 	_is_in_dialogue_sequence = false
+	_is_waiter_active = false
+	_was_test_waiter_trigger = false
 	_play_end_game_sound(won)
 	if phone_event_source != null and phone_event_source.has_method("_stop_phone_event"):
 		phone_event_source.call("_stop_phone_event")
+	if waiter_event_source != null and waiter_event_source.has_method("exit_waiter"):
+		waiter_event_source.call("exit_waiter", true)
 	if stress_overlay != null:
 		stress_overlay.stop_question_timer()
 		stress_overlay.set_paused(true)
@@ -771,7 +916,7 @@ func _end_game(won: bool, message: String, end_type: String = "") -> void:
 func _maybe_schedule_phone_qte(expected_session: int) -> void:
 	if phone_event_source == null or not phone_event_source.has_method("start_phone_qte"):
 		return
-	if _is_phone_ringing:
+	if _is_phone_ringing or _is_waiter_active:
 		return
 
 	_questions_since_last_phone += 1
@@ -788,10 +933,17 @@ func _maybe_schedule_phone_qte(expected_session: int) -> void:
 
 
 func _trigger_phone_after_delay(expected_session: int, expected_token: int, delay: float) -> void:
-	await get_tree().create_timer(delay).timeout
+	if not is_inside_tree():
+		return
+	var tree: SceneTree = get_tree()
+	if tree == null:
+		return
+	await tree.create_timer(delay).timeout
+	if not is_inside_tree():
+		return
 	if expected_session != _session_id or expected_token != _phone_trigger_token:
 		return
-	if not is_game_active or _is_in_dialogue_sequence or _is_phone_ringing:
+	if not is_game_active or _is_in_dialogue_sequence or _is_phone_ringing or _is_waiter_active:
 		return
 	_questions_since_last_phone = 0
 	if phone_event_source != null and phone_event_source.has_method("start_phone_qte"):

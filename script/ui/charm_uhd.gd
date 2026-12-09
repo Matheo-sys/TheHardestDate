@@ -195,16 +195,26 @@ func _set_heart_frame(heart: TextureRect, frame_index: int) -> void:
 
 func _animate_heart_break(heart: TextureRect, generation: int) -> void:
 	for frame in range(1, HEART_FRAME_COUNT):
-		await get_tree().create_timer(heart_break_frame_time).timeout
-		if generation != _reset_id:
+		if not is_inside_tree():
+			return
+		var tree: SceneTree = get_tree()
+		if tree == null:
+			return
+		await tree.create_timer(heart_break_frame_time).timeout
+		if not is_inside_tree() or generation != _reset_id:
 			return
 		_set_heart_frame(heart, frame)
 
 
 func _animate_heart_heal(heart: TextureRect, generation: int) -> void:
 	for frame in range(HEART_FRAME_COUNT - 2, -1, -1):
-		await get_tree().create_timer(heart_break_frame_time).timeout
-		if generation != _reset_id:
+		if not is_inside_tree():
+			return
+		var tree: SceneTree = get_tree()
+		if tree == null:
+			return
+		await tree.create_timer(heart_break_frame_time).timeout
+		if not is_inside_tree() or generation != _reset_id:
 			return
 		_set_heart_frame(heart, frame)
 

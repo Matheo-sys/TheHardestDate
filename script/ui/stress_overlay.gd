@@ -313,8 +313,13 @@ func _show_custom_calm_banner(message: String) -> void:
 	timer_label.text = message
 	timer_label.add_theme_color_override("font_color", CALM_TEXT_COLOR)
 
-	await get_tree().create_timer(1.8).timeout
-	if my_id != _calm_banner_id:
+	if not is_inside_tree():
+		return
+	var tree: SceneTree = get_tree()
+	if tree == null:
+		return
+	await tree.create_timer(1.8).timeout
+	if not is_inside_tree() or my_id != _calm_banner_id:
 		return
 	_showing_calm_banner = false
 	timer_bar.visible = true
@@ -618,8 +623,13 @@ func _show_sweat_fail_banner() -> void:
 	sweat_prompt_label.add_theme_color_override("font_color", URGENT_TEXT_COLOR)
 	sweat_prompt_label.text = sweat_fail_message
 
-	await get_tree().create_timer(2.4).timeout
-	if my_id != _sweat_banner_id:
+	if not is_inside_tree():
+		return
+	var tree: SceneTree = get_tree()
+	if tree == null:
+		return
+	await tree.create_timer(2.4).timeout
+	if not is_inside_tree() or my_id != _sweat_banner_id:
 		return
 	_showing_sweat_fail_banner = false
 	if not _sweat_active:
