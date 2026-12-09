@@ -65,8 +65,7 @@ func _ready() -> void:
 
 	_set_phone_screen_lit(false)
 	if test_button != null:
-		test_button.focus_mode = Control.FOCUS_NONE
-		test_button.pressed.connect(_on_test_button_pressed)
+		test_button.visible = false
 
 ## Décrémente le chrono du QTE, anime la vibration et déclenche l'échec si le temps arrive à zéro.
 func _process(delta: float) -> void:
@@ -92,41 +91,23 @@ func _input(event: InputEvent) -> void:
 			_register_space_press()
 			get_viewport().set_input_as_handled()
 
-## Déclenche ou arrête l'événement téléphone avec la touche T.
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey:
-		var key_event: InputEventKey = event as InputEventKey
-		if key_event != null and key_event.pressed and not key_event.echo and key_event.keycode == KEY_T:
-			_toggle_phone_event()
-
-## Relais du clic sur le bouton UI.
-func _on_test_button_pressed() -> void:
-	_toggle_phone_event()
-
-## Bascule entre le focus caméra sur PhoneTarget (QTE actif) et le retour à la vue normale.
-func _toggle_phone_event() -> void:
-	if head == null:
+## Démarre le QTE téléphone (appelé automatiquement par GameManager selon la phase du dialogue).
+func start_phone_qte() -> void:
+	if head == null or phone_target == null or is_phone_ringing:
 		return
 
-	if not is_phone_ringing:
-		if phone_target == null:
-			return
-		is_phone_ringing = true
-		_qte_time_left = qte_duration
-		_qte_presses = 0
-		_vibration_timer = 0.0
-		head.set_qte_center(phone_target, false, true)
-		_set_phone_screen_lit(true)
-		if phone_audio != null and not phone_audio.playing:
-			phone_audio.play()
-		if qte_panel != null:
-			qte_panel.visible = true
-		_update_qte_ui()
-		if test_button != null:
-			test_button.text = "Arrêter appel téléphone"
-		phone_event_toggled.emit(true)
-	else:
-		_stop_phone_event()
+	is_phone_ringing = true
+	_qte_time_left = qte_duration
+	_qte_presses = 0
+	_vibration_timer = 0.0
+	head.set_qte_center(phone_target, false, true)
+	_set_phone_screen_lit(true)
+	if phone_audio != null and not phone_audio.playing:
+		phone_audio.play()
+	if qte_panel != null:
+		qte_panel.visible = true
+	_update_qte_ui()
+	phone_event_toggled.emit(true)
 
 ## Enregistre un appui sur Espace et valide le QTE si l'objectif est atteint.
 func _register_space_press() -> void:
@@ -142,6 +123,8 @@ func _finish_qte(success: bool) -> void:
 
 ## Arrête l'événement téléphone et remet la caméra, l'écran et le dialogue à l'état normal.
 func _stop_phone_event() -> void:
+	if not is_phone_ringing:
+		return
 	is_phone_ringing = false
 	if head != null:
 		head.clear_qte_mode(true)
@@ -151,8 +134,6 @@ func _stop_phone_event() -> void:
 		phone_audio.stop()
 	if qte_panel != null:
 		qte_panel.visible = false
-	if test_button != null:
-		test_button.text = "Tester appel téléphone"
 	phone_event_toggled.emit(false)
 
 ## Fait vibrer le téléphone par rafales synchronisées avec la sonnerie.

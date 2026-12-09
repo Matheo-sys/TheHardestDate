@@ -35,9 +35,6 @@ albedo_color = Color(0.06, 0.07, 0.1, 1)
 emission = Color(0.45, 0.82, 1, 1)
 emission_energy_multiplier = 2.2
 
-[sub_resource type="BoxMesh" id="BoxMesh_t1dln"]
-size = Vector3(0.5085449, 0.8925781, 0.63720703)
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phone_btn_normal"]
 content_margin_left = 14.0
 content_margin_top = 8.0
@@ -164,15 +161,11 @@ stream = ExtResource("12_phone_ring")
 volume_db = -12.0
 
 [node name="Head" type="Node3D" parent="." unique_id=826071537]
-transform = Transform3D(0.8981833, 1.89e-05, 0.4396211, -0.0060931, 0.9999046, 0.0124057, -0.4395789, -0.0138213, 0.8980976, -0.7149844, 0.8547511, 1.0557716)
+transform = Transform3D(0.9339602, -0.0304514, 0.3560773, 0, 0.9963632, 0.0852079, -0.357377, -0.0795808, 0.9305636, -0.7149844, 0.8547511, 1.0557716)
 script = ExtResource("6_aain1")
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1298706441]
 transform = Transform3D(1, -8.381903e-09, 2.9802322e-08, 0, 1, 4.9360096e-08, 0, 0, 1.0000001, -0.048847437, 0.0020317435, -0.18775624)
-
-[node name="TargetObject" type="MeshInstance3D" parent="." unique_id=1166970923]
-transform = Transform3D(0.90708464, -0.0052055167, 0.42091596, -0.00064886146, 0.9999051, 0.01376424, -0.42094767, -0.012758443, 0.9069951, -1.4479951, 0.73243713, -0.8060499)
-mesh = SubResource("BoxMesh_t1dln")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1123978017]
 layer = 2
@@ -258,7 +251,7 @@ test_button_path = NodePath("../CanvasLayer/TestPhoneButton")
 qte_panel_path = NodePath("../CanvasLayer/PhoneQTEPanel")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1217502716]
-transform = Transform3D(0.9904573, -0.12583022, 0.0562241, 0.12522636, 0.9920273, 0.014150787, -0.05755644, -0.0069750063, 0.99831796, -1.2780988, 0.6602335, -0.41585755)
+transform = Transform3D(0.8842618, -0.022336587, 0.46645692, 0.04125382, 0.9986865, -0.030382251, -0.46516564, 0.046109032, 0.884022, -1.3904761, 0.6602335, -0.6283133)
 pixel_size = 0.001
 texture = ExtResource("10_p1_shock")
 script = ExtResource("11_p1_script")

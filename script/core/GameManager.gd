@@ -33,6 +33,10 @@ signal game_ended(won: bool)
 @export var phone_ring_charm_penalty: float = -4.0
 @export var phone_fail_charm_penalty: float = -8.0
 @export var phone_ring_drain_per_sec: float = 0.0
+@export var phone_qte_chance: float = 0.45
+@export var phone_qte_min_questions_between: int = 1
+@export var phone_qte_min_delay: float = 0.6
+@export var phone_qte_max_delay: float = 1.8
 
 @onready var dialogue_manager: DialogueManager = %DialogueManager
 @onready var charm_hud: CharmHUD = %CharmUHD
@@ -51,6 +55,8 @@ var _is_phone_ringing: bool = false
 var _skip_requested: bool = false
 var _calm_points: int = 0
 var _questions_answered: int = 0
+var _questions_since_last_phone: int = 0
+var _phone_trigger_token: int = 0
 var _current_question: Dictionary = {}
 var _endings_data: Dictionary = {}
 
@@ -96,7 +102,11 @@ func start_game() -> void:
 	_skip_requested = false
 	_calm_points = 0
 	_questions_answered = 0
+	_questions_since_last_phone = 0
+	_phone_trigger_token += 1
 	_current_question = {}
+	if phone_event_source != null and phone_event_source.has_method("_stop_phone_event"):
+		phone_event_source.call("_stop_phone_event")
 
 	dialog_box.visible = true
 	dialog_box.set_mouse_click_enabled(true)
@@ -184,6 +194,8 @@ func _show_next_question() -> void:
 			else:
 				stress_overlay.show_tier3_keyboard_hint()
 
+	_maybe_schedule_phone_qte(current_session)
+
 
 func _spawn_thoughts_for_current_question(expected_session: int) -> void:
 	if expected_session != _session_id or not is_game_active or _is_in_dialogue_sequence:
@@ -222,6 +234,7 @@ func _on_choice_selected(_choice_index: int, choice_data: Dictionary) -> void:
 	if not is_game_active or _is_in_dialogue_sequence:
 		return
 
+	_phone_trigger_token += 1
 	_is_in_dialogue_sequence = true
 	_questions_answered += 1
 	if stress_overlay != null:
@@ -437,8 +450,11 @@ func _on_red_flags_changed(current_red_flags: int, _max_red_flags: int) -> void:
 
 
 func _end_game(won: bool, message: String, end_type: String = "") -> void:
+	_phone_trigger_token += 1
 	is_game_active = false
 	_is_in_dialogue_sequence = false
+	if phone_event_source != null and phone_event_source.has_method("_stop_phone_event"):
+		phone_event_source.call("_stop_phone_event")
 	if stress_overlay != null:
 		stress_overlay.stop_question_timer()
 		stress_overlay.set_paused(true)
@@ -460,6 +476,36 @@ func _end_game(won: bool, message: String, end_type: String = "") -> void:
 	else:
 		dialog_box.display_dialogue_line(message, false)
 	game_ended.emit(won)
+
+
+func _maybe_schedule_phone_qte(expected_session: int) -> void:
+	if phone_event_source == null or not phone_event_source.has_method("start_phone_qte"):
+		return
+	if _is_phone_ringing:
+		return
+
+	_questions_since_last_phone += 1
+	if _questions_since_last_phone < phone_qte_min_questions_between:
+		return
+
+	if randf() >= phone_qte_chance:
+		return
+
+	_phone_trigger_token += 1
+	var my_token: int = _phone_trigger_token
+	var delay: float = randf_range(phone_qte_min_delay, maxf(phone_qte_min_delay, phone_qte_max_delay))
+	_trigger_phone_after_delay(expected_session, my_token, delay)
+
+
+func _trigger_phone_after_delay(expected_session: int, expected_token: int, delay: float) -> void:
+	await get_tree().create_timer(delay).timeout
+	if expected_session != _session_id or expected_token != _phone_trigger_token:
+		return
+	if not is_game_active or _is_in_dialogue_sequence or _is_phone_ringing:
+		return
+	_questions_since_last_phone = 0
+	if phone_event_source != null and phone_event_source.has_method("start_phone_qte"):
+		phone_event_source.call("start_phone_qte")
 
 
 func _on_phone_event_toggled(is_active: bool) -> void:
