@@ -55,7 +55,8 @@ signal game_ended(won: bool)
 @export var good_sfx_volume_db: float = -10.0
 @export var neutral_sfx_volume_db: float = -12.0
 @export var smirk_sfx_volume_db: float = -10.0
-@export var end_sfx_volume_db: float = -8.0
+@export var win_sfx_volume_db: float = -8.0
+@export var lose_sfx_volume_db: float = -14.0
 @export var voice_volume_db: float = -14.0
 @export var voice_min_duration: float = 0.65
 @export var voice_max_duration: float = 2.1
@@ -680,6 +681,8 @@ func _play_end_game_sound(won: bool) -> void:
 	_stop_p1_voice()
 	if _sfx_player != null and _sfx_player.playing:
 		_sfx_player.stop()
+	if charm_hud != null and charm_hud.has_method("stop_stun_audio"):
+		charm_hud.stop_stun_audio(0.28)
 
 	# Baisse doucement la musique de fond pour laisser respirer le jingle de fin
 	if background_music != null:
@@ -694,7 +697,7 @@ func _play_end_game_sound(won: bool) -> void:
 	if _end_audio_player != null and stream != null:
 		_end_audio_player.stop()
 		_end_audio_player.stream = stream
-		_end_audio_player.volume_db = end_sfx_volume_db
+		_end_audio_player.volume_db = win_sfx_volume_db if won else lose_sfx_volume_db
 		_end_audio_player.pitch_scale = 1.0
 		_end_audio_player.play(0.0)
 

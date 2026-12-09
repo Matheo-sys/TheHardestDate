@@ -35,6 +35,7 @@ var red_flags: int = 0
 
 var _heart_frames: Array[AtlasTexture] = []
 var _bar_tween: Tween
+var _stun_fade_tween: Tween
 var _reset_id: int = 0
 
 
@@ -54,6 +55,7 @@ func reset() -> void:
 
 	if _bar_tween:
 		_bar_tween.kill()
+	stop_stun_audio(0.0)
 	charm_bar.value = charm
 
 	for heart in heart_nodes:
@@ -103,7 +105,10 @@ func add_red_flag(amount: int = 1) -> void:
 	red_flags_changed.emit(red_flags, max_red_flags)
 
 	if heart_break_audio != null:
+		if _stun_fade_tween != null and _stun_fade_tween.is_valid():
+			_stun_fade_tween.kill()
 		heart_break_audio.stop()
+		heart_break_audio.volume_db = stun_sfx_volume_db
 		heart_break_audio.play(0.0)
 
 	# Casse les cœurs de droite à gauche (Heart4 -> Heart3 -> Heart2 -> Heart1)
@@ -148,6 +153,26 @@ func _setup_muffled_audio_bus() -> void:
 		AudioServer.add_bus_effect(bus_idx, lowpass)
 	heart_break_audio.bus = "MuffledSFX"
 	heart_break_audio.volume_db = stun_sfx_volume_db
+
+
+## Baisse progressivement puis coupe le son de flashbang (ex: écran de fin / défaite).
+func stop_stun_audio(fade_duration: float = 0.25) -> void:
+	if _stun_fade_tween != null and _stun_fade_tween.is_valid():
+		_stun_fade_tween.kill()
+	if heart_break_audio == null:
+		return
+	if fade_duration <= 0.0 or not heart_break_audio.playing:
+		heart_break_audio.stop()
+		heart_break_audio.volume_db = stun_sfx_volume_db
+		return
+	_stun_fade_tween = create_tween()
+	_stun_fade_tween.tween_property(heart_break_audio, "volume_db", -55.0, fade_duration) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_stun_fade_tween.tween_callback(func() -> void:
+		if heart_break_audio != null:
+			heart_break_audio.stop()
+			heart_break_audio.volume_db = stun_sfx_volume_db
+	)
 
 
 func _build_heart_frames() -> void:
