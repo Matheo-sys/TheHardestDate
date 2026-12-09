@@ -55,7 +55,7 @@ const DETUNE_SPEED_BY_RF: Array[float] = [0.0, 1.4, 2.3, 3.6]
 @onready var stress_overlay: StressOverlay = get_node_or_null("%StressOverlay") as StressOverlay
 @onready var pause_menu: PauseMenu = get_node_or_null("%PauseMenu") as PauseMenu
 @onready var end_screen: EndScreen = get_node_or_null("%EndScreen") as EndScreen
-@onready var p1_sprite: Sprite3D = get_node_or_null("Sprite3D") as Sprite3D
+@onready var p1_sprite: Sprite3D = get_node_or_null("Sprite_P1") as Sprite3D
 @onready var phone_event_source: Node = _find_phone_event_source()
 @onready var background_music: AudioStreamPlayer = get_node_or_null("BackgroundMusic") as AudioStreamPlayer
 
