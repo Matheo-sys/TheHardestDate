@@ -1,0 +1,241 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/ui/main_menu.gd" id="1_menu_script"]
+[ext_resource type="PackedScene" uid="uid://dcdb6tsyc6v83" path="res://restaurant_in_the_evening/Restaurant.gltf" id="2_resto"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/b_1.png" id="3_btn_big"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/b_2.png" id="4_btn_med"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/b_8.png" id="5_btn_sq"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/icon_sound_on.svg" id="6_snd_on"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/icon_sound_off.svg" id="7_snd_off"]
+[ext_resource type="AudioStream" uid="uid://ctd0eegjoint" path="res://assets/audio/aurec-restaurant-music-616478.mp3" id="8_menu_bgm"]
+
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 1
+background_color = Color(0.14, 0.12, 0.16, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.94, 0.86, 1)
+ambient_light_energy = 0.9
+tonemap_exposure = 1.15
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_play_normal"]
+texture = ExtResource("3_btn_big")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_play_hover"]
+texture = ExtResource("3_btn_big")
+modulate_color = Color(1.12, 1.08, 0.98, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_play_pressed"]
+texture = ExtResource("3_btn_big")
+modulate_color = Color(0.86, 0.78, 0.68, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_quit_normal"]
+texture = ExtResource("4_btn_med")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_quit_hover"]
+texture = ExtResource("4_btn_med")
+modulate_color = Color(1.12, 1.08, 0.98, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_quit_pressed"]
+texture = ExtResource("4_btn_med")
+modulate_color = Color(0.86, 0.78, 0.68, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sq_normal"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("5_btn_sq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sq_hover"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("5_btn_sq")
+modulate_color = Color(1.12, 1.08, 0.98, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sq_pressed"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("5_btn_sq")
+modulate_color = Color(0.86, 0.78, 0.68, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("1_menu_script")
+sound_on_icon = ExtResource("6_snd_on")
+sound_off_icon = ExtResource("7_snd_off")
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("2_resto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5349135, 1.4032776, 5.8180256)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_menu")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 6, 0)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="RestaurantFillLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 2.4, -0.5)
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 2.3
+omni_range = 14.0
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_menu_bgm")
+volume_db = -22.0
+autoplay = true
+
+[node name="MenuCamera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.35, 1.8)
+current = true
+fov = 68.0
+
+[node name="CameraWaypoints" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Waypoint1" type="Marker3D" parent="CameraWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.35, 1.85)
+
+[node name="Waypoint2" type="Marker3D" parent="CameraWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 1.5, 0.55)
+
+[node name="Waypoint3" type="Marker3D" parent="CameraWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 1.7, -1.85)
+
+[node name="Waypoint4" type="Marker3D" parent="CameraWaypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 1.45, -0.35)
+
+[node name="LookTarget" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.85, -0.35)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="DimBackdrop" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07, 0.04, 0.05, 0.28)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuVBox" type="VBoxContainer" parent="UI/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="TitleBlock" type="VBoxContainer" parent="UI/CenterContainer/MenuVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="UI/CenterContainer/MenuVBox/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_shadow_color = Color(0.22, 0.08, 0.02, 0.85)
+theme_override_colors/font_outline_color = Color(0.42, 0.17, 0.03, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "THE HARDEST DATE"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="UI/CenterContainer/MenuVBox/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 0.95)
+theme_override_colors/font_shadow_color = Color(0.15, 0.06, 0.02, 0.75)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="UI/CenterContainer/MenuVBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="UI/CenterContainer/MenuVBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="UI/CenterContainer/MenuVBox/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 112)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.62, 0.24, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.62, 0.24, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.45, 0.16, 0.01, 1)
+theme_override_colors/font_hover_color = Color(0.48, 0.17, 0.01, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxTexture_play_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_play_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_play_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "PLAY"
+
+[node name="QuitButton" type="Button" parent="UI/CenterContainer/MenuVBox/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(215, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.62, 0.24, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.62, 0.24, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.45, 0.16, 0.01, 1)
+theme_override_colors/font_hover_color = Color(0.48, 0.17, 0.01, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_quit_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_quit_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_quit_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "QUIT"
+
+[node name="TopRightMargin" type="MarginContainer" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -96.0
+offset_bottom = 96.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="SoundButton" type="Button" parent="UI/TopRightMargin"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 68)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_sq_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sq_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_sq_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+icon = ExtResource("6_snd_on")
+icon_alignment = 1
+expand_icon = true
+
+[node name="FadeOverlay" type="ColorRect" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

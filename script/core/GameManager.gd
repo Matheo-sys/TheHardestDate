@@ -38,6 +38,8 @@ signal game_ended(won: bool)
 @onready var charm_hud: CharmHUD = %CharmUHD
 @onready var dialog_box: DialogueBox = %DialogBox
 @onready var stress_overlay: StressOverlay = get_node_or_null("%StressOverlay") as StressOverlay
+@onready var pause_menu: PauseMenu = get_node_or_null("%PauseMenu") as PauseMenu
+@onready var end_screen: EndScreen = get_node_or_null("%EndScreen") as EndScreen
 @onready var p1_sprite: Sprite3D = get_node_or_null("Sprite3D") as Sprite3D
 @onready var phone_event_source: Node = _find_phone_event_source()
 @onready var background_music: AudioStreamPlayer = get_node_or_null("BackgroundMusic") as AudioStreamPlayer
@@ -66,6 +68,8 @@ func _ready() -> void:
 		stress_overlay.tier0_timed_out.connect(_on_tier0_timed_out)
 		stress_overlay.sweat_failed.connect(_on_sweat_failed)
 		stress_overlay.all_thoughts_cleared.connect(_on_all_thoughts_cleared)
+	if end_screen != null:
+		end_screen.replay_requested.connect(start_game)
 	if background_music != null:
 		background_music.finished.connect(background_music.play)
 	if phone_event_source != null:
@@ -94,8 +98,13 @@ func start_game() -> void:
 	_questions_answered = 0
 	_current_question = {}
 
+	dialog_box.visible = true
 	dialog_box.set_mouse_click_enabled(true)
 	dialog_box.set_random_keys_enabled(false)
+	if end_screen != null:
+		end_screen.hide_screen()
+	if pause_menu != null:
+		pause_menu.set_pause_enabled(true)
 	if stress_overlay != null:
 		stress_overlay.reset()
 	charm_hud.reset()
@@ -377,31 +386,30 @@ func _get_victory_message() -> String:
 	var hearts_left: int = clampi(charm_hud.max_red_flags - charm_hud.red_flags, 1, charm_hud.max_red_flags)
 	var by_hearts: Variant = _endings_data.get("victories_by_hearts_left", {})
 	if by_hearts is Dictionary and by_hearts.has(str(hearts_left)):
-		return "%s (Appuie sur R pour rejouer)" % str(by_hearts[str(hearts_left)])
-	return "GREEN FLAG ULTIME (%d/%d cœurs) ! Tu as son numéro ! (Appuie sur R pour rejouer)" % [hearts_left, charm_hud.max_red_flags]
+		return str(by_hearts[str(hearts_left)])
+	return "GREEN FLAG ULTIME (%d/%d cœurs) ! Tu as son numéro !" % [hearts_left, charm_hud.max_red_flags]
 
 
 func _get_gameover_message(key: String, fallback: String) -> String:
-	var msg: String = str(_endings_data.get(key, fallback))
-	return "%s (R pour rejouer)" % msg
+	return str(_endings_data.get(key, fallback))
 
 
 func _check_end_conditions() -> bool:
 	if charm_hud.charm >= charm_hud.max_charm:
 		date_mood_changed.emit("Doki")
-		_end_game(true, _get_victory_message())
+		_end_game(true, _get_victory_message(), "victory")
 		return true
 	if charm_hud.red_flags >= charm_hud.max_red_flags:
 		date_mood_changed.emit("disgusted")
-		_end_game(false, _get_gameover_message("gameover_red_flags", "GAME OVER — 4 Red Flags ! Elle a fui par les toilettes..."))
+		_end_game(false, _get_gameover_message("gameover_red_flags", "GAME OVER — 4 Red Flags ! Elle a fui par les toilettes..."), "gameover_red_flags")
 		return true
 	if charm_hud.charm <= 0.0:
 		date_mood_changed.emit("Sad")
-		_end_game(false, _get_gameover_message("gameover_charm_zero", "GAME OVER — 0% de Charme ! Date catastrophique..."))
+		_end_game(false, _get_gameover_message("gameover_charm_zero", "GAME OVER — 0% de Charme ! Date catastrophique..."), "gameover_charm_zero")
 		return true
 	if max_questions > 0 and _questions_answered >= max_questions:
 		date_mood_changed.emit("Sheepish")
-		_end_game(false, _get_gameover_message("gameover_friendzone", "FIN DE LA SOIRÉE — Le serveur apporte l'addition... « C'était sympa ! On reste amis, hein ? »"))
+		_end_game(false, _get_gameover_message("gameover_friendzone", "FIN DE LA SOIRÉE — Le serveur apporte l'addition... « C'était sympa ! On reste amis, hein ? »"), "gameover_friendzone")
 		return true
 	return false
 
@@ -428,13 +436,29 @@ func _on_red_flags_changed(current_red_flags: int, _max_red_flags: int) -> void:
 	_sync_dialog_panic_mode()
 
 
-func _end_game(won: bool, message: String) -> void:
+func _end_game(won: bool, message: String, end_type: String = "") -> void:
 	is_game_active = false
 	_is_in_dialogue_sequence = false
 	if stress_overlay != null:
 		stress_overlay.stop_question_timer()
 		stress_overlay.set_paused(true)
-	dialog_box.display_dialogue_line(message, false)
+	if pause_menu != null:
+		pause_menu.set_pause_enabled(false)
+	if end_screen != null:
+		dialog_box.visible = false
+		var hearts_left: int = clampi(charm_hud.max_red_flags - charm_hud.red_flags, 0, charm_hud.max_red_flags)
+		end_screen.show_result(
+			won,
+			message,
+			hearts_left,
+			charm_hud.max_red_flags,
+			int(round(charm_hud.charm)),
+			_questions_answered,
+			max_questions,
+			end_type
+		)
+	else:
+		dialog_box.display_dialogue_line(message, false)
 	game_ended.emit(won)
 
 

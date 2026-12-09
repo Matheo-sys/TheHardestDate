@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://b3vrdm6omix8c" path="res://script/P1/p1.gd" id="11_p1_script"]
 [ext_resource type="AudioStream" uid="uid://164e41m53hpr" path="res://assets/audio/phone_ring.wav" id="12_phone_ring"]
 [ext_resource type="AudioStream" uid="uid://ctd0eegjoint" path="res://assets/audio/aurec-restaurant-music-616478.mp3" id="13_chill_bgm"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="14_pause_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="15_end_screen"]
 
 [sub_resource type="Environment" id="Environment_restaurant"]
 background_mode = 1
@@ -180,9 +182,9 @@ texture_filter = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -240.0
+offset_left = -324.0
 offset_top = 24.0
-offset_right = -24.0
+offset_right = -104.0
 offset_bottom = 68.0
 grow_horizontal = 0
 theme_override_colors/font_color = Color(0.24, 0.15, 0.09, 1)
@@ -262,3 +264,9 @@ texture = ExtResource("10_p1_shock")
 script = ExtResource("11_p1_script")
 
 [node name="BoucheSprite" type="Sprite3D" parent="Sprite3D" unique_id=1732788116]
+
+[node name="PauseMenu" parent="." instance=ExtResource("14_pause_menu")]
+unique_name_in_owner = true
+
+[node name="EndScreen" parent="." instance=ExtResource("15_end_screen")]
+unique_name_in_owner = true

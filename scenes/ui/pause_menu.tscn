@@ -1,0 +1,216 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/ui/pause_menu.gd" id="1_pause_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/f.png" id="2_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/b_1.png" id="3_btn_big"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/b_2.png" id="4_btn_med"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/b_8.png" id="5_btn_sq"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/icon_pause.svg" id="6_pause_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/icon_sound_on.svg" id="7_snd_on"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/icon_sound_off.svg" id="8_snd_off"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_frame"]
+content_margin_left = 62.0
+content_margin_top = 48.0
+content_margin_right = 62.0
+content_margin_bottom = 52.0
+texture = ExtResource("2_frame")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_big_normal"]
+texture = ExtResource("3_btn_big")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_big_hover"]
+texture = ExtResource("3_btn_big")
+modulate_color = Color(1.12, 1.08, 0.98, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_big_pressed"]
+texture = ExtResource("3_btn_big")
+modulate_color = Color(0.86, 0.78, 0.68, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_med_normal"]
+texture = ExtResource("4_btn_med")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_med_hover"]
+texture = ExtResource("4_btn_med")
+modulate_color = Color(1.12, 1.08, 0.98, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_med_pressed"]
+texture = ExtResource("4_btn_med")
+modulate_color = Color(0.86, 0.78, 0.68, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sq_normal"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("5_btn_sq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sq_hover"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("5_btn_sq")
+modulate_color = Color(1.12, 1.08, 0.98, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sq_pressed"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("5_btn_sq")
+modulate_color = Color(0.86, 0.78, 0.68, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_pause_script")
+sound_on_icon = ExtResource("7_snd_on")
+sound_off_icon = ExtResource("8_snd_off")
+
+[node name="HudTopRight" type="MarginContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -92.0
+offset_bottom = 88.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+
+[node name="PauseHudButton" type="Button" parent="HudTopRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(68, 64)
+layout_mode = 2
+tooltip_text = "Pause (Échap)"
+theme_override_styles/normal = SubResource("StyleBoxTexture_sq_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sq_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_sq_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+icon = ExtResource("6_pause_icon")
+icon_alignment = 1
+expand_icon = true
+
+[node name="PauseOverlayRoot" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DarkBackdrop" type="ColorRect" parent="PauseOverlayRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.04, 0.58)
+
+[node name="CenterContainer" type="CenterContainer" parent="PauseOverlayRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PausePanel" type="PanelContainer" parent="PauseOverlayRoot/CenterContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(490, 480)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_frame")
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlayRoot/CenterContainer/PausePanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="HeaderRow" type="HBoxContainer" parent="PauseOverlayRoot/CenterContainer/PausePanel/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="PauseOverlayRoot/CenterContainer/PausePanel/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.76, 0.31, 0.02, 1)
+theme_override_font_sizes/font_size = 42
+text = "PAUSE"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseOverlayRoot/CenterContainer/PausePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 86)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.62, 0.24, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.62, 0.24, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.45, 0.16, 0.01, 1)
+theme_override_colors/font_hover_color = Color(0.48, 0.17, 0.01, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_big_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_big_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_big_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "REPRENDRE"
+
+[node name="MainMenuButton" type="Button" parent="PauseOverlayRoot/CenterContainer/PausePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 82)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.62, 0.24, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.62, 0.24, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.45, 0.16, 0.01, 1)
+theme_override_colors/font_hover_color = Color(0.48, 0.17, 0.01, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxTexture_med_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_med_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_med_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "MENU PRINCIPAL"
+
+[node name="QuitButton" type="Button" parent="PauseOverlayRoot/CenterContainer/PausePanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.62, 0.24, 0.02, 1)
+theme_override_colors/font_focus_color = Color(0.62, 0.24, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.45, 0.16, 0.01, 1)
+theme_override_colors/font_hover_color = Color(0.48, 0.17, 0.01, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_med_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_med_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_med_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "QUITTER"
+
+[node name="PauseTopRight" type="MarginContainer" parent="PauseOverlayRoot"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -96.0
+offset_bottom = 96.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="PauseSoundButton" type="Button" parent="PauseOverlayRoot/PauseTopRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 68)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_sq_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sq_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_sq_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+icon = ExtResource("7_snd_on")
+icon_alignment = 1
+expand_icon = true
