@@ -64,11 +64,18 @@ const TABLE_ITEM_SPECS: Dictionary = {
 
 @export_group("Apparition serveur")
 @export var slide_offset: Vector3 = Vector3(-0.75, 0.0, 0.25)
+@export var focus_offset: Vector3 = Vector3(0.0, 0.15, 0.0)
 @export var slide_in_duration: float = 0.45
 @export var slide_out_duration: float = 0.35
 
+@export_group("Bouche serveur")
+@export var mouth_closed_texture: Texture2D = preload("res://assets/P3/D_Mouth_J1.png")
+@export var mouth_open_texture: Texture2D = preload("res://assets/P3/D_Mouth_J2.png")
+@export var mouth_flap_interval: float = 0.13
+
 var head: HeadScript = null
 var waiter_sprite: Sprite3D = null
+var mouth_sprite: Sprite3D = null
 var test_button: Button = null
 var player_drink_spot: Node3D = null
 var date_drink_spot: Node3D = null
@@ -82,11 +89,19 @@ var _rest_pos: Vector3 = Vector3.ZERO
 var _waiter_layers: Array[Sprite3D] = []
 var _move_tween: Tween = null
 var _spawned_by_slot: Dictionary = {}
+var _is_talking: bool = false
+var _talk_time_left: float = 0.0
+var _mouth_flap_timer: float = 0.0
+var _mouth_is_open: bool = false
 
 ## Initialise les références, cache le serveur hors-champ à gauche et connecte le bouton de test.
 func _ready() -> void:
 	head = get_node_or_null(head_path) as HeadScript
 	waiter_sprite = get_node_or_null(waiter_sprite_path) as Sprite3D
+	if waiter_sprite != null:
+		mouth_sprite = waiter_sprite.get_node_or_null("Mouth") as Sprite3D
+		if mouth_sprite != null and mouth_closed_texture != null:
+			mouth_sprite.texture = mouth_closed_texture
 	test_button = get_node_or_null(test_button_path) as Button
 	player_drink_spot = get_node_or_null(player_drink_spot_path) as Node3D
 	date_drink_spot = get_node_or_null(date_drink_spot_path) as Node3D
@@ -109,17 +124,52 @@ func _ready() -> void:
 func _on_test_button_pressed() -> void:
 	test_waiter_requested.emit()
 
+func _process(delta: float) -> void:
+	if not _is_talking or mouth_sprite == null:
+		return
+	_talk_time_left -= delta
+	if _talk_time_left <= 0.0:
+		stop_talking()
+		return
+	_mouth_flap_timer += delta
+	if _mouth_flap_timer >= mouth_flap_interval:
+		_mouth_flap_timer = 0.0
+		_mouth_is_open = not _mouth_is_open
+		mouth_sprite.texture = mouth_open_texture if _mouth_is_open else mouth_closed_texture
+
+## Anime la bouche du serveur (alternance D_Mouth_J2 / D_Mouth_J1) pendant qu'il parle.
+func start_talking(duration: float = 1.2) -> void:
+	if mouth_sprite == null:
+		return
+	_is_talking = true
+	_talk_time_left = maxf(duration, 0.2)
+	_mouth_flap_timer = 0.0
+	_mouth_is_open = true
+	if mouth_open_texture != null:
+		mouth_sprite.texture = mouth_open_texture
+
+## Ferme la bouche du serveur.
+func stop_talking() -> void:
+	_is_talking = false
+	_talk_time_left = 0.0
+	_mouth_is_open = false
+	if mouth_sprite != null and mouth_closed_texture != null:
+		mouth_sprite.texture = mouth_closed_texture
+
 ## Décale la caméra vers la gauche et fait glisser subtilement le serveur en place.
 func enter_waiter() -> void:
 	if waiter_sprite == null:
 		return
 	is_waiter_visible = true
 	if head != null:
-		head.set_qte_center(waiter_sprite, false, true)
+		var waiter_parent: Node3D = waiter_sprite.get_parent() as Node3D
+		var target_world_pos: Vector3 = waiter_parent.to_global(_rest_pos) if waiter_parent != null else _rest_pos
+		head.set_qte_center_pos(target_world_pos + focus_offset, false, true)
 	_animate_waiter_in()
 
 ## Fait repartir le serveur sur la gauche et ramène la caméra vers P1.
 func exit_waiter(instant: bool = false) -> void:
+	stop_talking()
 	var was_visible: bool = is_waiter_visible
 	is_waiter_visible = false
 	if head != null and (was_visible or not instant):

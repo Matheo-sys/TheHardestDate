@@ -307,7 +307,10 @@ func _display_question_cards(question: Dictionary, is_waiter: bool) -> void:
 	choices.shuffle()
 	var question_text: String = str(question.get("text", ""))
 	dialog_box.display_question(question_text, choices)
-	_play_p1_voice(question_text)
+	_play_p1_voice(question_text, is_waiter)
+	if is_waiter and waiter_event_source != null and waiter_event_source.has_method("start_talking"):
+		var talk_dur: float = clampf(0.45 + float(question_text.length()) * 0.024, voice_min_duration, voice_max_duration)
+		waiter_event_source.call("start_talking", talk_dur)
 
 	if stress_overlay != null:
 		stress_overlay.set_paused(false)
@@ -754,7 +757,7 @@ func _is_narrator_line(text: String) -> bool:
 	return false
 
 
-func _play_p1_voice(text: String) -> void:
+func _play_p1_voice(text: String, is_waiter: bool = false) -> void:
 	if _voice_player == null or not is_game_active or _is_phone_ringing:
 		return
 	if voice_streams.is_empty() or _is_narrator_line(text):
@@ -782,15 +785,20 @@ func _play_p1_voice(text: String) -> void:
 	_voice_player.stop()
 	_voice_player.stream = stream
 	_voice_player.volume_db = voice_volume_db
-	_voice_player.pitch_scale = randf_range(0.96, 1.05)
+	_voice_player.pitch_scale = randf_range(0.80, 0.88) if is_waiter else randf_range(0.96, 1.05)
 	_voice_player.play(start_pos)
 
 	_schedule_voice_stop(my_id, speak_duration)
 
 
 func _schedule_voice_stop(expected_id: int, duration: float) -> void:
-	await get_tree().create_timer(duration, false).timeout
-	if expected_id != _voice_play_id or _voice_player == null or not _voice_player.playing:
+	if not is_inside_tree():
+		return
+	var tree: SceneTree = get_tree()
+	if tree == null:
+		return
+	await tree.create_timer(duration, false).timeout
+	if not is_inside_tree() or expected_id != _voice_play_id or _voice_player == null or not _voice_player.playing:
 		return
 	_voice_fade_tween = create_tween()
 	_voice_fade_tween.tween_property(_voice_player, "volume_db", -45.0, 0.14) \
@@ -987,9 +995,3 @@ func _on_phone_qte_completed(success: bool) -> void:
 	if prev_rf < 3 and charm_hud.red_flags >= 3 and not _is_in_dialogue_sequence:
 		dialog_box.set_locked(true)
 		call_deferred("_spawn_thoughts_for_current_question", _session_id)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	# Touche R pour relancer rapidement une partie pendant les tests
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
-		start_game()
