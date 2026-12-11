@@ -121,9 +121,11 @@ func _ready() -> void:
 		test_button.focus_mode = Control.FOCUS_NONE
 		test_button.pressed.connect(_on_test_button_pressed)
 
+## Relais du clic sur le bouton de test serveur.
 func _on_test_button_pressed() -> void:
 	test_waiter_requested.emit()
 
+## Met à jour l'animation de la bouche du serveur (alternance J1/J2) pendant qu'il parle.
 func _process(delta: float) -> void:
 	if not _is_talking or mouth_sprite == null:
 		return
@@ -232,6 +234,7 @@ func spawn_table_item(item_id: String, stage: String = "") -> void:
 
 	_spawned_by_slot[slot] = spawned_nodes
 
+## Instancie un modèle 3D, normalise sa taille via son AABB et ajoute son éventuel objet compagnon.
 func _instantiate_normalized_item(packed: PackedScene, item_id: String, spec: Dictionary, index: int) -> Node3D:
 	var holder := Node3D.new()
 	holder.name = "Item_%s_%d" % [item_id, index]
@@ -295,6 +298,7 @@ func clear_table_items() -> void:
 	for slot in ["drink", "dish", "dessert"]:
 		_clear_slot(slot)
 
+## Supprime les objets 3D actuellement posés dans un emplacement donné (drink, dish ou dessert).
 func _clear_slot(slot: String) -> void:
 	if _spawned_by_slot.has(slot):
 		var existing: Variant = _spawned_by_slot[slot]
@@ -306,6 +310,7 @@ func _clear_slot(slot: String) -> void:
 			(existing as Node).queue_free()
 		_spawned_by_slot.erase(slot)
 
+## Retourne les repères 3D (côté fille et côté joueur) correspondant à un emplacement de table.
 func _get_spots_for_slot(slot: String) -> Array[Node3D]:
 	var spots: Array[Node3D] = []
 	match slot:
@@ -328,6 +333,7 @@ func _get_spots_for_slot(slot: String) -> Array[Node3D]:
 				spots.append(player_dish_spot)
 	return spots
 
+## Calcule récursivement la boîte englobante (AABB) d'un modèle 3D pour le mettre à la bonne échelle.
 func _compute_aabb(node: Node, parent_xform: Transform3D) -> AABB:
 	var xform: Transform3D = parent_xform
 	if node is Node3D:
@@ -347,6 +353,7 @@ func _compute_aabb(node: Node, parent_xform: Transform3D) -> AABB:
 				result = result.merge(child_aabb)
 	return result
 
+## Récupère Sprite_P3 et tous ses calques enfants (Cloth, Eyes, Mouth) pour animer leur transparence.
 func _collect_waiter_layers() -> void:
 	_waiter_layers.clear()
 	if waiter_sprite == null:
@@ -356,6 +363,7 @@ func _collect_waiter_layers() -> void:
 		if child is Sprite3D:
 			_waiter_layers.append(child as Sprite3D)
 
+## Applique une opacité (alpha) uniforme à tous les calques du serveur.
 func _set_waiter_alpha(alpha: float) -> void:
 	for layer in _waiter_layers:
 		if is_instance_valid(layer):
@@ -363,6 +371,7 @@ func _set_waiter_alpha(alpha: float) -> void:
 			col.a = alpha
 			layer.modulate = col
 
+## Fait glisser le serveur depuis la gauche jusqu'à sa position finale avec un fondu d'apparition.
 func _animate_waiter_in() -> void:
 	if waiter_sprite == null:
 		return
@@ -377,6 +386,7 @@ func _animate_waiter_in() -> void:
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_move_tween.tween_method(_set_waiter_alpha, 0.0, 1.0, slide_in_duration * 0.85)
 
+## Fait repartir le serveur vers la gauche en fondu puis le masque à la fin de l'animation.
 func _animate_waiter_out() -> void:
 	if waiter_sprite == null:
 		return
