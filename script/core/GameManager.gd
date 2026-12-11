@@ -34,7 +34,7 @@ signal game_ended(won: bool)
 @export var phone_fail_charm_penalty: float = -8.0
 @export var phone_ring_drain_per_sec: float = 0.0
 @export var phone_qte_chance: float = 0.35
-@export var phone_qte_min_questions_between: int = 1
+@export var phone_qte_min_questions_between: int = 2
 @export var phone_qte_min_delay: float = 0.8
 @export var phone_qte_max_delay: float = 2.0
 
@@ -140,6 +140,8 @@ func _ready() -> void:
 		stress_overlay.all_thoughts_cleared.connect(_on_all_thoughts_cleared)
 	if end_screen != null:
 		end_screen.replay_requested.connect(start_game)
+	if pause_menu != null:
+		pause_menu.pause_toggled.connect(_on_pause_toggled)
 	if background_music != null:
 		background_music.finished.connect(background_music.play)
 	if phone_event_source != null:
@@ -721,11 +723,13 @@ func _setup_audio_players() -> void:
 	_sfx_player = AudioStreamPlayer.new()
 	_sfx_player.name = "AnswerSFXPlayer"
 	_sfx_player.bus = &"Master"
+	_sfx_player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_sfx_player)
 
 	_voice_player = AudioStreamPlayer.new()
 	_voice_player.name = "P1VoicePlayer"
 	_voice_player.bus = &"Master"
+	_voice_player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_voice_player)
 
 	_end_audio_player = AudioStreamPlayer.new()
@@ -758,7 +762,7 @@ func _is_narrator_line(text: String) -> bool:
 
 
 func _play_p1_voice(text: String, is_waiter: bool = false) -> void:
-	if _voice_player == null or not is_game_active or _is_phone_ringing:
+	if _voice_player == null or not is_game_active or _is_phone_ringing or get_tree().paused:
 		return
 	if voice_streams.is_empty() or _is_narrator_line(text):
 		_stop_p1_voice()
@@ -813,8 +817,17 @@ func _stop_p1_voice() -> void:
 	_voice_play_id += 1
 	if _voice_fade_tween != null and _voice_fade_tween.is_valid():
 		_voice_fade_tween.kill()
-	if _voice_player != null and _voice_player.playing:
-		_voice_player.stop()
+	if _voice_player != null:
+		_voice_player.stream_paused = false
+		if _voice_player.playing:
+			_voice_player.stop()
+
+
+func _on_pause_toggled(is_paused: bool) -> void:
+	if is_paused:
+		_stop_p1_voice()
+	if _sfx_player != null:
+		_sfx_player.stream_paused = is_paused
 
 
 func _stop_all_sfx_and_voice() -> void:

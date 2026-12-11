@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwfkkplsitwd6"
 path.s3tc="res://.godot/imported/simple_cola_can_0.png-922c5858b471d093e567ffb908c031c8.s3tc.ctex"
+path.etc2="res://.godot/imported/simple_cola_can_0.png-922c5858b471d093e567ffb908c031c8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/food_drinks/simple_cola_can_0.png"
-dest_files=["res://.godot/imported/simple_cola_can_0.png-922c5858b471d093e567ffb908c031c8.s3tc.ctex"]
+dest_files=["res://.godot/imported/simple_cola_can_0.png-922c5858b471d093e567ffb908c031c8.s3tc.ctex", "res://.godot/imported/simple_cola_can_0.png-922c5858b471d093e567ffb908c031c8.etc2.ctex"]
 
 [params]
 

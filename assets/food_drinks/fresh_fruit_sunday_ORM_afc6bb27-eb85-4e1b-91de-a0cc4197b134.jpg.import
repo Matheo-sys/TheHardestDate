@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgqavfa6b4to5"
 path.s3tc="res://.godot/imported/fresh_fruit_sunday_ORM_afc6bb27-eb85-4e1b-91de-a0cc4197b134.jpg-8687c4afbd2134438340b4b39edc4d79.s3tc.ctex"
+path.etc2="res://.godot/imported/fresh_fruit_sunday_ORM_afc6bb27-eb85-4e1b-91de-a0cc4197b134.jpg-8687c4afbd2134438340b4b39edc4d79.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/food_drinks/fresh_fruit_sunday_ORM_afc6bb27-eb85-4e1b-91de-a0cc4197b134.jpg"
-dest_files=["res://.godot/imported/fresh_fruit_sunday_ORM_afc6bb27-eb85-4e1b-91de-a0cc4197b134.jpg-8687c4afbd2134438340b4b39edc4d79.s3tc.ctex"]
+dest_files=["res://.godot/imported/fresh_fruit_sunday_ORM_afc6bb27-eb85-4e1b-91de-a0cc4197b134.jpg-8687c4afbd2134438340b4b39edc4d79.s3tc.ctex", "res://.godot/imported/fresh_fruit_sunday_ORM_afc6bb27-eb85-4e1b-91de-a0cc4197b134.jpg-8687c4afbd2134438340b4b39edc4d79.etc2.ctex"]
 
 [params]
 

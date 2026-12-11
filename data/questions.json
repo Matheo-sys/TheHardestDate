@@ -238,7 +238,7 @@
 					"reaction": "Ça passe toujours bien en voiture."
 				},
 				{
-					"text": "Uniquement les musiques Tiktok du moment",
+					"text": "Les musiques Tiktok du moment",
 					"charm_delta": -12,
 					"red_flag_delta": 1,
 					"mood": "annoyed",
@@ -732,7 +732,7 @@
 				"text": "[Serveur] Bonsoir ! Qu'est-ce que je peux vous servir à boire pour commencer ?",
 				"choices": [
 					{
-						"text": "Un verre d'eau bien fraîche pour moi, et sers d'abord madame s'il te plaît.",
+						"text": "Une bouteille d'eau fraîche pour moi, et vous pouvez servir madame d'abord s'il vous plaît.",
 						"table_item": "water",
 						"charm_delta": 8,
 						"red_flag_delta": 0,
@@ -740,7 +740,7 @@
 						"reaction": "Oh, super attentionné ! Rester sobre et classe dès le début, j'adore."
 					},
 					{
-						"text": "Une canette de coca toute simple, merci.",
+						"text": "2 canettes de coca toute simple, merci.",
 						"table_item": "cola",
 						"charm_delta": 0,
 						"red_flag_delta": 0,
@@ -748,7 +748,7 @@
 						"reaction": "Un coca classique, simple et efficace."
 					},
 					{
-						"text": "Ramène une bouteille et un verre de vin bien corsé, j'ai besoin d'alcool vite !",
+						"text": "Une bouteille de champagne, des bulles et de l'alcool !",
 						"table_item": "wine",
 						"charm_delta": -12,
 						"red_flag_delta": 1,
@@ -780,7 +780,7 @@
 						"reaction": "Ok, basique mais ça passe très bien."
 					},
 					{
-						"text": "Sers-moi le vin le plus fort de la carte, histoire de chauffer l'ambiance !",
+						"text": "Servez-moi le vin le plus fort de la carte, histoire de chauffer l'ambiance !",
 						"table_item": "wine",
 						"charm_delta": -12,
 						"red_flag_delta": 1,
@@ -796,7 +796,7 @@
 				"text": "[Serveur] Je vous apporte quoi à boire ce soir ?",
 				"choices": [
 					{
-						"text": "Un verre d'eau fraîche pour accompagner le repas, s'il vous plaît.",
+						"text": "Une bouteille d'eau fraîche pour accompagner le repas, s'il vous plaît.",
 						"table_item": "water",
 						"charm_delta": 8,
 						"red_flag_delta": 0,
@@ -804,7 +804,7 @@
 						"reaction": "Parfait, au moins on garde les idées claires pour discuter !"
 					},
 					{
-						"text": "Une canette de coca, tout simplement.",
+						"text": "2 canettes de coca, tout simplement.",
 						"table_item": "cola",
 						"charm_delta": 0,
 						"red_flag_delta": 0,
@@ -812,12 +812,12 @@
 						"reaction": "Un grand classique, rien à redire."
 					},
 					{
-						"text": "Une bouteille de vin direct sur la table, c'est plus drôle bourré !",
+						"text": "Des shots de vodk, c'est plus drôle avec de l'alcool !",
 						"table_item": "wine",
 						"charm_delta": -12,
 						"red_flag_delta": 1,
 						"mood": "annoyed",
-						"reaction": "Plus drôle bourré ?! Euh... c'est un énorme red flag ça."
+						"reaction": "Plus drôle ?! Euh... c'est un énorme red flag ça."
 					}
 				]
 			}
@@ -878,7 +878,7 @@
 						"reaction": "Classique et efficace, ça fait le taf."
 					},
 					{
-						"text": "La pizza la moins chère de la carte, et dépêche-toi chef j'ai la dalle !",
+						"text": "La pizza la moins chère de la carte, et vite j'ai faim!",
 						"table_item": "pizza",
 						"charm_delta": -12,
 						"red_flag_delta": 1,
@@ -1040,7 +1040,7 @@
 						"reaction": "Équitable et sans prise de tête, ça me va."
 					},
 					{
-						"text": "Oups j'ai oublié ma carte... tu peux tout avancer ? Je te rembourse un jour !",
+						"text": "Oups j'ai oublié ma carte... tu peux tout avancer ? Je te rembourserai !",
 						"charm_delta": -12,
 						"red_flag_delta": 1,
 						"mood": "disgusted",
@@ -1055,7 +1055,7 @@
 				"text": "[Serveur] Tout s'est bien passé ? Je vous laisse régler quand vous voulez.",
 				"choices": [
 					{
-						"text": "Tout était parfait ! Je m'occupe de la note, tu paieras un café une prochaine fois.",
+						"text": "Tout était parfait ! Je m'occupe de la note de madame, tu paieras un café une prochaine fois.",
 						"charm_delta": 10,
 						"red_flag_delta": 0,
 						"mood": "blush",
@@ -1069,7 +1069,7 @@
 						"reaction": "Très bien, carré et honnête."
 					},
 					{
-						"text": "Attends, toi t'as pris une sauce à 1€50 en plus, tu me dois 1€50 pile !",
+						"text": "Attends, toi t'as pris une sauce à 1€50 en plus, chacun paye sa part !",
 						"charm_delta": -12,
 						"red_flag_delta": 1,
 						"mood": "annoyed",

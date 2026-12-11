@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://daqix7jb2gqju"
 path.s3tc="res://.godot/imported/pizza_2.png-a21001a67a3794ada400a51a9ad7699d.s3tc.ctex"
+path.etc2="res://.godot/imported/pizza_2.png-a21001a67a3794ada400a51a9ad7699d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/food_drinks/pizza_2.png"
-dest_files=["res://.godot/imported/pizza_2.png-a21001a67a3794ada400a51a9ad7699d.s3tc.ctex"]
+dest_files=["res://.godot/imported/pizza_2.png-a21001a67a3794ada400a51a9ad7699d.s3tc.ctex", "res://.godot/imported/pizza_2.png-a21001a67a3794ada400a51a9ad7699d.etc2.ctex"]
 
 [params]
 

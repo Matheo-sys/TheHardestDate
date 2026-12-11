@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://1mxktp2mc16a"
 path.s3tc="res://.godot/imported/fresh_fruit_sunday_Color_afc6bb27-eb85-4e1b-91de-a0cc4197b134.jpg-26bc2e60a5bf5bc7c02dc275e891dd86.s3tc.ctex"
+path.etc2="res://.godot/imported/fresh_fruit_sunday_Color_afc6bb27-eb85-4e1b-91de-a0cc4197b134.jpg-26bc2e60a5bf5bc7c02dc275e891dd86.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/food_drinks/fresh_fruit_sunday_Color_afc6bb27-eb85-4e1b-91de-a0cc4197b134.jpg"
-dest_files=["res://.godot/imported/fresh_fruit_sunday_Color_afc6bb27-eb85-4e1b-91de-a0cc4197b134.jpg-26bc2e60a5bf5bc7c02dc275e891dd86.s3tc.ctex"]
+dest_files=["res://.godot/imported/fresh_fruit_sunday_Color_afc6bb27-eb85-4e1b-91de-a0cc4197b134.jpg-26bc2e60a5bf5bc7c02dc275e891dd86.s3tc.ctex", "res://.godot/imported/fresh_fruit_sunday_Color_afc6bb27-eb85-4e1b-91de-a0cc4197b134.jpg-26bc2e60a5bf5bc7c02dc275e891dd86.etc2.ctex"]
 
 [params]
 
