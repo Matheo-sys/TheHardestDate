@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bwpdnhhn7ginm" path="res://assets/ui/gold/icon_sound_on.svg" id="6_snd_on"]
 [ext_resource type="Texture2D" uid="uid://bm8xhxc64egob" path="res://assets/ui/gold/icon_sound_off.svg" id="7_snd_off"]
 [ext_resource type="AudioStream" uid="uid://ctd0eegjoint" path="res://assets/audio/aurec-restaurant-music-616478.mp3" id="8_menu_bgm"]
+[ext_resource type="FontFile" path="res://assets/fonts/FeatureRegular.ttf" id="9_menu_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/gold/l1.png" id="10_heart_icon"]
 
 [sub_resource type="Environment" id="Environment_menu"]
 background_mode = 1
@@ -141,29 +143,70 @@ theme_override_constants/separation = 22
 alignment = 1
 
 [node name="TitleBlock" type="VBoxContainer" parent="UI/CenterContainer/MenuVBox" unique_id=1353941939]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = -14
 alignment = 1
+
+[node name="TopTitleRow" type="HBoxContainer" parent="UI/CenterContainer/MenuVBox/TitleBlock"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="HeartLeft" type="TextureRect" parent="UI/CenterContainer/MenuVBox/TitleBlock/TopTitleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("10_heart_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleTopLabel" type="Label" parent="UI/CenterContainer/MenuVBox/TitleBlock/TopTitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.62, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.06, 0.02, 0.9)
+theme_override_colors/font_outline_color = Color(0.42, 0.14, 0.02, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("9_menu_font")
+theme_override_font_sizes/font_size = 72
+text = "THE HARDEST"
+horizontal_alignment = 1
+
+[node name="HeartRight" type="TextureRect" parent="UI/CenterContainer/MenuVBox/TitleBlock/TopTitleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("10_heart_icon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TitleLabel" type="Label" parent="UI/CenterContainer/MenuVBox/TitleBlock" unique_id=1999065130]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
-theme_override_colors/font_shadow_color = Color(0.22, 0.08, 0.02, 0.85)
-theme_override_colors/font_outline_color = Color(0.42, 0.17, 0.03, 1)
+theme_override_colors/font_color = Color(1, 0.28, 0.36, 1)
+theme_override_colors/font_shadow_color = Color(0.14, 0.02, 0.05, 0.94)
+theme_override_colors/font_outline_color = Color(0.36, 0.05, 0.1, 1)
 theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 5
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 64
-text = "THE HARDEST DATE"
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/outline_size = 18
+theme_override_fonts/font = ExtResource("9_menu_font")
+theme_override_font_sizes/font_size = 132
+text = "DATE"
 horizontal_alignment = 1
 
 [node name="SubtitleLabel" type="Label" parent="UI/CenterContainer/MenuVBox/TitleBlock" unique_id=172314960]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.86, 0.95)
-theme_override_colors/font_shadow_color = Color(0.15, 0.06, 0.02, 0.75)
+theme_override_colors/font_color = Color(1, 0.95, 0.84, 0.96)
+theme_override_colors/font_shadow_color = Color(0.12, 0.04, 0.02, 0.88)
+theme_override_colors/font_outline_color = Color(0.24, 0.08, 0.03, 0.9)
 theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 20
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 17
+text = "Un seul faux pas... et tout part en vrille."
 horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="UI/CenterContainer/MenuVBox" unique_id=1204887739]
@@ -185,7 +228,8 @@ theme_override_colors/font_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_focus_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_pressed_color = Color(0.45, 0.16, 0.01, 1)
 theme_override_colors/font_hover_color = Color(0.48, 0.17, 0.01, 1)
-theme_override_font_sizes/font_size = 38
+theme_override_fonts/font = ExtResource("9_menu_font")
+theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxTexture_play_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_play_pressed")
 theme_override_styles/hover = SubResource("StyleBoxTexture_play_hover")
@@ -201,7 +245,8 @@ theme_override_colors/font_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_focus_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_pressed_color = Color(0.45, 0.16, 0.01, 1)
 theme_override_colors/font_hover_color = Color(0.48, 0.17, 0.01, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("9_menu_font")
+theme_override_font_sizes/font_size = 46
 theme_override_styles/normal = SubResource("StyleBoxTexture_quit_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_quit_pressed")
 theme_override_styles/hover = SubResource("StyleBoxTexture_quit_hover")

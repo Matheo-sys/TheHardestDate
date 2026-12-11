@@ -19,11 +19,15 @@ extends Node3D
 @onready var quit_button: Button = %QuitButton
 @onready var sound_button: Button = %SoundButton
 @onready var fade_overlay: ColorRect = %FadeOverlay
+@onready var title_block: Control = get_node_or_null("%TitleBlock") as Control
+@onready var heart_left: Control = get_node_or_null("%HeartLeft") as Control
+@onready var heart_right: Control = get_node_or_null("%HeartRight") as Control
 
 var _waypoints: Array[Vector3] = []
 var _progress: float = 0.0
 var _float_time: float = 0.0
 var _is_transitioning: bool = false
+var _title_intro_done: bool = false
 
 
 func _ready() -> void:
@@ -47,7 +51,33 @@ func _ready() -> void:
 		var fade_in: Tween = create_tween()
 		fade_in.tween_property(fade_overlay, "color:a", 0.0, 0.45).set_trans(Tween.TRANS_SINE)
 
+	_setup_title_animation()
 	_update_camera_pose(0.0)
+
+
+func _setup_title_animation() -> void:
+	if title_block == null:
+		return
+	call_deferred("_start_title_intro")
+
+
+func _start_title_intro() -> void:
+	if title_block == null:
+		return
+	title_block.pivot_offset = title_block.size * 0.5
+	if heart_left != null:
+		heart_left.pivot_offset = heart_left.size * 0.5
+	if heart_right != null:
+		heart_right.pivot_offset = heart_right.size * 0.5
+
+	title_block.scale = Vector2(0.84, 0.84)
+	title_block.modulate.a = 0.0
+	var tw: Tween = create_tween().set_parallel(true)
+	tw.tween_property(title_block, "scale", Vector2.ONE, 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(title_block, "modulate:a", 1.0, 0.35).set_trans(Tween.TRANS_SINE)
+	tw.chain().tween_callback(func() -> void:
+		_title_intro_done = true
+	)
 
 
 func _collect_waypoints() -> void:
@@ -86,6 +116,26 @@ func _setup_button_feedback(btn: Button) -> void:
 func _process(delta: float) -> void:
 	_float_time += delta
 	_update_camera_pose(delta)
+	_update_title_idle_animation()
+
+
+func _update_title_idle_animation() -> void:
+	if not _title_intro_done or title_block == null:
+		return
+	title_block.pivot_offset = title_block.size * 0.5
+	var pulse: float = 1.0 + sin(_float_time * 2.1) * 0.022
+	title_block.scale = Vector2(pulse, pulse)
+	title_block.rotation_degrees = sin(_float_time * 1.35) * 1.15
+
+	var heart_beat: float = 1.0 + pow(maxf(0.0, sin(_float_time * 3.4)), 4.0) * 0.18
+	if heart_left != null:
+		heart_left.pivot_offset = heart_left.size * 0.5
+		heart_left.scale = Vector2(heart_beat, heart_beat)
+		heart_left.rotation_degrees = -8.0 + sin(_float_time * 2.2) * 5.0
+	if heart_right != null:
+		heart_right.pivot_offset = heart_right.size * 0.5
+		heart_right.scale = Vector2(heart_beat, heart_beat)
+		heart_right.rotation_degrees = 8.0 - sin(_float_time * 2.2) * 5.0
 
 
 func _update_camera_pose(delta: float) -> void:

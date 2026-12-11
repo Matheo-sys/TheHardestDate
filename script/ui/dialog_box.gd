@@ -38,12 +38,21 @@ var _active_key_bindings: Array[Dictionary] = []
 var _is_locked: bool = false
 var _dialogue_only_mode: bool = false
 var _can_skip_dialogue: bool = false
+var _text_tween: Tween = null
+var _card_tweens: Array[Tween] = []
 
 
 func _ready() -> void:
+	_card_tweens.resize(cards.size())
 	for i in range(cards.size()):
-		cards[i].focus_mode = Control.FOCUS_NONE
-		cards[i].pressed.connect(_on_card_pressed.bind(i))
+		var card: Button = cards[i]
+		card.focus_mode = Control.FOCUS_NONE
+		card.pressed.connect(_on_card_pressed.bind(i))
+		card.resized.connect(func() -> void:
+			card.pivot_offset = card.size * 0.5
+		)
+		card.mouse_entered.connect(_on_card_hover.bind(i, true))
+		card.mouse_exited.connect(_on_card_hover.bind(i, false))
 
 	# Test rapide quand on lance la scène DialogueBox seule (F6 / Cmd+B)
 	if test_on_ready and get_tree().current_scene == self:
@@ -55,6 +64,7 @@ func display_question(question_text: String, choices: Array) -> void:
 	_dialogue_only_mode = false
 	_can_skip_dialogue = false
 	question_label.text = question_text
+	_animate_question_text(question_text)
 	_current_choices.clear()
 	_is_locked = false
 	cards_container.visible = true
@@ -74,6 +84,7 @@ func display_question(question_text: String, choices: Array) -> void:
 			cards[i].text = prefix + str(choice_data.get("text", "..."))
 			cards[i].visible = true
 			cards[i].disabled = false
+			_animate_card_enter(i)
 		else:
 			cards[i].visible = false
 
@@ -83,6 +94,7 @@ func display_dialogue_line(text: String, allow_skip: bool = true) -> void:
 	_dialogue_only_mode = true
 	_can_skip_dialogue = allow_skip
 	question_label.text = text
+	_animate_question_text(text)
 	cards_container.visible = false
 	set_locked(true)
 
@@ -145,6 +157,51 @@ func _on_card_pressed(index: int) -> void:
 	if _is_locked or _dialogue_only_mode or not _mouse_click_enabled:
 		return
 	_select_choice(index)
+
+
+func _animate_question_text(text: String) -> void:
+	if _text_tween != null and _text_tween.is_valid():
+		_text_tween.kill()
+	if text.is_empty():
+		question_label.visible_ratio = 1.0
+		return
+	question_label.visible_ratio = 0.0
+	var dur: float = clampf(float(text.length()) * 0.006, 0.14, 0.34)
+	_text_tween = create_tween()
+	_text_tween.tween_property(question_label, "visible_ratio", 1.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+func _animate_card_enter(index: int) -> void:
+	if index < 0 or index >= cards.size():
+		return
+	var card: Button = cards[index]
+	if _card_tweens[index] != null and _card_tweens[index].is_valid():
+		_card_tweens[index].kill()
+	card.pivot_offset = card.size * 0.5
+	card.modulate.a = 0.0
+	card.scale = Vector2(0.95, 0.95)
+	var tw: Tween = create_tween()
+	_card_tweens[index] = tw
+	if index > 0:
+		tw.tween_interval(float(index) * 0.04)
+	tw.tween_property(card, "modulate:a", 1.0, 0.15).set_trans(Tween.TRANS_SINE)
+	tw.parallel().tween_property(card, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _on_card_hover(index: int, hovered: bool) -> void:
+	if index < 0 or index >= cards.size():
+		return
+	var card: Button = cards[index]
+	if hovered and (_is_locked or not _mouse_click_enabled or _dialogue_only_mode):
+		return
+	if _card_tweens[index] != null and _card_tweens[index].is_valid():
+		_card_tweens[index].kill()
+	card.pivot_offset = card.size * 0.5
+	card.modulate.a = 1.0
+	var target_scale: Vector2 = Vector2(1.03, 1.03) if hovered else Vector2.ONE
+	var tw: Tween = create_tween()
+	_card_tweens[index] = tw
+	tw.tween_property(card, "scale", target_scale, 0.11).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 func _unhandled_input(event: InputEvent) -> void:

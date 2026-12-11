@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/gold/field.png" id="5_field"]
 [ext_resource type="Texture2D" path="res://assets/ui/gold/l1.png" id="6_heart_full"]
 [ext_resource type="Texture2D" path="res://assets/ui/gold/l2.png" id="7_heart_empty"]
+[ext_resource type="FontFile" path="res://assets/fonts/FeatureRegular.ttf" id="8_menu_font"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_frame"]
 content_margin_left = 74.0
@@ -118,7 +119,8 @@ alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.15, 0.56, 0.22, 1)
-theme_override_font_sizes/font_size = 36
+theme_override_fonts/font = ExtResource("8_menu_font")
+theme_override_font_sizes/font_size = 52
 text = "GREEN FLAG ULTIME !"
 horizontal_alignment = 1
 
@@ -168,7 +170,8 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_stats_field")
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.99, 0.94, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("8_menu_font")
+theme_override_font_sizes/font_size = 28
 text = "Charme : 100%   |   Questions : 9 / 20"
 horizontal_alignment = 1
 
@@ -196,7 +199,8 @@ theme_override_colors/font_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_focus_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_pressed_color = Color(0.45, 0.16, 0.01, 1)
 theme_override_colors/font_hover_color = Color(0.48, 0.17, 0.01, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("8_menu_font")
+theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxTexture_big_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_big_pressed")
 theme_override_styles/hover = SubResource("StyleBoxTexture_big_hover")
@@ -211,7 +215,8 @@ theme_override_colors/font_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_focus_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_pressed_color = Color(0.45, 0.16, 0.01, 1)
 theme_override_colors/font_hover_color = Color(0.48, 0.17, 0.01, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = ExtResource("8_menu_font")
+theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxTexture_med_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_med_pressed")
 theme_override_styles/hover = SubResource("StyleBoxTexture_med_hover")

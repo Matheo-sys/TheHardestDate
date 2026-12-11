@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/gold/icon_pause.svg" id="6_pause_icon"]
 [ext_resource type="Texture2D" path="res://assets/ui/gold/icon_sound_on.svg" id="7_snd_on"]
 [ext_resource type="Texture2D" path="res://assets/ui/gold/icon_sound_off.svg" id="8_snd_off"]
+[ext_resource type="FontFile" path="res://assets/fonts/FeatureRegular.ttf" id="9_menu_font"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_frame"]
 content_margin_left = 62.0
@@ -140,7 +141,8 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.76, 0.31, 0.02, 1)
-theme_override_font_sizes/font_size = 42
+theme_override_fonts/font = ExtResource("9_menu_font")
+theme_override_font_sizes/font_size = 60
 text = "PAUSE"
 horizontal_alignment = 1
 
@@ -153,7 +155,8 @@ theme_override_colors/font_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_focus_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_pressed_color = Color(0.45, 0.16, 0.01, 1)
 theme_override_colors/font_hover_color = Color(0.48, 0.17, 0.01, 1)
-theme_override_font_sizes/font_size = 28
+theme_override_fonts/font = ExtResource("9_menu_font")
+theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxTexture_big_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_big_pressed")
 theme_override_styles/hover = SubResource("StyleBoxTexture_big_hover")
@@ -169,7 +172,8 @@ theme_override_colors/font_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_focus_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_pressed_color = Color(0.45, 0.16, 0.01, 1)
 theme_override_colors/font_hover_color = Color(0.48, 0.17, 0.01, 1)
-theme_override_font_sizes/font_size = 23
+theme_override_fonts/font = ExtResource("9_menu_font")
+theme_override_font_sizes/font_size = 34
 theme_override_styles/normal = SubResource("StyleBoxTexture_med_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_med_pressed")
 theme_override_styles/hover = SubResource("StyleBoxTexture_med_hover")
@@ -185,7 +189,8 @@ theme_override_colors/font_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_focus_color = Color(0.62, 0.24, 0.02, 1)
 theme_override_colors/font_pressed_color = Color(0.45, 0.16, 0.01, 1)
 theme_override_colors/font_hover_color = Color(0.48, 0.17, 0.01, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("9_menu_font")
+theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxTexture_med_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_med_pressed")
 theme_override_styles/hover = SubResource("StyleBoxTexture_med_hover")

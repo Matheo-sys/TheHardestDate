@@ -76,6 +76,9 @@ func add_charm(delta: float) -> void:
 	_bar_tween.tween_property(charm_bar, "value", charm, bar_tween_duration) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
+	if delta != 0.0:
+		_spawn_charm_delta_popup(delta)
+
 	charm_changed.emit(charm, max_charm)
 
 	if charm >= max_charm and previous < max_charm:
@@ -116,6 +119,7 @@ func add_red_flag(amount: int = 1) -> void:
 		var heart_index: int = max_red_flags - step
 		if heart_index >= 0 and heart_index < heart_nodes.size():
 			_animate_heart_break(heart_nodes[heart_index], _reset_id)
+			_shake_heart(heart_nodes[heart_index])
 
 	if red_flags >= max_red_flags:
 		red_flags_maxed.emit()
@@ -217,6 +221,38 @@ func _animate_heart_heal(heart: TextureRect, generation: int) -> void:
 		if not is_inside_tree() or generation != _reset_id:
 			return
 		_set_heart_frame(heart, frame)
+
+
+func _shake_heart(heart: TextureRect) -> void:
+	if heart == null:
+		return
+	heart.pivot_offset = heart.size * 0.5
+	var tw: Tween = create_tween()
+	tw.tween_property(heart, "rotation_degrees", -14.0, 0.05)
+	tw.tween_property(heart, "rotation_degrees", 12.0, 0.06)
+	tw.tween_property(heart, "rotation_degrees", -7.0, 0.06)
+	tw.tween_property(heart, "rotation_degrees", 0.0, 0.08).set_trans(Tween.TRANS_SINE)
+
+
+func _spawn_charm_delta_popup(delta: float) -> void:
+	if charm_bar == null:
+		return
+	var lbl := Label.new()
+	var rounded: int = int(round(delta))
+	lbl.text = ("+%d%%" % rounded) if rounded > 0 else ("%d%%" % rounded)
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lbl.add_theme_font_size_override("font_size", 18)
+	lbl.add_theme_color_override("font_color", Color(0.55, 1.0, 0.62, 1.0) if delta > 0.0 else Color(1.0, 0.36, 0.38, 1.0))
+	lbl.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.04, 0.92))
+	lbl.add_theme_constant_override("outline_size", 5)
+	add_child(lbl)
+
+	var bar_rect: Rect2 = charm_bar.get_global_rect()
+	lbl.global_position = Vector2(bar_rect.end.x + 12.0, bar_rect.position.y + 4.0)
+	var tw: Tween = create_tween().set_parallel(true)
+	tw.tween_property(lbl, "position:y", lbl.position.y - 24.0, 0.78).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(lbl, "modulate:a", 0.0, 0.78).set_delay(0.18).set_trans(Tween.TRANS_SINE)
+	tw.chain().tween_callback(lbl.queue_free)
 
 
 # --- Test autonome (uniquement si on lance CharmHUD seule avec Cmd+B) ---
